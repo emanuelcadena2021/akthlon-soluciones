@@ -1,0 +1,73 @@
+/* estilos.css · AKTHLON Reservas
+   Concepto: verde de barbería con detalles de latón, tarjetas tipo ticket.
+   Para cambiar los colores de un cliente, cambia solo los tokens de :root. */
+:root {
+  --verde: #0d6b5c;          /* color principal */
+  --verde-oscuro: #08463c;
+  --verde-suave: #e3f2ee;
+  --laton: #b8862b;          /* acento */
+  --fondo: #f4f6f4;
+  --tarjeta: #ffffff;
+  --texto: #15201d;
+  --texto-suave: #5b6b66;
+  --borde: #dbe3e0;
+  --peligro: #c2412d;
+  --peligro-suave: #fbe9e5;
+  --ok: #1f8a4c;
+  --sombra: 0 1px 2px rgba(10, 40, 34, .06), 0 8px 24px rgba(10, 40, 34, .08);
+  --f-titulo: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --f-texto: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --radio: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --verde: #2fb39c; --verde-oscuro: #0c3a33; --verde-suave: #143a34; --laton: #d9a64a;
+    --fondo: #0e1513; --tarjeta: #16201d; --texto: #e7efec; --texto-suave: #9fb1ab; --borde: #26332f;
+    --peligro: #ef7a63; --peligro-suave: #3a1d17; --ok: #4cc27f;
+    --sombra: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --verde: #2fb39c; --verde-oscuro: #0c3a33; --verde-suave: #143a34; --laton: #d9a64a;
+  --fondo: #0e1513; --tarjeta: #16201d; --texto: #e7efec; --texto-suave: #9fb1ab; --borde: #26332f;
+  --peligro: #ef7a63; --peligro-suave: #3a1d17; --ok: #4cc27f;
+  --sombra: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .35);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--fondo); color: var(--texto); font: 15px/1.5 var(--f-texto); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--f-titulo); line-height: 1.15; margin: 0; text-wrap: balance; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--laton); outline-offset: 2px; border-radius: 6px; }
+[hidden] { display: none !important; }
+.num { font-variant-numeric: tabular-nums; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--texto-suave); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: 0; border-radius: 999px; padding: 13px 22px; font-weight: 600;
+  background: var(--verde); color: #fff; text-decoration: none; transition: transform .12s, filter .12s;
+}
+.btn:hover { filter: brightness(1.07); }
+.btn:active { transform: scale(.98); }
+.btn:disabled { opacity: .45; cursor: not-allowed; filter: none; transform: none; }
+.btn.secundario { background: var(--tarjeta); color: var(--texto); border: 1px solid var(--borde); }
+.btn.peligro { background: var(--peligro); }
+.btn.bloque { width: 100%; }
+
+.chip-modo {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600;
+  padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .16); color: #fff;
+}
+.chip-modo::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #ffd27a; }
+.chip-modo.real::before { background: #6ee7a8; }
+
+.aviso { padding: 12px 14px; border-radius: 12px; font-size: 14px; }
+.aviso.error { background: var(--peligro-suave); color: var(--peligro); }
+
+@keyframes aparece { from { opacity: .001; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

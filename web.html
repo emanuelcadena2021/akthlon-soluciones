@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Página web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--a:#C8211B;--b:#F7B500;--ink:#17181c;--mut:#5f6170;--bg:#fbfaf7;--line:#ebe7de}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.55 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+.demo{background:#111;color:#fff;font-size:13px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:30}
+.demo a{color:#fff;font-weight:700;text-decoration:none}
+.nav{display:flex;align-items:center;gap:10px;max-width:1040px;margin:0 auto;padding:14px 18px}
+.lg{width:44px;height:44px;border-radius:12px;background:var(--a);color:var(--b);display:grid;place-items:center;font:800 17px 'Bricolage Grotesque'}
+.nav b{font:800 18px 'Bricolage Grotesque';flex:1}
+.nav a.cta{background:var(--ink);color:#fff;text-decoration:none;border-radius:99px;padding:9px 14px;font-weight:700;font-size:14px}
+.hero{max-width:1040px;margin:0 auto;padding:18px 18px 30px}
+.hcard{border-radius:28px;padding:34px 22px;color:#fff;background:radial-gradient(120% 120% at 100% 0%,color-mix(in srgb,var(--b) 70%,transparent),transparent 55%),linear-gradient(150deg,var(--a),color-mix(in srgb,var(--a) 55%,#000));position:relative;overflow:hidden}
+.hcard .k{display:inline-block;background:#ffffff2b;border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700}
+.hcard h1{font-size:clamp(34px,9vw,60px);margin:14px 0 10px;font-weight:800;letter-spacing:-.02em}
+.hcard p{font-size:17px;opacity:.92;max-width:520px;margin:0}
+.hb{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hb a{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 20px;border-radius:14px;font-weight:700;text-decoration:none}
+.wa{background:#25d366;color:#08320f}
+.gh{background:#ffffff26;color:#fff;border:1.5px solid #ffffff55}
+.stars{display:flex;align-items:center;gap:10px;margin-top:22px;font-weight:700}
+.stars span{font-size:20px;letter-spacing:2px;color:var(--b)}
+section{max-width:1040px;margin:0 auto;padding:34px 18px}
+.eye{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--a)}
+section h2{font-size:clamp(28px,7vw,40px);margin:6px 0 18px}
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;gap:14px;align-items:flex-start}
+.card .ic{flex:none;width:56px;height:56px;border-radius:16px;background:color-mix(in srgb,var(--b) 30%,#fff);display:grid;place-items:center;font-size:30px;overflow:hidden}
+.card .ic img{width:100%;height:100%;object-fit:cover}
+.card h3{font-size:19px}
+.card p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.card .pr{margin-top:6px;font-weight:700;color:var(--a)}
+.why{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.why div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.why b{display:block;font:800 26px 'Bricolage Grotesque';color:var(--a)}
+.why span{font-size:14px;color:var(--mut)}
+.info{display:grid;gap:12px}
+@media(min-width:760px){.info{grid-template-columns:1fr 1.3fr}}
+.box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px}
+.box p{margin:6px 0;color:var(--mut)}
+.map{border:0;width:100%;height:280px;border-radius:20px;background:#eee}
+.band{background:var(--ink);color:#fff;border-radius:28px;padding:30px 22px;text-align:center}
+.band h2{color:#fff;margin:0 0 8px}
+.band p{opacity:.8;margin:0 0 18px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:24px 18px 90px}
+.float{position:fixed;right:16px;bottom:18px;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px #0004;z-index:20;border:0}
+.float svg{width:32px;height:32px;fill:#fff}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#111;color:#fff;padding:12px 16px;border-radius:14px;font-size:14px;display:none;z-index:40;max-width:90vw;text-align:center}
+</style></head>
+<body>
+<div class="demo"><a id="back" href="index.html">‹ Volver</a><span>Ejemplo de página web</span></div>
+<div class="nav"><div class="lg" id="lg"></div><b id="nb"></b><a class="cta" href="#contacto">Contacto</a></div>
+<div class="hero"><div class="hcard"><span class="k" id="kick"></span><h1 id="h1"></h1><p id="lead"></p>
+  <div class="hb"><a class="wa" href="#" data-wa>💬 Escríbanos por WhatsApp</a><a class="gh" id="maps" target="_blank" rel="noopener">📍 Cómo llegar</a></div>
+  <div class="stars"><span>★★★★★</span><span id="rt" style="font-size:15px;letter-spacing:0;color:#fff"></span></div></div></div>
+<section id="serv"><div class="eye" id="eye1"></div><h2 id="t1"></h2><div class="grid" id="items"></div></section>
+<section><div class="eye">Por qué elegirnos</div><h2 id="t2"></h2><div class="why" id="why"></div></section>
+<section id="contacto"><div class="eye">Visítenos</div><h2>Horario y ubicación</h2>
+  <div class="info"><div class="box"><h3>Horario</h3><p id="hor"></p><h3 style="margin-top:14px">Dirección</h3><p id="dir"></p><p><a id="rev" target="_blank" rel="noopener">Ver nuestras reseñas en Google ›</a></p></div>
+  <iframe class="map" id="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa"></iframe></div></section>
+<section><div class="band"><h2 id="t3"></h2><p>Respondemos rápido por WhatsApp.</p><div class="hb" style="justify-content:center"><a class="wa" href="#" data-wa>💬 Escribir ahora</a></div></div></section>
+<footer id="ft"></footer>
+<button class="float" data-wa aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3z"/></svg></button>
+<div class="toast" id="toast">Aquí va el WhatsApp del negocio: el cliente le escribe con un toque.</div>
+<script src="datos.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const x = negocio(new URLSearchParams(location.search).get('n')) || {n:0,nombre:'Su negocio',cat:'Restaurante',tipo:'comida',dir:'Piedecuesta',horario:'',rating:5,resenas:0};
+const nombre = x.nombre.split(' (')[0];
+const pal = PALETA[x.tipo] || PALETA.comida;
+document.documentElement.style.setProperty('--a', pal[0]); document.documentElement.style.setProperty('--b', pal[1]);
+document.title = nombre + ' · Piedecuesta';
+const T = {
+ comida:{kick:x.cat+' en Piedecuesta', lead:'Sabor de casa, porciones generosas y domicilios a toda Piedecuesta. Vea la carta y pida por WhatsApp.', eye:'Nuestra carta', t1:'Lo que más piden', t2:'Hecho aquí, todos los días', t3:'¿Le provoca? Pida ya',
+   items:[['🍔','Hamburguesa de la casa','Carne 150 g, tocineta y papas.',19000,'3d/hamburguesa-prueba.png'],['🥩','Carne oreada','Con yuca, papa criolla y arepa.',24000],['🍗','Pollo asado','Entero, con papa salada y arepa.',38000],['🍲','Mute santandereano','Sábados y domingos.',18000],['🧇','Waffle con helado','Fresas y arequipe.',12000],['🎁','Combo familiar','Para compartir en casa.',65000]],
+   why:[['Domicilios','A toda Piedecuesta'],['Para llevar','Listo en minutos'],['Ingredientes','Frescos del día'],['Pago','Nequi o efectivo']]},
+ barberia:{kick:'Barbería en Piedecuesta', lead:'Cortes, degradados y barba con los mejores de la zona. Reserve su turno sin hacer fila.', eye:'Servicios', t1:'Su próximo corte, aquí', t2:'Llegue y lo atendemos a tiempo', t3:'Reserve su turno hoy',
+   items:[['💈','Corte clásico','Máquina y tijera, con lavado.',25000],['💈','Degradado','Bajo, medio o alto.',28000],['🧔','Corte + barba','El combo completo.',35000],['✂️','Cejas','Perfilado con cuchilla.',8000],['🎨','Tinte','Color o cubrir canas.',45000],['👦','Corte niño','Hasta 12 años.',20000]],
+   why:[['Sin fila','Reserva por turnos'],['Barberos','Con experiencia'],['Higiene','Herramienta desinfectada'],['Pago','Nequi o efectivo']]},
+ belleza:{kick:x.cat+' en Piedecuesta', lead:'Belleza y cuidado personal con atención dedicada. Conozca nuestros servicios y agende su cita.', eye:'Servicios', t1:'Lo que hacemos por usted', t2:'Su momento de cuidado', t3:'Agende su cita',
+   items:[['💇‍♀️','Corte y peinado','Lavado incluido.',35000],['💅','Uñas semipermanentes','Duran hasta 3 semanas.',45000],['👁️','Lifting de pestañas','Curva natural.',80000],['🧖‍♀️','Limpieza facial','Profunda con hidratación.',85000],['✨','Keratina','Alisado y brillo.',220000],['🦶','Pedicure spa','Exfoliación y masaje.',40000]],
+   why:[['Productos','De calidad profesional'],['Citas','A su horario'],['Higiene','Material desinfectado'],['Pago','Nequi o efectivo']]},
+ gimnasio:{kick:'Gimnasio en Piedecuesta', lead:'Este año sí: máquinas, clases grupales y entrenadores para que logre su meta. Conozca los planes.', eye:'Planes', t1:'Empiece hoy', t2:'Todo para entrenar', t3:'Separe su cupo de enero',
+   items:[['🏋️','Mensualidad','Máquinas y clases grupales.',80000],['🏋️','Plan trimestral','El mejor precio por mes.',210000],['🎟️','Quincena','15 días.',45000],['💪','Personalizado','Sesión uno a uno.',40000],['📋','Valoración física','Peso, medidas y plan.',0],['🚴','Spinning','Clases con cupo.',15000]],
+   why:[['Clases','Grupales todos los días'],['Entrenadores','Le arman su plan'],['Horario','Amplio, de lunes a sábado'],['Pago','Nequi o efectivo']]},
+ veterinaria:{kick:x.cat+' en Piedecuesta', lead:'Cuidamos a su mascota como parte de la familia: consulta, vacunas, peluquería y tienda.', eye:'Servicios', t1:'Todo para su mascota', t2:'Atención con cariño', t3:'Escríbanos o agende',
+   items:[['🩺','Consulta general','Revisión completa.',50000],['💉','Vacunación','Según su carné.',45000],['🛁','Baño y peluquería','Corte, uñas y oídos.',60000],['💊','Desparasitación','Interna y externa.',30000],['🦴','Concentrado','Las mejores marcas.',0],['🧸','Accesorios','Juguetes y camas.',0]],
+   why:[['Atención','Con cariño y paciencia'],['Tienda','Todo en un solo lugar'],['Domicilios','Concentrado a la casa'],['Pago','Nequi o efectivo']]}
+};
+T.mascotas = T.veterinaria;
+const t = T[x.tipo] || T.comida;
+$('#back').href = 'index.html#/n/' + x.n;
+$('#lg').textContent = iniciales(x.nombre); $('#nb').textContent = nombre;
+$('#kick').textContent = t.kick; $('#h1').textContent = nombre; $('#lead').textContent = t.lead;
+$('#maps').href = mapsDe(x);
+$('#rt').textContent = x.resenas ? x.rating.toFixed(1).replace('.',',') + ' en Google · ' + x.resenas.toLocaleString('es-CO') + ' reseñas' : 'Reseñas en Google';
+$('#eye1').textContent = t.eye; $('#t1').textContent = t.t1; $('#t2').textContent = t.t2; $('#t3').textContent = t.t3;
+$('#items').innerHTML = t.items.map(i => `<div class="card"><div class="ic">${i[4]?`<img src="${i[4]}" alt="">`:i[0]}</div><div><h3>${esc(i[1])}</h3><p>${esc(i[2])}</p>${i[3]?`<div class="pr">${fmt(i[3])}</div>`:''}</div></div>`).join('');
+$('#why').innerHTML = t.why.map(w => `<div><b>${esc(w[0])}</b><span>${esc(w[1])}</span></div>`).join('');
+$('#hor').textContent = x.horario || 'Consulte nuestro horario';
+$('#dir').textContent = x.dir + ', Piedecuesta, Santander';
+$('#rev').href = mapsDe(x);
+$('#map').src = 'https://www.google.com/maps?q=' + encodeURIComponent(x.nombre + ' ' + x.dir + ' Piedecuesta') + '&output=embed';
+$('#ft').textContent = '© 2026 ' + nombre + ' · Piedecuesta, Santander · Página de ejemplo con precios de referencia';
+document.querySelectorAll('[data-wa]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const s = $('#toast'); s.style.display = 'block'; clearTimeout(s._t); s._t = setTimeout(() => s.style.display = 'none', 2600); }));
+</script>
+</body></html>

@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reserva tu cita</title>
+<meta name="description" content="Reserva tu cita en segundos: elige servicio, profesional, día y hora.">
+<meta name="theme-color" content="#0d6b5c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="estilos.css">
+<style>
+  /* Layout: cabecera verde con el nombre, y debajo una tarjeta por paso. En escritorio, el resumen va al lado. */
+  .cabecera {
+    background: radial-gradient(120% 140% at 100% 0%, #13856f 0%, var(--verde) 45%, var(--verde-oscuro) 100%);
+    color: #fff; padding: calc(22px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px));
+    position: relative; overflow: hidden;
+  }
+  body.sin-poste .cabecera::after { display: none; }
+  .cabecera::after { /* franjas de poste de barbería */
+    content: ""; position: absolute; right: -40px; top: -20px; width: 120px; height: 260px; opacity: .13;
+    background: repeating-linear-gradient(135deg, #fff 0 14px, transparent 14px 28px); transform: rotate(8deg);
+  }
+  .cab-interior { max-width: 960px; margin: 0 auto; display: grid; gap: 14px; position: relative; z-index: 1; }
+  .marca { display: flex; align-items: center; gap: 12px; }
+  .logo { width: 46px; height: 46px; border-radius: 14px; background: rgba(255,255,255,.14); display: grid; place-items: center; flex: none; }
+  .logo svg { width: 24px; height: 24px; }
+  .marca h1 { font-size: clamp(22px, 5vw, 30px); font-weight: 800; letter-spacing: -.01em; }
+  .marca p { margin: 0; opacity: .8; font-size: 14px; }
+  .eslogan { font-family: var(--f-titulo); font-weight: 800; font-size: clamp(30px, 8vw, 46px); line-height: 1.02; letter-spacing: -.02em; max-width: 12ch; }
+  .datos-cab { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; opacity: .88; }
+  .datos-cab span { display: inline-flex; gap: 6px; align-items: center; }
+
+  .contenedor {
+    max-width: 960px; margin: -44px auto 0; padding: 0 max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px));
+    display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); position: relative; z-index: 2;
+  }
+  @media (min-width: 860px) { .contenedor { grid-template-columns: minmax(0, 1fr) 300px; align-items: start; } }
+
+  .tarjeta { background: var(--tarjeta); border-radius: 20px; box-shadow: var(--sombra); padding: 20px; min-width: 0; }
+  .paso { animation: aparece .25s ease-out; }
+  .paso-top { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .atras { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--borde); background: var(--tarjeta); display: grid; place-items: center; flex: none; }
+  .progreso { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .progreso i { height: 5px; border-radius: 3px; background: var(--borde); }
+  .progreso i.hecho { background: var(--verde); }
+  .paso h2 { font-size: 24px; font-weight: 800; margin: 4px 0 14px; }
+
+  .lista { display: grid; gap: 10px; }
+  .opcion {
+    display: flex; align-items: center; gap: 14px; width: 100%; text-align: left;
+    background: var(--tarjeta); border: 1.5px solid var(--borde); border-radius: var(--radio); padding: 14px;
+    transition: border-color .15s, background .15s;
+  }
+  .opcion:hover { border-color: var(--verde); }
+  .opcion[aria-pressed="true"] { border-color: var(--verde); background: var(--verde-suave); }
+  .ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--verde-suave); color: var(--verde); flex: none; font-weight: 700; font-family: var(--f-titulo); font-size: 18px; }
+  .opcion .txt { flex: 1; min-width: 0; }
+  .opcion strong { display: block; font-size: 16px; }
+  .opcion small { color: var(--texto-suave); font-size: 13px; }
+  .precio { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  /* Calendario */
+  .cal-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .cal-top strong { font-family: var(--f-titulo); font-size: 18px; }
+  .cal-nav { display: flex; gap: 6px; }
+  .cal-nav button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--borde); background: var(--tarjeta); }
+  .cal-nav button:disabled { opacity: .35; cursor: not-allowed; }
+  .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+  .cal .dsem { font-size: 12px; color: var(--texto-suave); font-weight: 600; padding: 4px 0; }
+  .cal button {
+    aspect-ratio: 1; max-width: 100%; border: 0; border-radius: 12px; background: transparent; font-weight: 600; font-variant-numeric: tabular-nums;
+  }
+  .cal button:not(:disabled):hover { background: var(--verde-suave); }
+  .cal button:disabled { color: var(--texto-suave); opacity: .4; cursor: default; }
+  .cal button.hoy { box-shadow: inset 0 0 0 1.5px var(--borde); }
+  .cal button[aria-pressed="true"] { background: var(--verde); color: #fff; }
+
+  .horas-bloque { margin-top: 18px; }
+  .horas-bloque h3 { font-size: 13px; font-family: var(--f-texto); font-weight: 600; color: var(--texto-suave); margin: 12px 0 8px; text-transform: uppercase; letter-spacing: .06em; }
+  .horas { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+  .horas button {
+    border: 1.5px solid var(--borde); background: var(--tarjeta); border-radius: 12px; padding: 10px 6px; font-weight: 600; font-variant-numeric: tabular-nums;
+  }
+  .horas button:hover { border-color: var(--verde); }
+  .horas button[aria-pressed="true"] { background: var(--verde); border-color: var(--verde); color: #fff; }
+  .vacio { color: var(--texto-suave); padding: 18px; text-align: center; border: 1.5px dashed var(--borde); border-radius: var(--radio); }
+  .cargando { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+  .cargando i { height: 42px; border-radius: 12px; background: var(--borde); opacity: .5; animation: pulso 1s infinite alternate; }
+  @keyframes pulso { to { opacity: .2; } }
+
+  /* Formulario */
+  .campo { display: grid; gap: 6px; margin-bottom: 14px; }
+  .campo label { font-weight: 600; font-size: 14px; }
+  .campo input { border: 1.5px solid var(--borde); border-radius: 12px; padding: 13px 14px; background: var(--tarjeta); font-size: 16px; }
+  .campo input:focus { border-color: var(--verde); outline: none; }
+  .campo small { color: var(--texto-suave); font-size: 13px; }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--texto-suave); margin: 4px 0 16px; }
+  .check input { width: 20px; height: 20px; margin: 0; accent-color: var(--verde); flex: none; }
+  .check a { color: var(--verde); }
+  .pie-paso { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+
+  /* Resumen "Tu reserva" */
+  .resumen { position: sticky; top: calc(16px + env(safe-area-inset-top, 0px)); }
+  .resumen h3 { font-size: 13px; font-family: var(--f-texto); font-weight: 600; color: var(--texto-suave); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 12px; }
+  .res-lista { display: grid; gap: 8px; }
+  .res-item { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--fondo); animation: aparece .25s ease-out; }
+  .res-item .ico { width: 34px; height: 34px; border-radius: 10px; font-size: 14px; }
+  .res-item div { min-width: 0; }
+  .res-item strong { display: block; font-size: 14px; }
+  .res-item small { color: var(--texto-suave); font-size: 12px; }
+  .res-total { display: flex; justify-content: space-between; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--borde); font-weight: 700; }
+  @media (max-width: 859px) { .resumen { position: static; order: -1; padding: 14px; } .resumen.vacio-res { display: none; } }
+
+  /* Inicio */
+  .inicio h2 { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+  .inicio p { color: var(--texto-suave); margin: 0 0 16px; }
+  .mini-servicios { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin: 16px 0 20px; }
+  .mini-servicios div { padding: 12px; border-radius: 12px; background: var(--fondo); }
+  .mini-servicios strong { display: block; font-size: 14px; }
+  .mini-servicios span { font-size: 13px; color: var(--texto-suave); }
+  .proxima { display: flex; gap: 12px; align-items: center; padding: 14px; border-radius: var(--radio); background: var(--verde-suave); margin-bottom: 16px; }
+  .proxima strong { display: block; }
+  .proxima small { color: var(--texto-suave); }
+
+  /* Confirmación tipo ticket */
+  .confirmada { text-align: center; }
+  .check-grande { width: 72px; height: 72px; border-radius: 50%; background: var(--verde); color: #fff; display: grid; place-items: center; margin: 6px auto 12px; animation: salta .5s cubic-bezier(.3, 1.6, .5, 1); }
+  @keyframes salta { from { transform: scale(.4); opacity: .001; } to { transform: none; opacity: 1; } }
+  .confirmada h2 { margin-bottom: 4px; }
+  .confirmada > p { color: var(--texto-suave); margin: 0 0 18px; }
+  .ticket { text-align: left; border-radius: 18px; background: var(--verde); color: #fff; padding: 20px; position: relative; overflow: hidden; }
+  .ticket .hora { font-family: var(--f-titulo); font-size: 44px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+  .ticket .fecha { opacity: .9; margin-top: 4px; }
+  .ticket dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 16px 0 0; font-size: 14px; }
+  .ticket dt { opacity: .7; }
+  .ticket dd { margin: 0; font-weight: 600; }
+  .ticket .corte { border-top: 2px dashed rgba(255, 255, 255, .35); margin: 16px -20px 0; position: relative; }
+  .ticket .corte::before, .ticket .corte::after { content: ""; position: absolute; top: -12px; width: 22px; height: 22px; border-radius: 50%; background: var(--tarjeta); }
+  .ticket .corte::before { left: -11px; } .ticket .corte::after { right: -11px; }
+  .ticket .codigo { margin-top: 14px; height: 38px; background: repeating-linear-gradient(90deg, #fff 0 2px, transparent 2px 4px, #fff 4px 5px, transparent 5px 8px, #fff 8px 11px, transparent 11px 13px); opacity: .85; border-radius: 4px; }
+  .ticket .ref { font-size: 11px; opacity: .7; margin-top: 6px; letter-spacing: .1em; }
+  .acciones { display: grid; gap: 10px; margin-top: 16px; }
+  .contacto { font-size: 13px; color: var(--texto-suave); margin-top: 14px; }
+  .contacto a { color: var(--verde); font-weight: 600; }
+  .pie { text-align: center; color: var(--texto-suave); font-size: 12px; padding: 0 16px 28px; }
+</style>
+</head>
+<body>
+<header class="cabecera">
+  <div class="cab-interior">
+    <div class="marca">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>
+      </div>
+      <div>
+        <h1 id="nombre">Barbería</h1>
+        <p id="ciudad"></p>
+      </div>
+    </div>
+    <div class="eslogan" id="eslogan">Tu próximo corte, aquí</div>
+    <div class="datos-cab">
+      <span id="horario-txt"></span>
+      <span id="modo" class="chip-modo">Modo demo</span>
+    </div>
+  </div>
+</header>
+
+<main class="contenedor">
+  <section class="tarjeta" id="vista" aria-live="polite"></section>
+  <aside class="tarjeta resumen vacio-res" id="resumen" aria-label="Tu reserva">
+    <h3>Tu reserva</h3>
+    <div class="res-lista" id="res-lista"></div>
+    <div class="res-total" id="res-total" hidden><span>Total</span><span class="num" id="res-precio"></span></div>
+  </aside>
+</main>
+<p class="pie">Sistema de reservas · AKTHLON automatizaciones</p>
+
+<script src="config.js"></script>
+<script src="personaliza.js"></script>
+<script src="motor.js"></script>
+<script src="datos.js"></script>
+<script>
+(function () {
+  const M = window.MotorReservas;
+  const R = window.Reservas;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const LLAVE_MI_CITA = 'akthlon-mi-cita';
+  let cfg = window.BARBERIA;
+  const T = () => (window.textosNegocio ? window.textosNegocio(cfg) : { pro: 'barbero', Pro: 'Barbero', poste: true, eslogan: 'Tu próximo corte, aquí' });
+  const st = { paso: 0, servicio: null, barbero: null, fecha: null, hora: null, mes: null, horas: null, cargandoHoras: false, errorHoras: '', cliente: '', telefono: '', acepta: false, enviando: false, error: '', cita: null };
+  let pedido = 0;
+
+  const cap = (t) => String(t).replace(/^./, (x) => x.toUpperCase());
+  const iniciales = (n) => String(n).split(/\s+/).map((p) => p[0]).join('').slice(0, 2).toUpperCase();
+  const leerMiCita = () => { try { const c = JSON.parse(localStorage.getItem(LLAVE_MI_CITA) || 'null'); return c && Date.parse(c.fecha + 'T' + c.hora + ':00' + (cfg.offset || '-05:00')) > Date.now() ? c : null; } catch (e) { return null; } };
+  const guardarMiCita = (c) => { try { localStorage.setItem(LLAVE_MI_CITA, JSON.stringify(c)); } catch (e) { /* sin almacenamiento */ } };
+  const ICO_ATRAS = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>';
+
+  function cabecera() {
+    $('nombre').textContent = cfg.nombre;
+    $('ciudad').textContent = cfg.direccion || cfg.ciudad || '';
+    $('eslogan').textContent = cfg.eslogan || T().eslogan;
+    document.body.classList.toggle('sin-poste', T().poste === false);
+    $('horario-txt').textContent = cfg.horarioTexto || '';
+    document.title = 'Reserva · ' + cfg.nombre;
+    const m = $('modo');
+    m.textContent = R.modo === 'real' ? 'Reservas en línea' : 'Modo demo';
+    m.classList.toggle('real', R.modo === 'real');
+  }
+
+  function topPaso(n) {
+    return `<div class="paso-top">
+      <button class="atras" type="button" data-accion="atras" aria-label="Volver">${ICO_ATRAS}</button>
+      <div class="progreso" aria-label="Paso ${n} de 4">${[1, 2, 3, 4].map((i) => `<i class="${i <= n ? 'hecho' : ''}"></i>`).join('')}</div>
+    </div><div class="eyebrow">Paso ${n} de 4</div>`;
+  }
+
+  function vistaInicio() {
+    const mi = leerMiCita();
+    return `<div class="inicio paso">
+      ${mi ? `<div class="proxima"><div class="ico">${esc(iniciales(mi.barberoNombre))}</div><div><small>Tu próxima cita</small><strong>${esc(cap(mi.fechaLegible))} · ${esc(mi.hora12)}</strong><small>${esc(mi.servicioNombre)} con ${esc(mi.barberoNombre)}</small></div></div>` : ''}
+      <h2>Reserva en menos de un minuto</h2>
+      <p>Elige el servicio, tu ${esc(T().pro)} y la hora. Te llega la confirmación por WhatsApp.</p>
+      <div class="mini-servicios">${cfg.servicios.map((s) => `<div><strong>${esc(s.nombre)}</strong><span class="num">${M.cop(s.precio)} · ${s.duracion} min</span></div>`).join('')}</div>
+      <button class="btn bloque" type="button" data-accion="empezar">Reservar ahora</button>
+    </div>`;
+  }
+
+  function vistaServicio() {
+    return `<div class="paso">${topPaso(1)}<h2>Elige tu servicio</h2>
+      <div class="lista">${cfg.servicios.map((s) => `
+        <button class="opcion" type="button" data-servicio="${esc(s.id)}" aria-pressed="${st.servicio === s.id}">
+          <span class="ico">${esc(iniciales(s.nombre))}</span>
+          <span class="txt"><strong>${esc(s.nombre)}</strong><small>${s.duracion} min${s.detalle ? ' · ' + esc(s.detalle) : ''}</small></span>
+          <span class="precio">${M.cop(s.precio)}</span>
+        </button>`).join('')}</div></div>`;
+  }
+
+  function vistaBarbero() {
+    const ops = [{ id: 'cualquiera', nombre: 'Sin preferencia', especialidad: 'El primero que esté libre' }].concat(cfg.barberos);
+    return `<div class="paso">${topPaso(2)}<h2>¿Con quién?</h2>
+      <div class="lista">${ops.map((b) => `
+        <button class="opcion" type="button" data-barbero="${esc(b.id)}" aria-pressed="${st.barbero === b.id}">
+          <span class="ico" ${b.color ? `style="background:${esc(b.color)};color:#fff"` : ''}>${b.id === 'cualquiera' ? '★' : esc(iniciales(b.nombre))}</span>
+          <span class="txt"><strong>${esc(b.nombre)}</strong><small>${esc(b.especialidad || '')}</small></span>
+        </button>`).join('')}</div></div>`;
+  }
+
+  function vistaFecha() {
+    const hoy = M.hoy(Date.now(), cfg);
+    const max = M.sumaDias(hoy, cfg.diasMaximos ?? 30);
+    if (!st.mes) st.mes = hoy.slice(0, 7);
+    const [y, m] = st.mes.split('-').map(Number);
+    const primero = `${st.mes}-01`;
+    const diasMes = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    const blancos = M.diaSemana(primero) - 1;
+    const nombreMes = new Date(Date.UTC(y, m - 1, 15)).toLocaleDateString('es-CO', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    const mesAnt = m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, '0')}`;
+    const mesSig = m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, '0')}`;
+    let celdas = ['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((d) => `<span class="dsem">${d}</span>`).join('');
+    for (let i = 0; i < blancos; i++) celdas += '<span></span>';
+    for (let d = 1; d <= diasMes; d++) {
+      const f = `${st.mes}-${String(d).padStart(2, '0')}`;
+      const ok = f >= hoy && f <= max && M.diaAbierto(cfg, f, st.barbero);
+      celdas += `<button type="button" data-fecha="${f}" ${ok ? '' : 'disabled'} class="${f === hoy ? 'hoy' : ''}" aria-pressed="${st.fecha === f}" aria-label="${M.fechaLegible(f)}">${d}</button>`;
+    }
+    let horas = '';
+    if (st.fecha) {
+      if (st.cargandoHoras) horas = `<div class="cargando">${'<i></i>'.repeat(6)}</div>`;
+      else if (st.errorHoras) horas = `<div class="aviso error">${esc(st.errorHoras)}</div>`;
+      else if (!st.horas || !st.horas.length) horas = `<div class="vacio">No quedan horarios libres el ${esc(M.fechaLegible(st.fecha))}. Prueba otro día${st.barbero !== 'cualquiera' ? ' u otro ' + esc(T().pro) : ''}.</div>`;
+      else {
+        const grupos = [['Mañana', (h) => h < '12:00'], ['Tarde', (h) => h >= '12:00' && h < '17:00'], ['Noche', (h) => h >= '17:00']];
+        horas = grupos.map(([t, f]) => { const hs = st.horas.filter(f); return hs.length ? `<h3>${t}</h3><div class="horas">${hs.map((h) => `<button type="button" data-hora="${h}" aria-pressed="${st.hora === h}">${M.hora12(h)}</button>`).join('')}</div>` : ''; }).join('');
+      }
+    }
+    return `<div class="paso">${topPaso(3)}<h2>Elige el día y la hora</h2>
+      <div class="cal-top"><strong>${esc(cap(nombreMes))}</strong><div class="cal-nav">
+        <button type="button" data-mes="${mesAnt}" aria-label="Mes anterior" ${mesAnt < hoy.slice(0, 7) ? 'disabled' : ''}>‹</button>
+        <button type="button" data-mes="${mesSig}" aria-label="Mes siguiente" ${mesSig > max.slice(0, 7) ? 'disabled' : ''}>›</button>
+      </div></div>
+      <div class="cal">${celdas}</div>
+      <div class="horas-bloque">${st.avisoFecha ? `<div class="aviso error" role="alert" style="margin-bottom:8px">${esc(st.avisoFecha)}</div>` : ''}${st.fecha ? '' : '<div class="vacio">Toca un día para ver las horas libres.</div>'}${horas}</div>
+      <div class="pie-paso"><button class="btn bloque" type="button" data-accion="a-datos" ${st.hora ? '' : 'disabled'}>Continuar</button></div>
+    </div>`;
+  }
+
+  function vistaDatos() {
+    const politica = cfg.politicaDatosUrl ? `<a href="${esc(cfg.politicaDatosUrl)}" target="_blank" rel="noopener">política de datos</a>` : 'política de datos';
+    return `<div class="paso">${topPaso(4)}<h2>Tus datos</h2>
+      <form id="form-datos" novalidate>
+        <div class="campo"><label for="f-nombre">Nombre</label><input id="f-nombre" autocomplete="given-name" maxlength="40" value="${esc(st.cliente)}" placeholder="¿Cómo te llamas?"></div>
+        <div class="campo"><label for="f-tel">Celular (WhatsApp)</label><input id="f-tel" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" value="${esc(st.telefono)}" placeholder="300 123 4567"><small>Aquí te llega la confirmación y el recordatorio.</small></div>
+        <label class="check"><input id="f-acepta" type="checkbox" ${st.acepta ? 'checked' : ''}><span>Autorizo a ${esc(cfg.nombre)} a usar mi nombre y celular solo para gestionar mi cita y enviarme recordatorios, según la Ley 1581 de 2012 y su ${politica}.</span></label>
+        ${st.error ? `<div class="aviso error" role="alert">${esc(st.error)}</div>` : ''}
+        <div class="pie-paso"><button class="btn bloque" type="submit" ${st.enviando ? 'disabled' : ''}>${st.enviando ? 'Reservando…' : 'Confirmar reserva'}</button></div>
+      </form></div>`;
+  }
+
+  function enlaceCalendario(c) {
+    const f = (fecha, hora) => fecha.replace(/-/g, '') + 'T' + hora.replace(':', '') + '00';
+    const p = new URLSearchParams({ action: 'TEMPLATE', text: `${c.servicioNombre} · ${cfg.nombre}`, dates: f(c.fecha, c.hora) + '/' + f(c.fecha, c.horaFin), ctz: 'America/Bogota', details: `Con ${c.barberoNombre}`, location: cfg.direccion || '' });
+    return 'https://calendar.google.com/calendar/render?' + p.toString();
+  }
+
+  function vistaConfirmada() {
+    const c = st.cita;
+    const wa = String(cfg.whatsapp || '').replace(/\D/g, '');
+    return `<div class="confirmada paso">
+      <div class="check-grande"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2>¡Reserva confirmada!</h2>
+      <p>${R.modo === 'real' ? 'Te enviamos la confirmación por WhatsApp. Te esperamos, no llegues tarde.' : 'Así se ve la confirmación. En modo real, también le llega por WhatsApp.'}</p>
+      <div class="ticket">
+        <div class="eyebrow" style="color:rgba(255,255,255,.7)">Tu cita</div>
+        <div class="hora">${esc(c.hora12)}</div>
+        <div class="fecha">${esc(cap(c.fechaLegible))}</div>
+        <dl><dt>Servicio</dt><dd>${esc(c.servicioNombre)} · ${c.duracion} min</dd><dt>${esc(T().Pro)}</dt><dd>${esc(c.barberoNombre)}</dd><dt>Precio</dt><dd class="num">${M.cop(c.precio)}</dd>${cfg.direccion ? `<dt>Dónde</dt><dd>${esc(cfg.direccion)}</dd>` : ''}</dl>
+        <div class="corte"></div>
+        <div class="codigo" aria-hidden="true"></div>
+        <div class="ref">REF ${esc(String(c.id || '').slice(-8).toUpperCase())}</div>
+      </div>
+      <div class="acciones">
+        <a class="btn" href="${enlaceCalendario(c)}" target="_blank" rel="noopener">Agregar a mi calendario</a>
+        ${cfg.mapsUrl ? `<a class="btn secundario" href="${esc(cfg.mapsUrl)}" target="_blank" rel="noopener">Cómo llegar</a>` : ''}
+        <button class="btn secundario" type="button" data-accion="otra">Hacer otra reserva</button>
+      </div>
+      ${wa ? `<p class="contacto">¿Necesitas cambiarla? Escríbenos al WhatsApp <a href="https://wa.me/${wa}" target="_blank" rel="noopener">+${wa.slice(0, 2)} ${wa.slice(2, 5)} ${wa.slice(5, 8)} ${wa.slice(8)}</a></p>` : ''}
+    </div>`;
+  }
+
+  function resumen() {
+    const s = M.servicio(cfg, st.servicio);
+    const b = st.barbero === 'cualquiera' ? { nombre: 'Sin preferencia' } : M.barbero(cfg, st.barbero);
+    const items = [];
+    if (s) items.push(['✂', s.nombre, `${s.duracion} min · ${M.cop(s.precio)}`]);
+    if (b) items.push([b.nombre === 'Sin preferencia' ? '★' : iniciales(b.nombre), b.nombre, b.especialidad || T().Pro]);
+    if (st.fecha) items.push([String(Number(st.fecha.slice(8))), M.fechaLegible(st.fecha), 'Día']);
+    if (st.hora) items.push(['◷', M.hora12(st.hora), 'Hora']);
+    $('res-lista').innerHTML = items.map(([i, t, d]) => `<div class="res-item"><span class="ico">${esc(i)}</span><div><strong>${esc(cap(t))}</strong><small>${esc(d)}</small></div></div>`).join('');
+    $('resumen').classList.toggle('vacio-res', !items.length || st.paso === 0 || st.paso === 5);
+    $('res-total').hidden = !s;
+    if (s) $('res-precio').textContent = M.cop(s.precio);
+  }
+
+  function pinta() {
+    const vistas = [vistaInicio, vistaServicio, vistaBarbero, vistaFecha, vistaDatos, vistaConfirmada];
+    $('vista').innerHTML = vistas[st.paso]();
+    resumen();
+    const form = document.getElementById('form-datos');
+    if (form) form.addEventListener('submit', enviar);
+  }
+
+  async function cargarHoras() {
+    const yo = ++pedido;
+    st.cargandoHoras = true; st.errorHoras = ''; st.horas = null; pinta();
+    try {
+      const horas = await R.disponibilidad(cfg, { fecha: st.fecha, servicio: st.servicio, barbero: st.barbero });
+      if (yo !== pedido) return;
+      st.horas = horas;
+    } catch (e) {
+      if (yo !== pedido) return;
+      st.errorHoras = e.message;
+    }
+    st.cargandoHoras = false;
+    pinta();
+  }
+
+  async function enviar(ev) {
+    ev.preventDefault();
+    st.cliente = $('f-nombre').value; st.telefono = $('f-tel').value; st.acepta = $('f-acepta').checked;
+    if (M.limpia(st.cliente).length < 2) { st.error = 'Escribe tu nombre.'; return pinta(); }
+    if (!M.normalizaCelular(st.telefono)) { st.error = 'Escribe un celular colombiano de 10 dígitos (empieza por 3).'; return pinta(); }
+    if (!st.acepta) { st.error = 'Para reservar, marca la autorización de datos.'; return pinta(); }
+    st.enviando = true; st.error = ''; pinta();
+    try {
+      const cita = await R.reservar(cfg, { servicio: st.servicio, barbero: st.barbero, fecha: st.fecha, hora: st.hora, cliente: st.cliente, telefono: st.telefono, acepta: true, origen: 'web' });
+      st.cita = cita; st.paso = 5; guardarMiCita(cita);
+    } catch (e) {
+      st.error = e.message;
+      if (/se acaba de ocupar/i.test(e.message)) {
+        // Otra persona tomó el horario: vuelve a las horas, recarga y explica.
+        Object.assign(st, { hora: null, paso: 3, error: '', enviando: false, avisoFecha: e.message });
+        return cargarHoras();
+      }
+    }
+    st.enviando = false;
+    pinta();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  $('vista').addEventListener('click', (e) => {
+    const t = e.target.closest('button, a');
+    if (!t || t.disabled) return;
+    const d = t.dataset;
+    if (t.tagName === 'A') return; // enlaces externos: que abran normal
+    st.avisoFecha = '';
+    if (d.accion === 'empezar') st.paso = 1;
+    else if (d.accion === 'atras') { st.paso = Math.max(0, st.paso - 1); st.error = ''; }
+    else if (d.accion === 'a-datos') st.paso = 4;
+    else if (d.accion === 'otra') Object.assign(st, { paso: 1, servicio: null, barbero: null, fecha: null, hora: null, horas: null, cita: null, error: '' });
+    else if (d.servicio) { st.servicio = d.servicio; st.fecha = null; st.hora = null; st.paso = 2; }
+    else if (d.barbero) { st.barbero = d.barbero; st.fecha = null; st.hora = null; st.paso = 3; }
+    else if (d.mes) { st.mes = d.mes; }
+    else if (d.fecha) { st.fecha = d.fecha; st.hora = null; return cargarHoras(); }
+    else if (d.hora) { st.hora = d.hora; }
+    else return;
+    pinta();
+    if (d.servicio || d.barbero || d.accion) window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  async function arranca() {
+    cabecera(); pinta();
+    if (R.modo === 'real') {
+      try { cfg = await R.config(); cabecera(); pinta(); }
+      catch (e) { $('vista').insertAdjacentHTML('afterbegin', `<div class="aviso error" role="alert" style="margin-bottom:12px">${esc(e.message)}</div>`); }
+    }
+  }
+  arranca();
+})();
+</script>
+</body>
+</html>

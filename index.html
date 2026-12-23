@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#101114">
+<title>AKTHLON · Soluciones para su negocio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f3ee;--card:#fff;--ink:#16171b;--mut:#62646d;--line:#e6e2d8;--brand:#101114;--acc:#ff5a1f;--ok:#1f9d55;--menu:#e8590c;--web:#2563eb;--agenda:#7c3aed}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;padding-bottom:40px}
+h1,h2,h3{font-family:Archivo,sans-serif;margin:0;line-height:1.1}
+a{color:inherit}
+button{font:inherit;cursor:pointer;color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px}
+header.top{background:var(--brand);color:#fff;padding:14px 0 16px;position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;align-items:center;gap:10px}
+.mark{font:900 20px Archivo;letter-spacing:.08em}
+.mark span{color:var(--acc)}
+.top .back{border:0;background:#ffffff1a;color:#fff;border-radius:99px;padding:8px 14px;font-weight:700;min-height:40px}
+.top .sp{flex:1}
+.top small{opacity:.7;font-size:13px}
+.search{margin:14px 0 4px;position:relative}
+.search input{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:13px 14px;font:inherit;font-size:16px}
+.day{margin:22px 0 6px;font:800 13px Archivo;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.blk{font-weight:700;color:var(--mut);font-size:14px;margin:0 0 8px}
+.biz{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:8px;text-decoration:none}
+.biz:active{transform:scale(.99)}
+.num{flex:none;width:30px;font:800 15px Archivo;color:var(--mut);text-align:center}
+.lg{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:900 17px Archivo}
+.biz .tx{flex:1}
+.biz b{display:block;font-size:16px;line-height:1.2}
+.biz .meta{font-size:13px;color:var(--mut)}
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px;margin-top:4px;color:#fff}
+.c-menu{background:var(--menu)}.c-web{background:var(--web)}.c-agenda{background:var(--agenda)}
+.arrow{flex:none;color:var(--mut);font-size:22px}
+.empty{color:var(--mut);text-align:center;padding:30px 0}
+/* vista negocio */
+.hero{background:var(--brand);color:#fff;padding:6px 0 22px;margin-bottom:14px}
+.hero .wrap{display:flex;gap:14px;align-items:center}
+.hero .lg{width:64px;height:64px;border-radius:18px;font-size:24px}
+.hero h1{font-size:clamp(24px,6.5vw,34px);font-weight:900}
+.hero p{margin:4px 0 0;font-size:14px;opacity:.85}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.facts a,.facts span{font-size:13px;background:#ffffff1a;border-radius:99px;padding:5px 10px;text-decoration:none}
+.lead{font-size:15px;color:var(--mut);margin:4px 0 12px}
+.offer{background:var(--card);border:1px solid var(--line);border-radius:20px;margin-bottom:12px;overflow:hidden}
+.offer>summary{list-style:none;display:flex;gap:12px;align-items:center;padding:16px;cursor:pointer}
+.offer>summary::-webkit-details-marker{display:none}
+.rank{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font:900 16px Archivo}
+.offer h2{font-size:20px;font-weight:900}
+.offer .sub{font-size:13px;color:var(--mut)}
+.offer .rec{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ok)}
+.offer>summary .tog{margin-left:auto;font-size:22px;color:var(--mut);transition:transform .2s}
+.offer[open]>summary .tog{transform:rotate(180deg)}
+.body{padding:0 16px 18px}
+.tip{background:#fff7e6;border:1px dashed #f0c36b;border-radius:14px;margin:0 0 14px;font-size:14px}
+.tip summary{padding:10px 12px;font-weight:700;cursor:pointer}
+.tip div{padding:0 12px 12px}
+.plan{border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;position:relative}
+.plan.best{border-color:var(--ok)}
+.plan .tag{position:absolute;top:-10px;right:12px;background:var(--ok);color:#fff;font-size:11px;font-weight:800;border-radius:99px;padding:3px 9px}
+.plan h3{font-size:17px}
+.plan .pr{font:900 24px Archivo;margin:4px 0 0}
+.plan .pr small{font:600 13px Figtree;color:var(--mut)}
+.plan .mes{font-size:13px;font-weight:700;color:var(--mut)}
+.plan ul{margin:8px 0 10px;padding-left:18px;font-size:14px}
+.plan li{margin:2px 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border-radius:14px;border:0;font-weight:800;text-decoration:none;font-size:15px}
+.btn.pri{background:var(--brand);color:#fff}
+.btn.sec{background:#f0ede6;color:var(--ink)}
+.btn+ .btn{margin-top:8px}
+.sect{font:800 13px Archivo;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:18px 0 8px}
+.ways{display:grid;gap:8px}
+.way{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fbfaf7}
+.way b{font-size:15px}
+.way .pr{font:900 19px Archivo}
+.way p{margin:2px 0 0;font-size:13px;color:var(--mut)}
+.kit{background:linear-gradient(135deg,#1b1c22,#3a1d10);color:#fff;border-radius:16px;padding:14px;margin-top:12px}
+.kit .pr{font:900 22px Archivo}
+.kit p{margin:4px 0 0;font-size:14px;opacity:.9}
+/* armador web */
+.build label{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.build input[type=checkbox],.build input[type=radio]{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--web)}
+.build .x{flex:1}
+.build .x small{display:block;color:var(--mut);font-size:13px}
+.build .v{font-weight:800;white-space:nowrap;font-size:14px}
+.total{background:var(--brand);color:#fff;border-radius:16px;padding:14px;margin-top:12px}
+.total .row{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.total .big{font:900 26px Archivo}
+.total small{opacity:.7;font-size:12px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:6px 0 6px 38px;font-size:15px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:5px;width:26px;height:26px;border-radius:50%;background:var(--agenda);color:#fff;display:grid;place-items:center;font:800 13px Archivo}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tool{border:1px solid var(--line);border-radius:14px;padding:10px;font-size:13px;background:#fbfaf7}
+.tool b{display:block;font-size:14px}
+.note{font-size:12px;color:var(--mut);margin-top:10px}
+.ej{background:#f3f0ff;border-radius:12px;padding:10px 12px;font-size:14px;margin:10px 0 4px}
+.para{font-size:14px;margin-top:6px}
+.wa{background:#e7ffdb;border:1px solid #c5ecb0;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:14px;white-space:pre-wrap;word-break:break-word}
+.foot{text-align:center;color:var(--mut);font-size:12px;margin-top:26px}
+@media (min-width:600px){.ways{grid-template-columns:1fr 1fr 1fr}}
+</style></head>
+<body>
+<header class="top"><div class="wrap" id="hdr"></div></header>
+<main id="app"></main>
+<script src="datos.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLOR = {menu:'var(--menu)', web:'var(--web)', agenda:'var(--agenda)'};
+const NOMBRE = {menu:'Menú QR', web:'Página web', agenda:'Agenda por WhatsApp'};
+
+// ===== Precios (cambia aquí) =====
+const PLANES_MENU = [
+  {p:1, nombre:'Plan 1 · Solo ver el menú', precio:100000, incluye:['Carta completa con fotos y precios','Su logo y sus colores','Aviso de abierto o cerrado','Botón de cómo llegar en Google Maps','QR listo para imprimir']},
+  {p:2, nombre:'Plan 2 · Pedido por WhatsApp', precio:150000, incluye:['Todo lo del Plan 1','El cliente arma su pedido en el menú','Le llega a su WhatsApp con el total','Para llevar o a domicilio']},
+  {p:3, nombre:'Plan 3 · Platos en 3D', precio:210000, desde:true, incluye:['Todo lo del Plan 2','3 platos en 3D que el cliente gira y acerca','"Ver en su mesa" con la cámara del celular','Más platos en 3D se cotizan aparte']}
+];
+const COBRO_MENU = [
+  {nombre:'Autoeditable', precio:'$250.000', mes:'Pago único, sin mensualidad', txt:'El dueño cambia platos y precios en su hoja de Google y el menú se actualiza solo.', para:'Para el que cambia precios seguido.'},
+  {nombre:'Administrado', precio:'$100.000', mes:'+ $30.000 al mes, cambios incluidos', txt:'Nosotros hacemos todos los cambios que pida.', para:'Para el que no quiere tocar nada.'},
+  {nombre:'Por cambio', precio:'$100.000', mes:'Sin mensualidad · $15.000 por cambio', txt:'Instalación única; cada cambio de platos o precios se cobra aparte.', para:'Para el que casi nunca cambia la carta.'}
+];
+const WEB = {visita:450000, lista:600000};
+const EXTRAS_WEB = [
+  {id:'dom', nombre:'Dominio propio (.com o .com.co)', det:'sunegocio.com, a su nombre; usted paga la renovación cada año', anual:80000},
+  {id:'pag', nombre:'Página adicional', det:'Ej.: galería, nosotros, servicios detallados', unico:80000, cant:true},
+  {id:'menu', nombre:'Carta con pedido a WhatsApp dentro de la web', det:'El menú QR Plan 2 integrado', unico:150000},
+  {id:'gal', nombre:'Galería de fotos y videos', det:'Trabajos, platos o instalaciones', unico:60000},
+  {id:'gmb', nombre:'Arreglar su ficha de Google Maps', det:'Fotos, horario, enlace a la web', unico:80000},
+  {id:'form', nombre:'Formulario de cotización o contacto', det:'Le llega al correo o WhatsApp', unico:50000},
+  {id:'mant', nombre:'Mantenimiento mensual (página administrada)', det:'La alojamos y cuidamos nosotros; cambios de precios, fotos y textos incluidos', mensual:30000},
+  {id:'mail', nombre:'Correo con su dominio', det:'ventas@sunegocio.com (Google)', mensual:30000}
+];
+const AGENDA = [
+  {nombre:'Plan Normal · Agenda en línea', inst:700000, mes:130000, incluye:['Enlace de reservas para Instagram, Google Maps y estados','El cliente elige servicio, profesional, día y hora','Confirmación por WhatsApp al cliente','Recordatorio el día anterior con Confirmar o Cambiar','Panel con la agenda del día']},
+  {nombre:'Plan Premium · Recepcionista por WhatsApp', inst:1200000, mes:200000, incluye:['Todo lo del Plan Normal','Contesta el WhatsApp las 24 horas','Entiende texto y notas de voz','Agenda, cambia o cancela conversando','Resumen diario de la agenda al dueño']},
+  {nombre:'Para empezar · Sin instalación', inst:0, mes:150000, incluye:['Plan Normal completo','$0 de instalación','Permanencia de 6 meses']}
+];
+// =================================
+
+// Orden de las 3 ofertas y nota de venta para cada negocio.
+function plan(x){
+  const k = x.pdf, por = x.por;
+  const kit = k === 'KIT FIN DE AÑO' ? 'fin' : k === 'KIT PLUS' ? 'plus' : null;
+  let orden, notas = {};
+  if (x.tipo === 'comida') {
+    if (k === 'PÁGINA WEB') {
+      orden = ['web','menu','agenda'];
+      notas.web = por + '. Muéstrele la página con su nombre y luego cómo se ve en Google.';
+      notas.menu = 'Cuando le guste la web, ofrezca la carta en QR (Plan 2) para que los pedidos lleguen al WhatsApp.';
+    } else {
+      orden = ['menu','web','agenda'];
+      notas.menu = (kit === 'fin' ? 'Véndalo como Kit Fin de Año $220.000: video de Año Nuevo + menú con pedido. '
+        : kit === 'plus' ? 'Véndalo como Kit Plus $450.000: kit de fin de año + página web, hasta el 31. '
+        : k === 'MENÚ QR · PLAN 1' ? 'Empiece por el Plan 1 ($100.000), y si le gusta suba al Plan 2. '
+        : 'Muestre el Plan 2: arme un pedido delante de él y enséñele cómo le llegaría. ') + por + '.';
+      notas.web = kit === 'plus' ? 'Ya va incluida en el Kit Plus. Muéstrela para cerrar.' : 'Segundo paso: la página hace que lo encuentren en Google con su carta y su WhatsApp.';
+    }
+    notas.agenda = 'Solo si reciben reservas de mesa, cumpleaños o eventos. Si no, no la ofrezca.';
+  } else if (x.tipo === 'mascotas') {
+    orden = ['menu','web','agenda'];
+    notas.menu = 'Úselo como catálogo: productos con foto y pedido a su WhatsApp. ' + por + '.';
+    notas.web = 'Página con productos, horario y botón de WhatsApp para salir en Google.';
+    notas.agenda = 'Solo si hacen baño y peluquería de mascotas con cita.';
+  } else if (x.tipo === 'barberia' || (x.tipo === 'belleza' && k.startsWith('AGENDA'))) {
+    orden = ['agenda','web','menu'];
+    notas.agenda = (k === 'AGENDA · CIERRE FÁCIL' ? 'Ofrezca entrar sin instalación: $0 hoy y $150.000 al mes por 6 meses. ' : 'Ofrezca el Plan Normal. ') + por + '. Haga que él mismo reserve en la demo con su nombre.';
+    notas.web = 'Página con servicios, precios, fotos de trabajos y botón de reservar.';
+    notas.menu = 'Lista de servicios y precios con un QR en el espejo o en la caja. Es lo más barato para empezar.';
+  } else if (x.tipo === 'belleza') {
+    orden = ['web','agenda','menu'];
+    notas.web = por + '. Muéstrele la página con su nombre y sus servicios.';
+    notas.agenda = 'Si trabaja con citas, la agenda evita que las clientas fallen. Ofrézcala después de la web.';
+    notas.menu = 'Lista de servicios y precios con QR en recepción. Lo más barato para empezar.';
+  } else if (x.tipo === 'gimnasio') {
+    orden = ['web','agenda','menu'];
+    notas.web = por + '. En enero la gente busca gimnasio en Google: que lo encuentren con planes y precios.';
+    notas.agenda = 'Para reservar clases o valoración física. Ofrézcala solo si tienen clases con cupo.';
+    notas.menu = 'Planes y precios con un QR en la recepción.';
+  } else {
+    orden = ['web','agenda','menu'];
+    notas.web = por + '. Muéstrele la página con su nombre.';
+    notas.agenda = 'Citas de consulta, vacunas y peluquería con recordatorio por WhatsApp.';
+    notas.menu = 'Lista de servicios y productos con QR en el mostrador.';
+  }
+  return {orden, notas, kit};
+}
+const top1 = x => plan(x).orden[0];
+function logo(x, cls='lg'){ const c = PALETA[x.tipo]; return `<div class="${cls}" style="background:${c[0]};color:${c[1]}">${esc(iniciales(x.nombre))}</div>`; }
+const nichoAgenda = x => x.tipo==='gimnasio'?'gimnasio':x.tipo==='comida'?'restaurante':x.tipo==='veterinaria'||x.tipo==='mascotas'?'veterinaria':x.tipo==='barberia'?'':/uñas/i.test(x.cat)?'salon de unas':/spa/i.test(x.cat)?'spa':/pelu/i.test(x.cat)?'peluqueria':'clinica estetica';
+
+function lista(){
+  $('#hdr').innerHTML = `<div class="mark">AKTH<span>L</span>ON</div><div class="sp"></div><small>${NEGOCIOS.length} negocios</small>`;
+  const q = (sessionStorage.getItem('q')||'');
+  $('#app').innerHTML = `<div class="wrap"><div class="search"><input id="q" type="search" placeholder="Buscar negocio o número" value="${esc(q)}" autocomplete="off"></div><div id="res"></div></div>`;
+  const pinta = () => {
+    const t = $('#q').value.trim().toLowerCase(); sessionStorage.setItem('q', $('#q').value);
+    let html = '', last = '';
+    RUTA.forEach(b => {
+      const xs = b.negocios.map(a => negocio(a[0])).filter(x => !t || x.nombre.toLowerCase().includes(t) || String(x.n) === t || x.cat.toLowerCase().includes(t));
+      if (!xs.length) return;
+      if (b.dia !== last) { html += `<div class="day">${esc(b.dia)}</div>`; last = b.dia; }
+      html += `<div class="blk">${esc(b.bloque)}</div>` + xs.map(x => { const o = top1(x); return `
+        <a class="biz" href="#/n/${x.n}"><div class="num">${x.n}</div>${logo(x)}<div class="tx"><b>${esc(x.nombre)}</b>
+        <div class="meta">${esc(x.cat)} · ★ ${x.rating.toFixed(1).replace('.',',')} (${x.resenas.toLocaleString('es-CO')}) · ${esc(x.horario)}</div>
+        <span class="chip c-${o}">${NOMBRE[o]}</span></div><div class="arrow">›</div></a>`; }).join('');
+    });
+    $('#res').innerHTML = html || '<p class="empty">No encontré ese negocio.</p>';
+  };
+  $('#q').addEventListener('input', pinta); pinta();
+  const y = sessionStorage.getItem('y'); if (y) setTimeout(() => scrollTo(0, +y), 0);
+}
+
+function secMenu(x, P){
+  const rec = x.pdf === 'MENÚ QR · PLAN 1' ? 1 : 2;
+  let h = PLANES_MENU.map(p => `
+    <div class="plan${p.p===rec?' best':''}">${p.p===rec?'<span class="tag">Recomendado</span>':''}
+      <h3>${esc(p.nombre)}</h3>
+      <div class="pr">${p.desde?'Desde ':''}${fmt(p.precio)} <small>pago único</small></div>
+      <div class="mes">Sin mensualidad (vea abajo cómo se cobran los cambios)</div>
+      <ul>${p.incluye.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
+      <a class="btn pri" href="menu.html?n=${x.n}&p=${p.p}" target="_blank" rel="noopener">Ver el menú de ${esc(x.nombre.split(' (')[0])} ›</a>
+    </div>`).join('');
+  h += `<div class="sect">Cómo se cobran los cambios a la carta</div><div class="ways">` + COBRO_MENU.map((w,i) => `
+    <div class="way"><b>${i+1}. ${esc(w.nombre)}</b><div class="pr">${esc(w.precio)}</div><p><b>${esc(w.mes)}</b></p><p>${esc(w.txt)}</p><p>${esc(w.para)}</p></div>`).join('') + `</div>`;
+  if (P.kit) h += P.kit === 'fin'
+    ? `<div class="kit"><b>Kit Fin de Año</b><div class="pr">$220.000</div><p>Video animado de Año Nuevo para sus estados y redes + menú QR con pedido a su WhatsApp.</p></div>`
+    : `<div class="kit"><b>Kit Plus</b><div class="pr">$450.000</div><p>Video animado de Año Nuevo + menú QR con pedido + página web. Hasta el 31 de diciembre.</p></div>`;
+  return h;
+}
+const PLANES_WEB = [
+  {id:'visita', nombre:'Página sencilla', precio:450000, mes:30000,
+   trae:['Una página con todo: inicio, servicios o carta, horario y ubicación','Botón directo a su WhatsApp','Enlace a sus reseñas reales de Google','Se ve perfecta en el celular'],
+   mesTrae:['La alojamos en nuestra cuenta y la mantenemos en línea','Hasta 2 cambios al mes (precios, fotos o textos)','Soporte por WhatsApp de lunes a sábado','Copia de seguridad de su página']},
+  {id:'lista', nombre:'Página completa', precio:600000, mes:50000,
+   trae:['Todo lo de la sencilla','Varias secciones: nosotros, galería, servicios o carta completa','Diseño más a la medida de su marca','Formulario de contacto'],
+   mesTrae:['Todo lo de la mensualidad sencilla','Hasta 5 cambios al mes','Promoción del mes actualizada en la página','Renovación del dominio incluida']}
+];
+function secWeb(x){
+  const nombre = x.nombre.split(' (')[0];
+  return PLANES_WEB.map((p,i) => `
+    <div class="plan${i===0?' best':''}">${i===0?`<span class="tag">Hecha para ${esc(nombre)}</span>`:''}
+      <h3>${esc(p.nombre)}</h3>
+      <div class="pr">${fmt(p.precio)} <small>pago único</small></div>
+      <ul>${p.trae.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+      <div class="ways" style="grid-template-columns:1fr;margin-bottom:10px">
+        <div class="way"><b>Sin mensualidad</b><div class="pr">$0 al mes</div><p>Queda en su propia cuenta gratis de Netlify. Es 100 % suya. Cambios después: $15.000 cada uno.</p></div>
+        <div class="way"><b>Con mensualidad</b><div class="pr">${fmt(p.mes)} al mes</div><ul style="margin:4px 0 0;padding-left:18px;font-size:13px">${p.mesTrae.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
+      </div>
+      ${i===0?`<a class="btn pri" href="web.html?n=${x.n}" target="_blank" rel="noopener">Ver su página ›</a>`:''}
+    </div>`).join('') + `
+    <div class="sect">¿De quién es la página?</div>
+    <div class="ways" style="grid-template-columns:1fr">
+      <div class="way"><b>Sin mensualidad: es 100 % suya</b><p>Queda en una cuenta gratis de Netlify a su nombre, que creamos con su Gmail el día de la entrega. La contraseña la pone usted. No depende de nosotros: su página sigue en pie pase lo que pase.</p></div>
+      <div class="way"><b>Con mensualidad: nosotros la cuidamos</b><p>La página queda alojada y mantenida por AKTHLON, con los cambios del mes incluidos. Cambios por encima del límite: $15.000 cada uno.</p></div>
+      <div class="way"><b>Dominio (opcional)</b><p>Si compra sunegocio.com, queda a su nombre y con su correo. La renovación de cada año la paga usted, salvo en la mensualidad de la página completa, que la incluye.</p></div>
+    </div>
+    <div class="sect">Arme su página</div>
+    <div class="build" id="build">
+      ${PLANES_WEB.map((p,i) => `<label><input type="radio" name="base" value="${p.id}"${i===0?' checked':''}><span class="x">${esc(p.nombre)}<small>${i===0?'Precio de hoy, en la visita':'Más secciones y diseño a la medida'}</small></span><span class="v">${fmt(p.precio)}</span></label>`).join('')}
+      <label><input type="radio" name="mes" value="no" checked><span class="x">Sin mensualidad<small>Queda en su propia cuenta</small></span><span class="v">$0/mes</span></label>
+      <label><input type="radio" name="mes" value="si"><span class="x">Con mensualidad<small>La alojamos y la cuidamos nosotros</small></span><span class="v" id="vmes"></span></label>
+      ${EXTRAS_WEB.filter(e => e.id!=='mant').map(e => `<label><input type="checkbox" data-x="${e.id}"><span class="x">${esc(e.nombre)}<small>${esc(e.det)}</small></span><span class="v">${e.anual?'+'+fmt(e.anual)+'/año':e.mensual?'+'+fmt(e.mensual)+'/mes':'+'+fmt(e.unico)}${e.cant?' c/u':''}</span></label>`).join('')}
+    </div>
+    <div class="total" id="tot"></div>
+    <p class="note">Sin dominio propio la página queda gratis en una dirección como sunegocio.netlify.app.</p>`;
+}
+function calcWeb(){
+  const b = document.querySelector('input[name=base]:checked'); if (!b) return;
+  const P = PLANES_WEB.find(p => p.id === b.value);
+  const adm = (document.querySelector('input[name=mes]:checked')||{}).value === 'si';
+  if ($('#vmes')) $('#vmes').textContent = '+' + fmt(P.mes) + '/mes';
+  let unico = P.precio, anual = 0, mensual = adm ? P.mes : 0;
+  document.querySelectorAll('#build input[data-x]').forEach(c => { if (!c.checked) return; const e = EXTRAS_WEB.find(z => z.id === c.dataset.x);
+    if (e.id === 'dom' && adm && P.id === 'lista') return; unico += e.unico||0; anual += e.anual||0; mensual += e.mensual||0; });
+  $('#tot').innerHTML = `<div class="row"><span>Pago único</span><span class="big">${fmt(unico)}</span></div>
+    <div class="row"><span>Cada año</span><b>${anual?fmt(anual):'$0'}</b></div><div class="row"><span>Cada mes</span><b>${mensual?fmt(mensual):'$0'}</b></div>
+    <div class="row" style="border-top:1px solid #ffffff33;margin-top:6px;padding-top:8px"><span>Dónde queda</span><b>${adm?'Administrada por AKTHLON':'En su propia cuenta'}</b></div>
+    <small>${adm?'Nosotros la alojamos y hacemos los cambios del mes.':'Es 100 % suya; cada cambio después vale $15.000.'} No paga nada hasta que vea el diseño y le guste.</small>`;
+}
+function palabrasAgenda(x){
+  if (x.tipo==='barberia') return {cita:'turno', pro:'su barbero', ej:'quiero corte con Dani el sábado'};
+  if (x.tipo==='gimnasio') return {cita:'clase o valoración', pro:'el entrenador', ej:'quiero una valoración el sábado en la mañana'};
+  if (x.tipo==='comida') return {cita:'reserva', pro:'la zona', ej:'quiero mesa para 6 el sábado a las 7'};
+  if (x.tipo==='veterinaria'||x.tipo==='mascotas') return {cita:'cita', pro:'el veterinario', ej:'quiero baño para mi perro el sábado'};
+  return {cita:'cita', pro:'su profesional', ej:'quiero uñas semipermanentes el sábado'};
+}
+function textosWA(x, link){
+  const n = x.nombre.split(' (')[0], w = palabrasAgenda(x);
+  return {
+    bienvenida: `¡Hola! 👋 Gracias por escribir a ${n}.\nAgende su ${w.cita} en menos de un minuto aquí:\n${link}\nElige el servicio, ${w.pro} y la hora, y le llega la confirmación por WhatsApp.\nSi tiene otra pregunta, escríbanos y le respondemos apenas podamos.`,
+    ausencia: `Hola, gracias por escribir a ${n} 🌙\nEn este momento estamos fuera de horario.\nPuede agendar su ${w.cita} ahora mismo aquí:\n${link}\nApenas abramos respondemos su mensaje.`
+  };
+}
+function secAgenda(x){
+  const n = nichoAgenda(x), nombre = x.nombre.split(' (')[0], w = palabrasAgenda(x);
+  const qs = 'b=' + encodeURIComponent(nombre) + '&c=Piedecuesta' + (n ? '&n=' + encodeURIComponent(n) : '');
+  const link = new URL('agenda/?' + qs, location.href.split('#')[0]).href;
+  const t = textosWA(x, link);
+  const rec = x.pdf==='AGENDA · CIERRE FÁCIL' ? 2 : 0;
+  const tag = i => i===rec ? '<span class="tag">Recomendado</span>' : '';
+  const li = a => `<ul>${a.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`;
+  return `
+    <p class="lead" style="margin-top:0">En los dos planes el cliente agenda solo. La diferencia: con un <b>enlace</b>, o <b>conversando por WhatsApp</b>.</p>
+    <div class="plan${rec===0?' best':''}">${tag(0)}<h3>Plan Normal · Agenda con enlace</h3>
+      <div class="pr">${fmt(700000)} <small>instalación</small></div><div class="mes">+ ${fmt(130000)} al mes</div>
+      <div class="ej"><b>Ejemplo:</b> un cliente escribe "¿tiene cupo mañana?". Le llega solo el mensaje de bienvenida con el enlace; ahí elige servicio, ${esc(w.pro)}, día y hora, y solo ve lo libre.</div>
+      ${li(['Enlace de reservas para Instagram, Google Maps y estados','Confirmación por WhatsApp y recordatorio el día anterior con Confirmar o Cambiar','Aviso al dueño de cada reserva y panel con la agenda de cada profesional','Si alguien cancela, el horario se libera solo','Incluido: mensaje de bienvenida automático en el WhatsApp Business de siempre del negocio, con el enlace (sale al primer mensaje o tras 14 días sin hablar)','Incluido: mensaje de ausencia fuera de horario, también con el enlace'])}
+      <div class="para"><b>Para quién:</b> negocios que hoy agendan a mano por WhatsApp o por teléfono y quieren que no les falten clientes. Es el más fácil de vender.</div>
+      <div class="sect" style="margin-top:12px">Mensaje de bienvenida</div><div class="wa">${esc(t.bienvenida)}</div>
+      <div class="sect">Mensaje de ausencia</div><div class="wa">${esc(t.ausencia)}</div>
+      <p class="note">Estos mensajes no contestan cada pregunta del cliente: solo saludan y mandan el enlace. Para que todo se conteste solo está el Premium. Se activan gratis en WhatsApp Business › Herramientas para la empresa.</p>
+    </div>
+    <div class="plan"><h3>Plan Premium · Recepcionista por WhatsApp</h3>
+      <div class="pr">${fmt(1200000)} <small>instalación</small></div><div class="mes">+ ${fmt(200000)} al mes</div>
+      <div class="ej"><b>Ejemplo:</b> a las 11 p. m. un cliente manda una nota de voz: "${esc(w.ej)}". El sistema le contesta solo, le dice qué horas hay libres, agenda en el mismo chat y le confirma.</div>
+      ${li(['Todo lo del Plan Normal','Contesta el WhatsApp las 24 horas, también notas de voz','Responde precios, dirección y horarios','Cambia o cancela citas conversando','Resumen diario de la agenda al dueño'])}
+      <div class="para"><b>Para quién:</b> negocios con muchos mensajes al día, o que pierden clientes de noche y los fines de semana porque nadie contesta.</div>
+    </div>
+    <div class="plan${rec===2?' best':''}">${tag(2)}<h3>Para empezar · Sin instalación</h3>
+      <div class="pr">$0 <small>instalación</small></div><div class="mes">+ ${fmt(150000)} al mes, permanencia de 6 meses</div>
+      ${li(['Plan Normal completo, con bienvenida y ausencia','Ideal para negocios pequeños que no quieren pagar de entrada'])}
+    </div>
+    <a class="btn pri" href="agenda/index.html?${qs}" target="_blank" rel="noopener">Probar la reserva de ${esc(nombre)} ›</a>
+    <a class="btn sec" href="agenda/panel.html?${qs}" target="_blank" rel="noopener">Ver el panel del dueño (clave 1234)</a>
+    <div class="sect">Con qué funciona</div>
+    <div class="tools"><div class="tool"><b>Google Calendar</b>Ahí quedan guardadas las citas</div><div class="tool"><b>WhatsApp</b>Confirmaciones y recordatorios automáticos</div>
+    <div class="tool"><b>WhatsApp Business</b>Bienvenida y ausencia con el enlace</div><div class="tool"><b>Panel del dueño</b>La agenda de cada profesional</div></div>
+    <div class="sect">Qué necesita el negocio</div>
+    <ul style="margin:0;padding-left:18px;font-size:15px"><li>Una cuenta de Google</li><li>Un celular con número nuevo solo para los avisos (su WhatsApp de siempre sigue igual)</li><li>Sus servicios, precios, profesionales y horarios</li></ul>
+    <p class="note">5 clientes al mes que no llegan × $30.000 = $150.000 perdidos. El recordatorio se paga solo.</p>`;
+}
+function vista(n){
+  const x = negocio(n); if (!x) { location.hash = ''; return; }
+  const P = plan(x);
+  $('#hdr').innerHTML = `<button class="back" onclick="location.hash=''">‹ Negocios</button><div class="sp"></div><div class="mark">AKTH<span>L</span>ON</div>`;
+  const cuerpo = {menu: () => secMenu(x, P), web: () => secWeb(x), agenda: () => secAgenda(x)};
+  const sub = {menu:'Su carta en el celular de sus clientes', web:'Que lo encuentren en Google', agenda:'Reservas y recordatorios automáticos'};
+  $('#app').innerHTML = `
+    <section class="hero"><div class="wrap">${logo(x)}<div><h1>${esc(x.nombre)}</h1><p>${esc(x.cat)} · ${esc(x.dir)}</p>
+      <div class="facts"><span>★ ${x.rating.toFixed(1).replace('.',',')} (${x.resenas.toLocaleString('es-CO')} reseñas)</span><a href="${mapsDe(x)}" target="_blank" rel="noopener">Ver en Maps</a></div></div></div></section>
+    <div class="wrap"><p class="lead">3 formas de vender más con su negocio, en orden de lo que más le sirve:</p>
+    ${P.orden.map((o,i) => `
+      <details class="offer" ${i===0?'open':''} data-o="${o}">
+        <summary><div class="rank" style="background:${COLOR[o]}">${i+1}</div><div>${i===0?'<div class="rec">Lo que más le sirve</div>':''}<h2>${NOMBRE[o]}</h2><div class="sub">${sub[o]}</div></div><span class="tog">⌄</span></summary>
+        <div class="body"><details class="tip"><summary>💡 Cómo venderla</summary><div>${esc(P.notas[o])}</div></details>${cuerpo[o]()}</div>
+      </details>`).join('')}
+    <p class="foot">No paga nada hasta que vea el diseño y le guste.</p></div>`;
+  document.querySelectorAll('#build input').forEach(i => i.addEventListener('change', calcWeb)); calcWeb();
+  scrollTo(0,0);
+}
+
+function ruta(){
+  const m = location.hash.match(/^#\/n\/(\d+)/);
+  if (m) vista(m[1]); else lista();
+}
+addEventListener('scroll', () => { if (!location.hash) sessionStorage.setItem('y', scrollY); }, {passive:true});
+addEventListener('hashchange', ruta); ruta();
+</script>
+</body></html>

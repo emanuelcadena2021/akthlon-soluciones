@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panel de la agenda</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d6b5c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="estilos.css">
+<style>
+  /* Layout: barra superior, cifras del día, y la agenda con una columna por barbero (scroll lateral en celular). */
+  .envoltura { max-width: 1180px; margin: 0 auto; padding: calc(16px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 16px; }
+  .tarjeta { background: var(--tarjeta); border-radius: 18px; box-shadow: var(--sombra); padding: 18px; min-width: 0; }
+
+  /* Entrada */
+  .entrada { max-width: 380px; margin: 10vh auto 0; text-align: center; }
+  .entrada h1 { font-size: 26px; font-weight: 800; margin: 10px 0 6px; }
+  .entrada p { color: var(--texto-suave); margin: 0 0 18px; }
+  .entrada input { width: 100%; border: 1.5px solid var(--borde); border-radius: 12px; padding: 13px 14px; font-size: 18px; text-align: center; letter-spacing: .2em; background: var(--tarjeta); margin-bottom: 12px; }
+  .entrada input:focus { border-color: var(--verde); outline: none; }
+  .pista { font-size: 13px; color: var(--texto-suave); margin-top: 12px; }
+
+  /* Barra */
+  .barra { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: var(--verde); color: #fff; border-radius: 18px; padding: 14px 16px; }
+  .barra h1 { font-size: 20px; font-weight: 800; }
+  .barra small { opacity: .8; display: block; font-size: 13px; }
+  .fechas { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .fechas button, .fechas input { border: 0; border-radius: 10px; padding: 8px 12px; background: rgba(255, 255, 255, .15); color: #fff; font-weight: 600; }
+  .fechas input { color-scheme: dark; }
+  .fechas button:hover { background: rgba(255, 255, 255, .25); }
+  .barra .acc { display: flex; gap: 8px; flex-wrap: wrap; }
+  .barra .acc a, .barra .acc button { border: 1px solid rgba(255, 255, 255, .35); background: transparent; color: #fff; border-radius: 999px; padding: 7px 14px; font-weight: 600; font-size: 13px; text-decoration: none; }
+
+  /* Cifras */
+  .cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+  .cifra { padding: 16px; }
+  .cifra .valor { font-family: var(--f-titulo); font-size: 30px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; margin-top: 4px; }
+  .cifra .det { color: var(--texto-suave); font-size: 13px; }
+
+  /* Agenda */
+  .agenda-envoltura { overflow-x: auto; padding: 0; }
+  .agenda { display: grid; min-width: calc(64px + var(--cols) * 170px); position: relative; }
+  .agenda-cab { display: grid; grid-template-columns: 64px repeat(var(--cols), minmax(170px, 1fr)); position: sticky; top: 0; background: var(--tarjeta); z-index: 3; border-bottom: 1px solid var(--borde); }
+  .agenda-cab div { padding: 12px; display: flex; gap: 10px; align-items: center; min-width: 0; }
+  .avatar { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 13px; flex: none; }
+  .agenda-cab strong { display: block; font-size: 15px; }
+  .agenda-cab small { color: var(--texto-suave); font-size: 12px; }
+  .agenda-cuerpo { display: grid; grid-template-columns: 64px repeat(var(--cols), minmax(170px, 1fr)); position: relative; }
+  .horas-col div { height: var(--fila); font-size: 12px; color: var(--texto-suave); text-align: right; padding: 0 10px 0 0; transform: translateY(-8px); font-variant-numeric: tabular-nums; }
+  .col { position: relative; border-left: 1px solid var(--borde); background-image: linear-gradient(var(--borde) 1px, transparent 1px); background-size: 100% var(--fila); }
+  .cerrado { position: absolute; left: 0; right: 0; background: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--borde) 70%, transparent) 6px 7px); }
+  .cita {
+    position: absolute; left: 6px; right: 6px; border-radius: 10px; padding: 6px 9px; overflow: hidden; text-align: left; border: 0;
+    color: #fff; font-size: 12.5px; line-height: 1.3; box-shadow: 0 2px 6px rgba(0, 0, 0, .12);
+  }
+  .cita strong { display: block; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cita .h { opacity: .9; font-variant-numeric: tabular-nums; }
+  .cita .estado { position: absolute; top: 6px; right: 7px; font-size: 11px; background: rgba(255, 255, 255, .25); border-radius: 999px; padding: 1px 7px; }
+  .cita.bloqueo { background: var(--borde) !important; color: var(--texto-suave); box-shadow: none; }
+  .libre { position: absolute; left: 6px; right: 6px; border-radius: 10px; border: 2px dashed var(--ok); color: var(--ok); display: grid; place-items: center; font-weight: 700; font-size: 13px; animation: aparece .3s ease-out; background: color-mix(in srgb, var(--ok) 8%, transparent); }
+  .ahora { position: absolute; left: 64px; right: 0; height: 2px; background: var(--peligro); z-index: 2; }
+  .ahora::before { content: ""; position: absolute; left: -5px; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: var(--peligro); }
+  .estado-carga { padding: 30px; text-align: center; color: var(--texto-suave); }
+
+  /* Detalle */
+  .velo { position: fixed; inset: 0; background: rgba(8, 20, 17, .45); display: grid; align-items: end; justify-items: center; z-index: 20; padding: 16px; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+  @media (min-width: 700px) { .velo { align-items: center; } }
+  .detalle { width: 100%; max-width: 420px; background: var(--tarjeta); border-radius: 20px; padding: 20px; animation: aparece .2s ease-out; }
+  .detalle h2 { font-size: 22px; font-weight: 800; margin: 6px 0 12px; }
+  .detalle dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin: 0 0 16px; }
+  .detalle dt { color: var(--texto-suave); }
+  .detalle dd { margin: 0; font-weight: 600; word-break: break-word; }
+  .detalle .botones { display: grid; gap: 8px; }
+  .confirmar-cancel { background: var(--peligro-suave); color: var(--peligro); border-radius: 12px; padding: 12px; font-size: 14px; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<div class="envoltura">
+  <section class="tarjeta entrada" id="entrada">
+    <div class="eyebrow" id="ent-nombre">Barbería</div>
+    <h1>Panel de la agenda</h1>
+    <p>Escribe la clave para ver la agenda.</p>
+    <form id="form-clave">
+      <input id="clave" type="password" inputmode="numeric" autocomplete="current-password" aria-label="Clave del panel" placeholder="••••">
+      <div id="ent-error" class="aviso error" role="alert" hidden style="margin-bottom:12px"></div>
+      <button class="btn bloque" type="submit">Entrar</button>
+    </form>
+    <p class="pista" id="pista"></p>
+  </section>
+
+  <div id="app" hidden style="display:grid;gap:16px">
+    <header class="barra">
+      <div><h1 id="b-nombre">Barbería</h1><small id="b-sub">Agenda</small></div>
+      <div class="fechas">
+        <button type="button" id="f-ant" aria-label="Día anterior">‹</button>
+        <button type="button" id="f-hoy">Hoy</button>
+        <button type="button" id="f-sig" aria-label="Día siguiente">›</button>
+        <input type="date" id="f-dia" aria-label="Elegir día">
+      </div>
+      <div class="acc">
+        <a href="index.html" target="_blank" rel="noopener">+ Nueva reserva</a>
+        <button type="button" id="b-reiniciar" hidden>Reiniciar demo</button>
+        <button type="button" id="b-salir">Salir</button>
+      </div>
+    </header>
+
+    <section class="cifras">
+      <div class="tarjeta cifra"><div class="eyebrow">Reservas del día</div><div class="valor" id="c-total">0</div><div class="det" id="c-conf"></div></div>
+      <div class="tarjeta cifra"><div class="eyebrow">Ingresos estimados</div><div class="valor" id="c-ingresos">$0</div><div class="det">Según el precio de cada servicio</div></div>
+      <div class="tarjeta cifra"><div class="eyebrow">Próxima cita</div><div class="valor" id="c-prox" style="font-size:22px">—</div><div class="det" id="c-prox-det"></div></div>
+    </section>
+
+    <section class="tarjeta agenda-envoltura" id="agenda-env"><div class="estado-carga">Cargando agenda…</div></section>
+  </div>
+</div>
+<div id="velo" class="velo" hidden></div>
+
+<script src="config.js"></script>
+<script src="personaliza.js"></script>
+<script src="motor.js"></script>
+<script src="datos.js"></script>
+<script>
+(function () {
+  const M = window.MotorReservas;
+  const R = window.Reservas;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const PX_MIN = 48 / 30; // 48 px por cada media hora
+  let cfg = window.BARBERIA;
+  let clave = '';
+  let fecha = M.hoy(Date.now(), cfg);
+  let citas = [];
+  let libres = []; // huecos recién liberados (efecto "✓ libre")
+  let pedido = 0;
+  try { clave = sessionStorage.getItem('akthlon-panel-clave') || ''; } catch (e) { /* sin almacenamiento */ }
+
+  $('ent-nombre').textContent = cfg.nombre;
+  if (R.modo === 'demo') $('pista').textContent = 'Modo demo · clave: ' + (cfg.claveDemo || '1234');
+
+  const colorDe = (id) => (M.barbero(cfg, id) || {}).color || 'var(--verde)';
+  const iniciales = (n) => String(n).split(/\s+/).map((p) => p[0]).join('').slice(0, 2).toUpperCase();
+
+  function rango() {
+    // Desde la primera apertura hasta el último cierre de cualquier barbero ese día.
+    let a = 24 * 60, z = 0;
+    for (const b of cfg.barberos) for (const [x, y] of M.tramosDelDia(M.horarioDe(cfg, b), fecha)) { a = Math.min(a, x); z = Math.max(z, y); }
+    for (const c of citas) if (!c.bloqueo || c.finMin - c.inicioMin < 600) { a = Math.min(a, c.inicioMin); z = Math.max(z, c.finMin); }
+    if (z <= a) return [9 * 60, 18 * 60];
+    return [Math.floor(a / 60) * 60, Math.ceil(z / 60) * 60];
+  }
+
+  function pintaCifras() {
+    const reales = citas.filter((c) => !c.bloqueo);
+    $('c-total').textContent = reales.length;
+    const conf = reales.filter((c) => c.estado === 'confirmada').length;
+    $('c-conf').textContent = reales.length ? `${conf} confirmada${conf === 1 ? '' : 's'} por WhatsApp` : 'Sin reservas todavía';
+    $('c-ingresos').textContent = M.cop(reales.reduce((t, c) => t + (Number(c.precio) || 0), 0));
+    const ahoraMin = M.minutos(M.horaDe(Date.now(), cfg.offset));
+    const esHoy = fecha === M.hoy(Date.now(), cfg);
+    const prox = reales.find((c) => !esHoy || c.inicioMin >= ahoraMin);
+    $('c-prox').textContent = prox ? M.hora12(prox.inicioMin) : '—';
+    $('c-prox-det').textContent = prox ? `${prox.cliente} · ${prox.servicioNombre} con ${prox.barberoNombre}` : (esHoy ? 'No quedan citas hoy' : '');
+    $('b-sub').textContent = M.fechaLegible(fecha).replace(/^./, (x) => x.toUpperCase()) + (esHoy ? ' · hoy' : '');
+    $('f-dia').value = fecha;
+  }
+
+  function pintaAgenda() {
+    const [a, z] = rango();
+    const barberos = cfg.barberos;
+    const env = $('agenda-env');
+    env.style.setProperty('--cols', barberos.length);
+    env.style.setProperty('--fila', '48px');
+    const alto = (z - a) * PX_MIN;
+    const top = (min) => (min - a) * PX_MIN;
+    let horas = '';
+    for (let m = a; m < z; m += 30) horas += `<div>${m % 60 === 0 ? M.hora12(m).replace(':00', '') : ''}</div>`;
+    const columnas = barberos.map((b) => {
+      const tramos = M.tramosDelDia(M.horarioDe(cfg, b), fecha);
+      // zonas cerradas
+      let cerr = '', cursor = a;
+      for (const [x, y] of tramos.slice().sort((p, q) => p[0] - q[0])) { if (x > cursor) cerr += `<div class="cerrado" style="top:${top(cursor)}px;height:${(x - cursor) * PX_MIN}px"></div>`; cursor = Math.max(cursor, y); }
+      if (cursor < z) cerr += `<div class="cerrado" style="top:${top(cursor)}px;height:${(z - cursor) * PX_MIN}px"></div>`;
+      const suyas = citas.filter((c) => c.barbero === b.id || (c.bloqueo && !c.barbero));
+      const bloques = suyas.map((c) => {
+        const ini = Math.max(c.inicioMin, a), fin = Math.min(c.finMin, z);
+        if (fin <= ini) return '';
+        const h = Math.max(22, (fin - ini) * PX_MIN - 3);
+        if (c.bloqueo) return `<button type="button" class="cita bloqueo" data-id="${esc(c.id)}" style="top:${top(ini)}px;height:${h}px"><strong>${esc(c.titulo || 'Bloqueado')}</strong></button>`;
+        return `<button type="button" class="cita" data-id="${esc(c.id)}" style="top:${top(ini)}px;height:${h}px;background:${esc(colorDe(c.barbero))}">
+          ${c.estado === 'confirmada' ? '<span class="estado">✓ confirmó</span>' : ''}
+          <strong>${esc(c.cliente)}</strong><span class="h">${esc(M.hora12(c.inicioMin))} · ${esc(c.servicioNombre)}</span></button>`;
+      }).join('');
+      const lib = libres.filter((l) => l.barbero === b.id && l.fecha === fecha).map((l) => `<div class="libre" style="top:${top(l.inicioMin)}px;height:${Math.max(22, (l.finMin - l.inicioMin) * PX_MIN - 3)}px">✓ libre</div>`).join('');
+      return `<div class="col" style="height:${alto}px">${cerr}${bloques}${lib}</div>`;
+    }).join('');
+    const ahoraMin = M.minutos(M.horaDe(Date.now(), cfg.offset));
+    const linea = fecha === M.hoy(Date.now(), cfg) && ahoraMin >= a && ahoraMin <= z ? `<div class="ahora" style="top:${top(ahoraMin)}px" aria-label="Ahora"></div>` : '';
+    env.innerHTML = `<div class="agenda">
+      <div class="agenda-cab"><div></div>${barberos.map((b) => { const n = citas.filter((c) => c.barbero === b.id && !c.bloqueo).length; return `<div><span class="avatar" style="background:${esc(b.color || 'var(--verde)')}">${esc(iniciales(b.nombre))}</span><span><strong>${esc(b.nombre)}</strong><small>${n} cita${n === 1 ? '' : 's'}</small></span></div>`; }).join('')}</div>
+      <div class="agenda-cuerpo"><div class="horas-col">${horas}</div>${columnas}${linea}</div>
+    </div>`;
+  }
+
+  async function carga(silencioso) {
+    const yo = ++pedido;
+    if (!silencioso) $('agenda-env').innerHTML = '<div class="estado-carga">Cargando agenda…</div>';
+    try {
+      const lista = await R.agenda(cfg, { fecha, clave });
+      if (yo !== pedido) return;
+      citas = lista;
+      pintaCifras(); pintaAgenda();
+    } catch (e) {
+      if (yo !== pedido) return;
+      if (/clave/i.test(e.message)) return salir(e.message);
+      $('agenda-env').innerHTML = `<div class="estado-carga"><div class="aviso error" role="alert">${esc(e.message)}</div></div>`;
+    }
+  }
+
+  function abreDetalle(c, confirmando) {
+    const velo = $('velo');
+    const tel = String(c.telefono || '');
+    velo.innerHTML = `<div class="detalle" role="dialog" aria-modal="true" aria-label="Detalle de la cita">
+      <div class="eyebrow">${c.bloqueo ? 'Bloqueo de agenda' : 'Cita'}</div>
+      <h2>${esc(c.bloqueo ? (c.titulo || 'Bloqueado') : c.cliente)}</h2>
+      <dl>
+        <dt>Hora</dt><dd class="num">${esc(M.hora12(c.inicioMin))} – ${esc(M.hora12(c.finMin % 1440))}</dd>
+        ${c.bloqueo ? '' : `<dt>Servicio</dt><dd>${esc(c.servicioNombre)} · ${M.cop(c.precio)}</dd>
+        <dt>${esc((window.textosNegocio ? window.textosNegocio(cfg) : { Pro: 'Barbero' }).Pro)}</dt><dd>${esc(c.barberoNombre)}</dd>
+        <dt>WhatsApp</dt><dd class="num">${tel ? '+' + esc(tel) : '—'}</dd>
+        <dt>Estado</dt><dd>${c.estado === 'confirmada' ? '✓ Confirmó por WhatsApp' : 'Pendiente de confirmar'}</dd>`}
+      </dl>
+      ${c.bloqueo ? '<p class="pista" style="text-align:left">Este bloqueo se hizo en Google Calendar. Para quitarlo, bórralo allá.</p>' : ''}
+      ${confirmando ? `<div class="confirmar-cancel">¿Cancelar esta cita? El horario queda libre en la web al instante${R.modo === 'real' ? ' y al cliente le llega un aviso por WhatsApp' : ''}.</div>` : ''}
+      <div class="botones">
+        ${c.bloqueo ? '' : confirmando
+          ? `<button class="btn peligro" type="button" data-acc="cancelar-si">Sí, cancelar la cita</button><button class="btn secundario" type="button" data-acc="cancelar-no">No, dejarla</button>`
+          : `${tel && tel !== '573000000000' ? `<a class="btn secundario" href="https://wa.me/${esc(tel)}" target="_blank" rel="noopener">Escribirle por WhatsApp</a>` : ''}<button class="btn peligro" type="button" data-acc="cancelar">Cancelar cita</button>`}
+        <button class="btn secundario" type="button" data-acc="cerrar">Cerrar</button>
+      </div>
+      <div id="det-error" class="aviso error" role="alert" hidden style="margin-top:10px"></div>
+    </div>`;
+    velo.hidden = false;
+    velo.onclick = async (e) => {
+      if (e.target === velo) return cierra();
+      const b = e.target.closest('button');
+      if (!b) return;
+      const acc = b.dataset.acc;
+      if (acc === 'cerrar' || acc === 'cancelar-no') return acc === 'cerrar' ? cierra() : abreDetalle(c, false);
+      if (acc === 'cancelar') return abreDetalle(c, true);
+      if (acc === 'cancelar-si') {
+        b.disabled = true; b.textContent = 'Cancelando…';
+        try {
+          await R.cancelar(cfg, { id: c.id, clave });
+          cierra();
+          libres.push({ barbero: c.barbero, fecha, inicioMin: c.inicioMin, finMin: c.finMin });
+          citas = citas.filter((x) => x.id !== c.id);
+          pintaCifras(); pintaAgenda();
+          setTimeout(() => { libres = libres.slice(1); pintaAgenda(); }, 4000);
+        } catch (err) {
+          const d = $('det-error'); d.hidden = false; d.textContent = err.message; b.disabled = false; b.textContent = 'Sí, cancelar la cita';
+        }
+      }
+    };
+  }
+  function cierra() { $('velo').hidden = true; $('velo').innerHTML = ''; }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('velo').hidden) cierra(); });
+
+  $('agenda-env').addEventListener('click', (e) => {
+    const b = e.target.closest('.cita');
+    if (!b) return;
+    const c = citas.find((x) => x.id === b.dataset.id);
+    if (c) abreDetalle(c, false);
+  });
+
+  function cambiaDia(n) { fecha = n === 0 ? M.hoy(Date.now(), cfg) : M.sumaDias(fecha, n); carga(); }
+  $('f-ant').onclick = () => cambiaDia(-1);
+  $('f-sig').onclick = () => cambiaDia(1);
+  $('f-hoy').onclick = () => cambiaDia(0);
+  $('f-dia').onchange = (e) => { if (M.validaFecha(e.target.value)) { fecha = e.target.value; carga(); } };
+  $('b-reiniciar').onclick = () => { R.reiniciarDemo(); carga(); };
+
+  function salir(msg) {
+    clave = '';
+    try { sessionStorage.removeItem('akthlon-panel-clave'); } catch (e) { /* sin almacenamiento */ }
+    $('app').hidden = true; $('entrada').hidden = false;
+    const er = $('ent-error'); er.hidden = !msg; er.textContent = msg || '';
+  }
+  $('b-salir').onclick = () => salir('');
+
+  async function entra() {
+    $('entrada').hidden = true; $('app').hidden = false;
+    $('b-nombre').textContent = cfg.nombre;
+    $('b-reiniciar').hidden = R.modo !== 'demo';
+    await carga();
+  }
+
+  $('form-clave').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clave = $('clave').value.trim();
+    if (!clave) return;
+    try { sessionStorage.setItem('akthlon-panel-clave', clave); } catch (er) { /* sin almacenamiento */ }
+    entra();
+  });
+
+  // Se actualiza solo: cada minuto, y al instante si reservan en otra pestaña (modo demo).
+  setInterval(() => { if (clave && $('velo').hidden) carga(true); }, 60000);
+  window.addEventListener('storage', (e) => { if (e.key === R.llaveDemo && clave) carga(true); });
+
+  (async function () {
+    if (R.modo === 'real') { try { cfg = await R.config(); $('ent-nombre').textContent = cfg.nombre; } catch (e) { /* se reintenta al cargar la agenda */ } }
+    if (clave) entra();
+  })();
+})();
+</script>
+</body>
+</html>
