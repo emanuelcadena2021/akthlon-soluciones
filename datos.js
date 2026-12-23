@@ -56,15 +56,15 @@ window.RUTA = [
   [44,'Ferdany Pizza','Cra 4 #1D-48','Desde 4:00 p. m.','Pizzería',4.5,479,'comida','MENÚ QR · PLAN 2','Muchos pedidos de noche: menú con pedido'] ]}
 ];
 
-// Días que se muestran. Para ver todos, deja la lista vacía: [].
-window.SOLO_DIAS = ['Miércoles 23'];
-if (window.SOLO_DIAS.length) window.RUTA = window.RUTA.filter(function (b) { return window.SOLO_DIAS.indexOf(b.dia) >= 0; });
+// Fecha de cada día de ruta (la página muestra sola el día de hoy, hora de Colombia).
+window.FECHAS = { 'Martes 22': '2026-12-22', 'Miércoles 23': '2026-12-23', 'Sábado 26': '2026-12-26' };
+window.RUTA.forEach(function (b) { b.fecha = window.FECHAS[b.dia]; });
 
 // Lista plana con campos con nombre.
 window.NEGOCIOS = [];
 window.RUTA.forEach(function (b) {
   b.negocios.forEach(function (a) {
-    window.NEGOCIOS.push({ n: a[0], nombre: a[1], dir: a[2], horario: a[3], cat: a[4], rating: a[5], resenas: a[6], tipo: a[7], pdf: a[8], por: a[9], dia: b.dia, bloque: b.bloque });
+    window.NEGOCIOS.push({ fecha: b.fecha, n: a[0], nombre: a[1], dir: a[2], horario: a[3], cat: a[4], rating: a[5], resenas: a[6], tipo: a[7], pdf: a[8], por: a[9], dia: b.dia, bloque: b.bloque });
   });
 });
 window.negocio = function (n) { n = Number(n); return window.NEGOCIOS.find(function (x) { return x.n === n; }) || null; };

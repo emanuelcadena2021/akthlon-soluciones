@@ -36,6 +36,10 @@ header.top{background:var(--brand);color:#fff;padding:14px 0 16px;position:stick
 .chip{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px;margin-top:4px;color:#fff}
 .c-menu{background:var(--menu)}.c-web{background:var(--web)}.c-agenda{background:var(--agenda)}
 .arrow{flex:none;color:var(--mut);font-size:22px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 0 2px;scrollbar-width:none}
+.chips button{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font-weight:700;font-size:14px;min-height:40px}
+.chips button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.aviso{background:#fff7e6;border:1px dashed #f0c36b;border-radius:14px;padding:12px;font-size:14px;margin:12px 0 0}
 .empty{color:var(--mut);text-align:center;padding:30px 0}
 /* vista negocio */
 .hero{background:var(--brand);color:#fff;padding:6px 0 22px;margin-bottom:14px}
@@ -194,25 +198,46 @@ const top1 = x => plan(x).orden[0];
 function logo(x, cls='lg'){ const c = PALETA[x.tipo]; return `<div class="${cls}" style="background:${c[0]};color:${c[1]}">${esc(iniciales(x.nombre))}</div>`; }
 const nichoAgenda = x => x.tipo==='gimnasio'?'gimnasio':x.tipo==='comida'?'restaurante':x.tipo==='veterinaria'||x.tipo==='mascotas'?'veterinaria':x.tipo==='barberia'?'':/uñas/i.test(x.cat)?'salon de unas':/spa/i.test(x.cat)?'spa':/pelu/i.test(x.cat)?'peluqueria':'clinica estetica';
 
+function hoyBogota(){ return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Bogota',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()); }
+const DIAS_RUTA = [...new Set(RUTA.map(b => b.fecha))].sort();
+const corto = f => { const b = RUTA.find(r => r.fecha === f); return b ? b.dia.replace('Martes','Mar').replace('Miércoles','Mié').replace('Sábado','Sáb') : f; };
 function lista(){
-  $('#hdr').innerHTML = `<div class="mark">AKTH<span>L</span>ON</div><div class="sp"></div><small>${NEGOCIOS.length} negocios</small>`;
-  const q = (sessionStorage.getItem('q')||'');
-  $('#app').innerHTML = `<div class="wrap"><div class="search"><input id="q" type="search" placeholder="Buscar negocio o número" value="${esc(q)}" autocomplete="off"></div><div id="res"></div></div>`;
+  $('#hdr').innerHTML = `<div class="mark">AKTH<span>L</span>ON</div><div class="sp"></div><small id="cnt"></small>`;
+  const q = sessionStorage.getItem('q')||'', sel = sessionStorage.getItem('dia')||'hoy';
+  $('#app').innerHTML = `<div class="wrap"><div class="search"><input id="q" type="search" placeholder="Buscar negocio o número (en todos los días)" value="${esc(q)}" autocomplete="off"></div>
+    <div class="chips" id="chips">${['hoy',...DIAS_RUTA,'todos'].map(d => `<button data-d="${d}" class="${d===sel?'on':''}">${d==='hoy'?'Hoy':d==='todos'?'Todos (44)':corto(d)}</button>`).join('')}</div>
+    <div id="aviso"></div><div id="res"></div></div>`;
   const pinta = () => {
     const t = $('#q').value.trim().toLowerCase(); sessionStorage.setItem('q', $('#q').value);
-    let html = '', last = '';
-    RUTA.forEach(b => {
+    const d = sessionStorage.getItem('dia')||'hoy', hoy = hoyBogota();
+    document.querySelectorAll('#chips button').forEach(b => b.classList.toggle('on', b.dataset.d === d));
+    let fechas, aviso = '';
+    if (t || d === 'todos') fechas = DIAS_RUTA;
+    else if (d === 'hoy') {
+      if (DIAS_RUTA.includes(hoy)) fechas = [hoy];
+      else {
+        const antes = DIAS_RUTA.filter(f => f < hoy), sig = DIAS_RUTA.find(f => f > hoy);
+        if (antes.length) { fechas = antes; aviso = `Hoy no hay ruta nueva: es día de <b>seguimientos</b>. Estos son los negocios que ya visitaste.${sig ? ` La próxima ruta es el <b>${esc(RUTA.find(r => r.fecha === sig).dia)}</b>.` : ''}`; }
+        else { fechas = [sig]; aviso = `Hoy no hay ruta. La próxima es el <b>${esc(RUTA.find(r => r.fecha === sig).dia)}</b>.`; }
+      }
+    } else fechas = [d];
+    $('#aviso').innerHTML = aviso ? `<p class="aviso">${aviso}</p>` : '';
+    let html = '', last = '', n = 0;
+    RUTA.filter(b => fechas.includes(b.fecha)).forEach(b => {
       const xs = b.negocios.map(a => negocio(a[0])).filter(x => !t || x.nombre.toLowerCase().includes(t) || String(x.n) === t || x.cat.toLowerCase().includes(t));
-      if (!xs.length) return;
+      if (!xs.length) return; n += xs.length;
       if (b.dia !== last) { html += `<div class="day">${esc(b.dia)}</div>`; last = b.dia; }
       html += `<div class="blk">${esc(b.bloque)}</div>` + xs.map(x => { const o = top1(x); return `
         <a class="biz" href="#/n/${x.n}"><div class="num">${x.n}</div>${logo(x)}<div class="tx"><b>${esc(x.nombre)}</b>
         <div class="meta">${esc(x.cat)} · ★ ${x.rating.toFixed(1).replace('.',',')} (${x.resenas.toLocaleString('es-CO')}) · ${esc(x.horario)}</div>
         <span class="chip c-${o}">${NOMBRE[o]}</span></div><div class="arrow">›</div></a>`; }).join('');
     });
+    $('#cnt').textContent = n + ' negocios';
     $('#res').innerHTML = html || '<p class="empty">No encontré ese negocio.</p>';
   };
-  $('#q').addEventListener('input', pinta); pinta();
+  $('#q').addEventListener('input', pinta);
+  $('#chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sessionStorage.setItem('dia', b.dataset.d); sessionStorage.removeItem('y'); pinta(); scrollTo(0,0); });
+  pinta();
   const y = sessionStorage.getItem('y'); if (y) setTimeout(() => scrollTo(0, +y), 0);
 }
 
