@@ -56,6 +56,10 @@ window.RUTA = [
   [44,'Ferdany Pizza','Cra 4 #1D-48','Desde 4:00 p. m.','Pizzería',4.5,479,'comida','MENÚ QR · PLAN 2','Muchos pedidos de noche: menú con pedido'] ]}
 ];
 
+// Días que se muestran. Para ver todos, deja la lista vacía: [].
+window.SOLO_DIAS = ['Miércoles 23'];
+if (window.SOLO_DIAS.length) window.RUTA = window.RUTA.filter(function (b) { return window.SOLO_DIAS.indexOf(b.dia) >= 0; });
+
 // Lista plana con campos con nombre.
 window.NEGOCIOS = [];
 window.RUTA.forEach(function (b) {
