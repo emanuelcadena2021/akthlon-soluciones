@@ -2,69 +2,102 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#fbf1e2">
 <title>Menú</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--a:#C8211B;--b:#F7B500;--bg:#fff;--ink:#1c1a17;--mut:#6a6358;--line:#eee6d6}
+:root{--a:#C8211B;--b:#F7B500;--bg:#fbf1e2;--card:#fffaf2;--ink:#2a2118;--mut:#7a6a58;--line:#ecdcc4;--red:#e24a2b;--tag:#6b4fd8}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;padding-bottom:120px}
-h1,h2,h3{font-family:Archivo,sans-serif;margin:0;line-height:1.08}
-button{font:inherit;cursor:pointer;color:inherit}
-.demo{background:#111;color:#fff;font-size:13px;padding:8px 12px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Figtree,system-ui,sans-serif;padding-bottom:110px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.demo{background:#111;color:#fff;font-size:13px;padding:8px 12px;display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
 .demo a{color:#fff;text-decoration:none;border:1.5px solid #ffffff55;border-radius:99px;padding:5px 11px;font-weight:700}
 .demo a.on{background:#fff;color:#111;border-color:#fff}
 .demo .bk{margin-right:auto;border:0;padding:5px 4px}
-.top{background:var(--a);color:#fff;padding:22px 16px 18px}
-.brand{max-width:720px;margin:0 auto;display:flex;gap:14px;align-items:center}
-.logo{width:68px;height:68px;border-radius:50%;background:var(--b);color:var(--a);display:grid;place-items:center;font:900 26px Archivo;flex:none;border:3px solid #fff}
-.top h1{font-size:clamp(26px,7.5vw,40px);font-weight:900}
-.top p{margin:3px 0 0;opacity:.92;font-weight:600;font-size:14px}
-.pills{max-width:720px;margin:12px auto 0;display:flex;flex-wrap:wrap;gap:6px}
-.pill{background:#ffffff26;border-radius:99px;padding:5px 11px;font-size:13px;font-weight:700;color:#fff;text-decoration:none}
+.wrap{max-width:560px;margin:0 auto;background:var(--bg)}
+.cover{height:170px;position:relative;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--a) 85%,#000),color-mix(in srgb,var(--b) 75%,var(--a)))}
+.cover .pat{position:absolute;inset:-20px;display:flex;flex-wrap:wrap;gap:18px;font-size:34px;opacity:.22;transform:rotate(-12deg);line-height:1}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#0004)}
+.head{padding:0 18px;position:relative}
+.idrow{display:flex;gap:12px;align-items:flex-end;margin-top:-34px;position:relative;z-index:2}
+.logo{width:78px;height:78px;border-radius:50%;border:4px solid var(--bg);background:var(--a);color:var(--b);display:grid;place-items:center;font:700 26px Fraunces,serif;flex:none;box-shadow:0 4px 14px #0002}
+.idrow h1{font:700 24px/1.1 Fraunces,serif;margin:0 0 4px}
+.st{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:#2fb35a}
+.dot.off{background:#d9533f}
+.desc{margin:12px 0 0;color:#4a3d30;font-size:14.5px}
+.crumb{display:flex;justify-content:space-between;align-items:center;margin:14px 0 0;font-size:14px;color:#4a3d30}
+.crumb b{font:700 15px Fraunces,serif}
+.acts{display:flex;gap:8px;margin:14px 0 0;overflow-x:auto;scrollbar-width:none}
+.acts a,.acts button{flex:none;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:8px 13px;font-weight:600;font-size:14px;text-decoration:none;color:var(--ink)}
+.acts svg{width:16px;height:16px}
+.sbar{display:flex;gap:10px;align-items:center;padding:14px 18px 10px}
+.sbar .mini{width:40px;height:40px;border-radius:50%;background:var(--a);color:var(--b);display:grid;place-items:center;font:700 14px Fraunces,serif;flex:none}
+.sbar label{flex:1;display:flex;align-items:center;gap:8px;border:1.5px solid color-mix(in srgb,var(--red) 45%,var(--line));background:var(--card);border-radius:14px;padding:0 12px;height:44px}
+.sbar input{border:0;outline:0;background:none;width:100%;font-size:15px}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav div{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;max-width:720px;margin:0 auto;scrollbar-width:none}
-nav a{flex:none;padding:8px 14px;border-radius:99px;border:1.5px solid var(--line);text-decoration:none;color:var(--ink);font-weight:700;font-size:14px}
-main{max-width:720px;margin:0 auto;padding:0 14px}
-section{padding-top:20px;scroll-margin-top:60px}
-section h2{font-size:24px;font-weight:900}
-section>p{color:var(--mut);margin:2px 0 6px;font-size:14px}
-.item{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.ver .item{grid-template-columns:96px minmax(0,1fr)}
-.pic{width:96px;height:96px;border-radius:18px;background:color-mix(in srgb,var(--b) 35%,#fff);display:grid;place-items:center;font-size:50px;overflow:hidden;position:relative}
+nav div{display:flex;gap:8px;overflow-x:auto;padding:8px 18px 10px;scrollbar-width:none}
+nav a{flex:none;padding:8px 14px;border-radius:99px;background:#f1e2cb;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px}
+nav a.on{background:var(--ink);color:var(--bg)}
+main{padding:0 18px}
+section{padding-top:18px;scroll-margin-top:56px}
+section h2{font:800 12px Figtree;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 4px}
+section>p{margin:0 0 4px;color:var(--mut);font-size:13px}
+.item{display:grid;grid-template-columns:68px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ver .item{grid-template-columns:68px minmax(0,1fr)}
+.pic{width:68px;height:68px;border-radius:14px;background:#f3e3c9;display:grid;place-items:center;font-size:36px;overflow:hidden;position:relative}
 .pic img{width:100%;height:100%;object-fit:cover}
-.pic .b3{position:absolute;bottom:5px;left:5px;background:#111;color:#fff;font:800 11px Figtree;border-radius:99px;padding:2px 7px}
-.item h3{font:700 16px Figtree}
-.d{font-size:13px;color:var(--mut);margin:2px 0 3px}
-.pr{font-weight:800}
-.add{width:44px;height:44px;border-radius:50%;border:0;background:var(--a);color:#fff;font-size:24px;font-weight:800;line-height:1}
-.qty{display:flex;align-items:center;gap:6px}.qty button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-weight:800}
+.pic .b3{position:absolute;bottom:3px;left:3px;background:#111;color:#fff;font:800 10px Figtree;border-radius:99px;padding:1px 6px}
+.item h3{font:700 16px/1.2 Fraunces,serif;margin:0;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.tag{font:800 11px Figtree;color:var(--tag);background:#ece6ff;border-radius:99px;padding:1px 7px}
+.d{font-size:13px;color:var(--mut);margin:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr{font-weight:800;font-size:14.5px}
+.add{width:40px;height:40px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:22px;font-weight:700;line-height:1;box-shadow:0 3px 10px #e24a2b55}
+.qty{display:flex;align-items:center;gap:6px}.qty button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-weight:800}
 .qty b{min-width:16px;text-align:center}
-.see3d{margin-top:6px;border:0;background:#111;color:#fff;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:800}
-.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);display:none}
+.see3d{margin-top:5px;border:0;background:#111;color:#fff;border-radius:99px;padding:5px 11px;font-size:12px;font-weight:800}
+.empty{color:var(--mut);text-align:center;padding:24px 0}
+.foot{color:var(--mut);font-size:12px;text-align:center;padding:22px 18px}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);display:none;z-index:9}
 .bar.on{display:block}
-.bar button{width:100%;max-width:720px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;min-height:54px;border:0;border-radius:16px;background:#1fa855;color:#fff;font-weight:800;font-size:16px;padding:0 18px}
-.foot{color:var(--mut);font-size:12px;text-align:center;padding:24px 0}
-dialog{border:0;border-radius:22px;padding:0;width:min(94vw,460px);max-height:90vh}
+.bar button{width:100%;max-width:560px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;min-height:54px;border:0;border-radius:16px;background:#1fa855;color:#fff;font-weight:800;font-size:16px;padding:0 18px}
+dialog{border:0;border-radius:22px;padding:0;width:min(94vw,460px);max-height:90vh;background:var(--card)}
 dialog::backdrop{background:#000a}
 .dl{padding:18px}
-.dl h2{font-size:22px;margin-bottom:8px}
+.dl h2{font:700 22px Fraunces,serif;margin:0 0 8px}
 .x{float:right;border:0;background:#eee;border-radius:50%;width:36px;height:36px;font-size:20px}
 .seg{display:flex;gap:8px;margin:10px 0}.seg button{flex:1;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:700}
-.seg button.on{background:var(--a);border-color:var(--a);color:#fff}
+.seg button.on{background:var(--red);border-color:var(--red);color:#fff}
 .wa{background:#e7ffdb;border-radius:14px;padding:12px;font-size:14px;white-space:pre-wrap;margin-top:10px;border:1px solid #c5ecb0}
 .wah{font-size:12px;color:var(--mut);margin-top:10px;font-weight:700}
 .ok{display:block;width:100%;min-height:50px;border:0;border-radius:14px;background:#1fa855;color:#fff;font-weight:800;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#111;color:#fff;padding:12px 16px;border-radius:14px;font-size:14px;display:none;z-index:40;max-width:90vw;text-align:center}
 model-viewer{display:block;--poster-color:transparent;width:100%;height:340px;background:#f6f2ea;border-radius:16px}
 </style></head>
 <body>
 <div class="demo" id="demo"></div>
-<header class="top"><div class="brand"><div class="logo" id="logo"></div><div><h1 id="nom"></h1><p id="sub"></p></div></div><div class="pills" id="pills"></div></header>
-<nav><div id="nav"></div></nav>
-<main id="menu"></main>
-<p class="foot">Menú de ejemplo con platos y precios inventados.</p>
+<div class="wrap">
+ <div class="cover"><div class="pat" id="pat"></div></div>
+ <div class="head">
+  <div class="idrow"><div class="logo" id="logo"></div><div><h1 id="nom"></h1><div class="st" id="st"></div></div></div>
+  <p class="desc" id="desc"></p>
+  <div class="crumb"><span id="crumb"></span><b id="ctit">Carta</b></div>
+  <div class="acts">
+   <button data-msg="Aquí va el WhatsApp del negocio: el cliente le escribe con un toque."><svg viewBox="0 0 24 24" fill="#25a244"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>WhatsApp</button>
+   <button data-msg="Aquí va el Instagram del negocio."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</button>
+   <a id="maps" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Cómo llegar</a>
+  </div>
+ </div>
+ <div class="sbar"><div class="mini" id="mini"></div><label><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9a8770" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar" autocomplete="off"></label></div>
+ <nav><div id="nav"></div></nav>
+ <main id="menu"></main>
+ <p class="foot">Menú de ejemplo con platos y precios inventados.</p>
+</div>
 <div class="bar" id="bar"><button id="pedir"><span id="cnt">Ver pedido</span><span id="tot"></span></button></div>
 <dialog id="dlg"><div class="dl" id="dlc"></div></dialog>
+<div class="toast" id="toast"></div>
 <script src="datos.js"></script>
 <script>
 const $ = s => document.querySelector(s);
@@ -124,6 +157,7 @@ const MENUS = {
  ]
 };
 MENUS.mascotas = MENUS.veterinaria;
+const MAS = ['h1','a1','r2','p1','s1','s5','s4','s9','g1','g5','v1','v4'];
 const menu = MENUS[x.tipo] || MENUS.comida;
 const esComida = (MENUS[x.tipo] ? x.tipo : 'comida') === 'comida';
 const pal = PALETA[x.tipo] || PALETA.comida;
@@ -131,37 +165,71 @@ document.documentElement.style.setProperty('--a', pal[0]); document.documentElem
 document.title = nombre + ' · Menú';
 if (P === 1) document.body.classList.add('ver');
 
+// Abierto o cerrado según el horario de Google (hora de Colombia)
+function min(t){ const m = t.match(/(\d{1,2}):(\d{2})\s*([ap])\.?\s*m/i); if (!m) return /12:00 m/.test(t) ? 720 : null; let h = +m[1] % 12; if (m[3].toLowerCase() === 'p') h += 12; return h*60 + +m[2]; }
+function estado(h){
+  const now = new Date(new Date().toLocaleString('en-US',{timeZone:'America/Bogota'})), cur = now.getHours()*60 + now.getMinutes();
+  const partes = h.split(/\s+a\s+/); let ini = null, fin = null;
+  if (/^hasta|hoy hasta/i.test(h)) fin = min(h);
+  else if (/^desde|^abre/i.test(h)) ini = min(h);
+  else if (partes.length === 2) { ini = min(partes[0] + (/[ap]\.\s*m/.test(partes[0]) ? '' : partes[1].match(/[ap]\.\s*m\./)[0])); fin = min(partes[1]); }
+  if (fin !== null && fin < (ini ?? 0)) fin += 1440;
+  const abierto = (ini === null || cur >= ini) && (fin === null || cur < fin);
+  const fmtH = v => { v %= 1440; let hh = Math.floor(v/60), mm = v%60, ap = hh >= 12 ? 'p. m.' : 'a. m.'; hh = hh%12 || 12; return hh + ':' + String(mm).padStart(2,'0') + ' ' + ap; };
+  if (ini === null && fin === null) return {on:true, txt:h};
+  if (abierto) return {on:true, txt:'Abierto' + (fin !== null ? ' · cierra ' + fmtH(fin) : '')};
+  return {on:false, txt:'Cerrado' + (ini !== null ? ' · abre ' + fmtH(ini) : '')};
+}
+const DESC = {
+  comida: `Comida casera y rápida en Piedecuesta: asados, platos típicos, comidas rápidas y jugos naturales, todos los días.`,
+  barberia: `Barbería en Piedecuesta: cortes, degradados y barba con los mejores de la zona.`,
+  belleza: `Belleza y cuidado personal en Piedecuesta: cabello, uñas y rostro con atención dedicada.`,
+  gimnasio: `Gimnasio en Piedecuesta: máquinas, clases grupales y entrenadores para lograr su meta.`,
+  veterinaria: `Cuidamos a su mascota: consultas, vacunas, peluquería y tienda en Piedecuesta.`
+};
+DESC.mascotas = DESC.veterinaria;
+const st = estado(x.horario || '');
 $('#demo').innerHTML = `<a class="bk" href="index.html#/n/${x.n}">‹ Volver</a>` + [1,2,3].map(p => `<a href="?n=${x.n}&p=${p}" class="${p===P?'on':''}">Plan ${p}</a>`).join('');
-$('#logo').textContent = iniciales(x.nombre);
+$('#logo').textContent = $('#mini').textContent = iniciales(x.nombre);
 $('#nom').textContent = nombre;
-$('#sub').textContent = x.cat + ' · Piedecuesta';
-$('#pills').innerHTML = (x.horario ? `<span class="pill">🕒 ${esc(x.horario)}</span>` : '') + `<a class="pill" href="${mapsDe(x)}" target="_blank" rel="noopener">📍 Cómo llegar</a>` + (P > 1 ? `<span class="pill">🛵 Para llevar o domicilio</span>` : '');
+$('#st').innerHTML = `<span class="dot${st.on?'':' off'}"></span>${esc(st.txt)}`;
+$('#desc').textContent = DESC[x.tipo] || DESC.comida;
+$('#crumb').textContent = '← ' + nombre;
+$('#ctit').textContent = esComida ? 'Carta' : 'Servicios';
+$('#maps').href = mapsDe(x);
+$('#pat').textContent = menu.flatMap(c => c.items.map(i => i.ico)).join(' ').repeat(6);
 
 const cart = {};
 const todos = menu.flatMap(c => c.items);
+let filtro = '';
 function pinta(){
+  const t = filtro.toLowerCase();
+  const cats = menu.map((c,i) => ({c, i, items: c.items.filter(it => !t || (it.nombre + ' ' + it.d).toLowerCase().includes(t))})).filter(z => z.items.length);
   $('#nav').innerHTML = menu.map((c,i) => `<a href="#c${i}">${esc(c.nom)}</a>`).join('');
-  $('#menu').innerHTML = menu.map((c,i) => `<section id="c${i}"${c.destacada?' style="background:color-mix(in srgb,var(--b) 18%,#fff);margin:16px -14px 0;padding:16px 14px;border-radius:18px"':''}><h2>${esc(c.nom)}</h2>${c.nota?`<p>${esc(c.nota)}</p>`:''}
-    ${c.items.map(t => {
-      const n = cart[t.id] || 0, tres = P === 3 && t.tres;
-      return `<div class="item"><div class="pic">${t.foto && esComida ? `<img src="${t.foto}" alt="">` : t.ico}${tres?'<span class="b3">3D</span>':''}</div>
-      <div><h3>${esc(t.nombre)}</h3>${t.d?`<div class="d">${esc(t.d)}</div>`:''}<div class="pr">${t.precio?fmt(t.precio):'Gratis'}</div>${tres?`<button class="see3d" data-3d>Ver en 3D</button>`:''}</div>
-      ${P>1?`<div>${n?`<div class="qty"><button data-m="${t.id}">−</button><b>${n}</b><button data-p="${t.id}">+</button></div>`:`<button class="add" data-p="${t.id}" aria-label="Agregar">+</button>`}</div>`:''}</div>`; }).join('')}</section>`).join('');
-  const cnt = Object.values(cart).reduce((a,b) => a+b, 0), tot = todos.reduce((a,t) => a + (cart[t.id]||0)*t.precio, 0);
+  $('#menu').innerHTML = cats.length ? cats.map(({c,i,items}) => `<section id="c${i}"><h2>${esc(c.nom)}</h2>${c.nota?`<p>${esc(c.nota)}</p>`:''}
+    ${items.map(it => {
+      const n = cart[it.id] || 0, tres = P === 3 && it.tres;
+      return `<div class="item"><div class="pic">${it.foto && esComida ? `<img src="${it.foto}" alt="">` : it.ico}${tres?'<span class="b3">3D</span>':''}</div>
+      <div><h3>${esc(it.nombre)}${MAS.includes(it.id)?'<span class="tag">Más pedido</span>':''}</h3>${it.d?`<div class="d">${esc(it.d)}</div>`:''}<div class="pr">${it.precio?fmt(it.precio)+' COP':'Gratis'}</div>${tres?`<button class="see3d" data-3d>Ver en 3D</button>`:''}</div>
+      ${P>1?`<div>${n?`<div class="qty"><button data-m="${it.id}">−</button><b>${n}</b><button data-p="${it.id}">+</button></div>`:`<button class="add" data-p="${it.id}" aria-label="Agregar">+</button>`}</div>`:''}</div>`; }).join('')}</section>`).join('') : '<p class="empty">No encontramos ese plato.</p>';
+  const cnt = Object.values(cart).reduce((a,b) => a+b, 0), tot = todos.reduce((a,it) => a + (cart[it.id]||0)*it.precio, 0);
   $('#bar').classList.toggle('on', P > 1 && cnt > 0);
   $('#cnt').textContent = 'Ver pedido (' + cnt + ')'; $('#tot').textContent = fmt(tot);
 }
+$('#q').addEventListener('input', e => { filtro = e.target.value.trim(); pinta(); });
+function toast(m){ const s = $('#toast'); s.textContent = m; s.style.display = 'block'; clearTimeout(s._t); s._t = setTimeout(() => s.style.display = 'none', 2600); }
 document.addEventListener('click', e => {
-  const p = e.target.closest('[data-p]'), m = e.target.closest('[data-m]');
+  const p = e.target.closest('[data-p]'), m = e.target.closest('[data-m]'), msg = e.target.closest('[data-msg]');
   if (p) { cart[p.dataset.p] = (cart[p.dataset.p]||0) + 1; pinta(); }
   if (m) { cart[m.dataset.m] = Math.max(0, (cart[m.dataset.m]||0) - 1); pinta(); }
+  if (msg) toast(msg.dataset.msg);
   if (e.target.closest('[data-3d]')) ver3d();
   if (e.target.closest('[data-close]')) $('#dlg').close();
 });
 let modo = 'Domicilio';
 function pedido(){
-  const lineas = todos.filter(t => cart[t.id]).map(t => `• ${cart[t.id]} x ${t.nombre} — ${fmt(cart[t.id]*t.precio)}`);
-  const tot = todos.reduce((a,t) => a + (cart[t.id]||0)*t.precio, 0);
+  const lineas = todos.filter(it => cart[it.id]).map(it => `• ${cart[it.id]} x ${it.nombre} — ${fmt(cart[it.id]*it.precio)}`);
+  const tot = todos.reduce((a,it) => a + (cart[it.id]||0)*it.precio, 0);
   const msg = `Hola ${nombre}, quiero hacer este pedido:\n${lineas.join('\n')}\nTotal: ${fmt(tot)}\nEntrega: ${modo}${modo==='Domicilio'?'\nDirección: Calle 8 #10-20, Centro':''}\nNombre: Laura`;
   $('#dlc').innerHTML = `<button class="x" data-close aria-label="Cerrar">×</button><h2>Su pedido</h2>
     <div class="seg"><button class="${modo==='Para llevar'?'on':''}" data-modo="Para llevar">Para llevar</button><button class="${modo==='Domicilio'?'on':''}" data-modo="Domicilio">Domicilio</button></div>
