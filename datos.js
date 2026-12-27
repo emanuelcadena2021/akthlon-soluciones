@@ -53,19 +53,42 @@ window.RUTA = [
   [41,'Gimnasio FitLine','Cra 4 #1-305','Sábado 7:00 a. m. a 9:30 p. m.','Gimnasio',4.5,102,'gimnasio','PÁGINA WEB','Cierra jueves y viernes: por eso va el sábado'],
   [42,'Brasas y Leñas','Cra 4 #2A-12','Hasta 10:00 p. m.','Asados',4.2,119,'comida','MENÚ QR · PLAN 2','Domicilios: pedido directo a su WhatsApp'],
   [43,'Pollo Campi Asadero','Cra 4 #2N-80, El Refugio','Hasta 8:30 p. m.','Asadero',4.2,383,'comida','MENÚ QR · PLAN 2','Domicilios de pollo: pedido a su WhatsApp'],
-  [44,'Ferdany Pizza','Cra 4 #1D-48','Desde 4:00 p. m.','Pizzería',4.5,479,'comida','MENÚ QR · PLAN 2','Muchos pedidos de noche: menú con pedido'] ]}
+  [44,'Ferdany Pizza','Cra 4 #1D-48','Desde 4:00 p. m.','Pizzería',4.5,479,'comida','MENÚ QR · PLAN 2','Muchos pedidos de noche: menú con pedido'] ]},
+ // Lunes 28 (pedido del 27 dic): solo en la tarde, la mañana es de entregas. Reprograma la ruta del sábado.
+ // Cada parada: [número de negocio, horario de ese lunes, hora sugerida]. reprog = no cuenta como negocio nuevo.
+ { dia: 'Lunes 28', reprog: true, nota: 'Ruta solo en la tarde: en la mañana entregas tarjetas NFC. El 28 no es festivo. Si el sábado ya visitaste alguno, sáltalo.', bloque: '2:00 a 2:45 p. m. · Autopista, El Molino (en moto)', negocios: [
+  [34,'Lunes 6:00 a. m. a 4:00 p. m. · ir primero','2:00 p. m.'],
+  [35,'Lunes 10:00 a. m. a 9:00 p. m.','2:25 p. m.'] ]},
+ { dia: 'Lunes 28', reprog: true, bloque: '2:50 a 4:20 p. m. · Sur (Paseo del Puente, Barro Blanco)', negocios: [
+  [36,'Lunes 9:00 a. m. a 7:00 p. m.','2:50 p. m.'],
+  [37,'Lunes 10:00 a. m. a 11:00 p. m.','3:15 p. m.'],
+  [39,'Lunes 7:00 a. m. a 10:00 p. m.','3:40 p. m.'],
+  [38,'Lunes 9:00 a. m. a 5:00 p. m. · cierra temprano','4:00 p. m.'] ]},
+ { dia: 'Lunes 28', reprog: true, bloque: '4:30 a 6:15 p. m. · Refugio y Bosques de Aranjuez (Cra 4)', negocios: [
+  [42,'Lunes 11:00 a. m. a 10:00 p. m.','4:30 p. m.'],
+  [44,'Lunes 4:00 a 10:30 p. m.','4:50 p. m.'],
+  [41,'Lunes 5:00 a. m. a 1:00 p. m. y 2:00 a 9:30 p. m.','5:10 p. m.'],
+  [40,'Lunes 8:00 a. m. a 8:00 p. m.','5:30 p. m.'],
+  [43,'Lunes 11:00 a. m. a 8:30 p. m.','5:50 p. m.'] ]},
+ { dia: 'Lunes 28', reprog: true, bloque: '6:30 a 7:00 p. m. · Centro (si te queda tiempo)', negocios: [
+  [45,'Lunes 11:00 a. m. a 11:00 p. m.','6:30 p. m.'] ]}
 ];
 
 // Fecha de cada día de ruta (la página muestra sola el día de hoy, hora de Colombia).
-window.FECHAS = { 'Martes 22': '2026-12-22', 'Miércoles 23': '2026-12-23', 'Sábado 26': '2026-12-26' };
+window.EXTRA = [[45,'Javi Burguer','Cl 12 #8-114','11:00 a. m. a 11:00 p. m.','Hamburguesas',4.8,24,'comida','PÁGINA WEB','Ya tiene menú en línea: ofrecerle solo la página']];
+window.FECHAS = { 'Martes 22': '2026-12-22', 'Miércoles 23': '2026-12-23', 'Sábado 26': '2026-12-26', 'Lunes 28': '2026-12-28' };
 window.RUTA.forEach(function (b) { b.fecha = window.FECHAS[b.dia]; });
 
 // Lista plana con campos con nombre.
 window.NEGOCIOS = [];
 window.RUTA.forEach(function (b) {
+  if (b.reprog) return;
   b.negocios.forEach(function (a) {
     window.NEGOCIOS.push({ fecha: b.fecha, n: a[0], nombre: a[1], dir: a[2], horario: a[3], cat: a[4], rating: a[5], resenas: a[6], tipo: a[7], pdf: a[8], por: a[9], dia: b.dia, bloque: b.bloque });
   });
+});
+window.EXTRA.forEach(function (a) {
+  window.NEGOCIOS.push({ fecha: '2026-12-28', n: a[0], nombre: a[1], dir: a[2], horario: a[3], cat: a[4], rating: a[5], resenas: a[6], tipo: a[7], pdf: a[8], por: a[9], dia: 'Lunes 28', bloque: 'Centro', extra: true });
 });
 window.negocio = function (n) { n = Number(n); return window.NEGOCIOS.find(function (x) { return x.n === n; }) || null; };
 

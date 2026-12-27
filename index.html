@@ -29,6 +29,7 @@ header.top{background:var(--brand);color:#fff;padding:14px 0 16px;position:stick
 .biz{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:8px;text-decoration:none}
 .biz:active{transform:scale(.99)}
 .num{flex:none;width:30px;font:800 15px Archivo;color:var(--mut);text-align:center}
+.num.hr{width:42px;font-size:13px;color:#16a34a}
 .lg{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:900 17px Archivo}
 .biz .tx{flex:1}
 .biz b{display:block;font-size:16px;line-height:1.2}
@@ -200,12 +201,12 @@ const nichoAgenda = x => x.tipo==='gimnasio'?'gimnasio':x.tipo==='comida'?'resta
 
 function hoyBogota(){ return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Bogota',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()); }
 const DIAS_RUTA = [...new Set(RUTA.map(b => b.fecha))].sort();
-const corto = f => { const b = RUTA.find(r => r.fecha === f); return b ? b.dia.replace('Martes','Mar').replace('Miércoles','Mié').replace('Sábado','Sáb') : f; };
+const corto = f => { const b = RUTA.find(r => r.fecha === f); return b ? b.dia.replace('Martes','Mar').replace('Miércoles','Mié').replace('Sábado','Sáb').replace('Lunes','Lun') : f; };
 function lista(){
   $('#hdr').innerHTML = `<div class="mark">AKTH<span>L</span>ON</div><div class="sp"></div><small id="cnt"></small>`;
   const q = sessionStorage.getItem('q')||'', sel = sessionStorage.getItem('dia')||'hoy';
   $('#app').innerHTML = `<div class="wrap"><div class="search"><input id="q" type="search" placeholder="Buscar negocio o número (en todos los días)" value="${esc(q)}" autocomplete="off"></div>
-    <div class="chips" id="chips">${['hoy',...DIAS_RUTA,'todos'].map(d => `<button data-d="${d}" class="${d===sel?'on':''}">${d==='hoy'?'Hoy':d==='todos'?'Todos (44)':corto(d)}</button>`).join('')}</div>
+    <div class="chips" id="chips">${['hoy',...DIAS_RUTA,'todos'].map(d => `<button data-d="${d}" class="${d===sel?'on':''}">${d==='hoy'?'Hoy':d==='todos'?'Todos ('+NEGOCIOS.length+')':corto(d)}</button>`).join('')}</div>
     <div id="aviso"></div><div id="res"></div></div>`;
   const pinta = () => {
     const t = $('#q').value.trim().toLowerCase(); sessionStorage.setItem('q', $('#q').value);
@@ -223,12 +224,13 @@ function lista(){
     } else fechas = [d];
     $('#aviso').innerHTML = aviso ? `<p class="aviso">${aviso}</p>` : '';
     let html = '', last = '', n = 0;
+    const todo = !!t || d === 'todos';
     RUTA.filter(b => fechas.includes(b.fecha)).forEach(b => {
-      const xs = b.negocios.map(a => negocio(a[0])).filter(x => !t || x.nombre.toLowerCase().includes(t) || String(x.n) === t || x.cat.toLowerCase().includes(t));
+      const xs = b.negocios.map(a => { const x0 = negocio(a[0]); return b.reprog ? Object.assign({}, x0, {horario: a[1], hora: a[2]}) : x0; }).filter(x => !(todo && b.reprog && !x.extra)).filter(x => !t || x.nombre.toLowerCase().includes(t) || String(x.n) === t || x.cat.toLowerCase().includes(t));
       if (!xs.length) return; n += xs.length;
-      if (b.dia !== last) { html += `<div class="day">${esc(b.dia)}</div>`; last = b.dia; }
+      if (b.dia !== last) { html += `<div class="day">${esc(b.dia)}</div>` + (b.nota ? `<p class="aviso">${esc(b.nota)}</p>` : ''); last = b.dia; }
       html += `<div class="blk">${esc(b.bloque)}</div>` + xs.map(x => { const o = top1(x); return `
-        <a class="biz" href="#/n/${x.n}"><div class="num">${x.n}</div>${logo(x)}<div class="tx"><b>${esc(x.nombre)}</b>
+        <a class="biz" href="#/n/${x.n}"><div class="num${x.hora?' hr':''}">${x.hora ? esc(x.hora.replace(' p. m.','')) : x.n}</div>${logo(x)}<div class="tx"><b>${esc(x.nombre)}</b>
         <div class="meta">${esc(x.cat)} · ★ ${x.rating.toFixed(1).replace('.',',')} (${x.resenas.toLocaleString('es-CO')}) · ${esc(x.horario)}</div>
         <span class="chip c-${o}">${NOMBRE[o]}</span></div><div class="arrow">›</div></a>`; }).join('');
     });
