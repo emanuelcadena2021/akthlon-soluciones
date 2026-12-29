@@ -20,7 +20,7 @@ nav .rt a.pk{background:var(--pink);color:#2a0d16;border-color:var(--pink)}
 .st{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(ellipse 50% 60% at 50% 40%,#6b3c22 0%,#2a160d 45%,#0b0807 80%)}
 .frame{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;box-shadow:0 0 0 14px #c9a050,0 0 0 18px #7a5521,0 0 0 26px #d8b463,0 30px 80px 30px rgba(0,0,0,.7);will-change:width,height}
 .frame .pic{position:absolute;left:50%;top:50%;width:100%;height:100%;transform:translate(-50%,-50%)}
-.frame .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.frame .pic img{position:absolute;left:50%;top:50%;max-width:none}
 .frame .glass{position:absolute;inset:0;opacity:0;background:#2a140b}
 .frame .glass svg{position:absolute;left:50%;top:50%;height:86%;transform:translate(-50%,-50%)}
 .crowd{position:absolute;left:0;right:0;bottom:-2vh;height:30vh;z-index:3;pointer-events:none;width:100%}
@@ -99,7 +99,8 @@ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd
  const b=Math.round(14*(1-full));frame.style.boxShadow=full>.98?'none':`0 0 0 ${b}px #c9a050,0 0 0 ${b+4}px #7a5521,0 0 0 ${b*1.8}px #d8b463,0 30px 80px 30px rgba(0,0,0,.7)`;
  const iw=pic.naturalWidth||768,ih=pic.naturalHeight||1024,c=Math.max(w/iw,h/ih),pw=iw*c,ph=ih*c;
  let tx=(.5-fx)*pw,ty=(.5-fy)*ph;const mx=Math.max(0,(z*pw-w)/(2*z)),my=Math.max(0,(z*ph-h)/(2*z));tx=Math.max(-mx,Math.min(mx,tx));ty=Math.max(-my,Math.min(my,ty));
- pic.style.transform=`scale(${z}) translate(${tx}px,${ty}px)`;
+ pic.style.width=pw+'px';pic.style.height=ph+'px';pic.style.marginLeft=(-pw/2)+'px';pic.style.marginTop=(-ph/2)+'px';
+ pic.parentNode.style.transform=`translate(-50%,-50%) scale(${z}) translate(${tx}px,${ty}px)`;
  glass.style.opacity=g;liq.setAttribute('y',300-Math.min(1,Math.max(0,(cur-.68)/.12))*170);
  const gal=1-full;ttl.style.opacity=cur<.12?1-cur/.12:0;crowd.style.opacity=gal;lab.style.opacity=gal*.75;vig.style.opacity=full;
  let s=-1;if(cur>.24&&cur<.38)s=1;else if(cur>=.38&&cur<.53)s=2;else if(cur>=.53&&cur<.66)s=3;else if(cur>=.72&&cur<.88)s=4;
