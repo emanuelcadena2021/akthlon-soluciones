@@ -16,19 +16,19 @@ nav .r{margin-left:auto;display:flex;gap:8px;align-items:center}
 .dot{width:34px;height:34px;border-radius:50%;background:var(--org);display:grid;place-items:center;color:#fff;font-size:15px}
 .wrap{height:420vh;position:relative}
 .st{position:sticky;top:0;height:100vh;overflow:hidden}
-.hill{position:absolute;left:50%;top:58vh;width:190vh;height:190vh;margin-left:-95vh;border-radius:50%;background:var(--hill);will-change:transform}
+.hill{position:absolute;left:50%;top:64vh;width:190vh;height:190vh;margin-left:-95vh;border-radius:50%;background:var(--hill);will-change:transform}
 .hill svg{position:absolute;inset:0;width:100%;height:100%}
-.wheel{position:absolute;left:50%;top:calc(58vh + 95vh);width:0;height:0;will-change:transform}
-.btl{position:absolute;left:0;top:0;width:min(17vh,14vw);transform-origin:50% 100%;cursor:pointer;border:0;background:none;padding:0}
+.wheel{position:absolute;left:50%;top:calc(64vh + 95vh);width:0;height:0;will-change:transform}
+.btl{position:absolute;left:0;top:0;width:min(12.5vh,10vw);transform-origin:50% 100%;cursor:pointer;border:0;background:none;padding:0}
 .btl img{width:100%;display:block;filter:drop-shadow(0 18px 18px rgba(0,0,0,.22));transition:transform .4s}
 .btl:hover img,.btl:focus-visible img{transform:translateY(-8px)}
 .btl .lbl{position:absolute;left:12%;right:12%;top:47%;text-align:center;font:400 clamp(11px,1.6vh,16px)/1 "Young Serif";color:#1f2a1d;background:rgba(255,255,255,.82);border-radius:4px;padding:4px 2px}
 .btl .lbl small{display:block;font:700 8px Karla;letter-spacing:.12em;margin-bottom:2px}
-.see{position:absolute;left:50%;top:22vh;transform:translateX(-50%);font:800 11px Karla;letter-spacing:.1em;background:#fff;border-radius:99px;padding:6px 14px;box-shadow:0 6px 18px rgba(0,0,0,.12);z-index:3;pointer-events:none;white-space:nowrap}
-.info{position:absolute;left:3vw;bottom:5vh;max-width:330px;z-index:3}
-.info h1{font:400 clamp(34px,4vw,58px)/1 "Young Serif";margin-bottom:10px}
+.see{position:absolute;left:50%;bottom:5vh;top:auto;transform:translateX(-50%);font:800 11px Karla;letter-spacing:.1em;background:#fff;border-radius:99px;padding:6px 14px;box-shadow:0 6px 18px rgba(0,0,0,.12);z-index:3;pointer-events:none;white-space:nowrap}
+.info{position:absolute;left:3vw;top:15vh;max-width:300px;z-index:3}
+.info h1{font:400 clamp(24px,2.5vw,38px)/1.08 "Young Serif";margin-bottom:10px}
 .info p{color:var(--mut)}
-.cnt{position:absolute;right:3vw;bottom:5vh;font:400 clamp(30px,3.6vw,52px) "Young Serif";z-index:3;text-align:right}
+.cnt{position:absolute;right:3vw;top:15vh;font:400 clamp(30px,3.6vw,52px) "Young Serif";z-index:3;text-align:right}
 .cnt small{display:block;font:700 12px Karla;letter-spacing:.1em;color:var(--mut)}
 /* ficha */
 .pd{position:fixed;inset:0;z-index:60;background:var(--c,#fbf3e6);display:grid;grid-template-columns:1fr 1fr;align-items:center;opacity:0;pointer-events:none;transition:opacity .4s}
@@ -61,7 +61,7 @@ footer{padding:22px 4vw;color:var(--mut);font-size:12px;display:flex;justify-con
 <div class="wrap" id="sabores"><div class="st">
  <div class="hill" id="hill"><svg viewBox="0 0 1000 1000" aria-hidden="true"><defs><path id="arc" d="M500 500m-440 0a440 440 0 1 1 880 0a440 440 0 1 1-880 0"/></defs><text font-family="Young Serif" font-size="56" fill="#f26a1b" letter-spacing="6"><textPath href="#arc">EL MISMO DÍA · DEL ÁRBOL A LA BOTELLA · SIN AZÚCAR · EL MISMO DÍA · DEL ÁRBOL A LA BOTELLA · SIN AZÚCAR · </textPath></text></svg></div>
  <div class="wheel" id="wheel"></div>
- <span class="see" id="see">✎ VER EL SABOR</span>
+ <span class="see" id="see">✎ TOQUE LA BOTELLA PARA VER EL SABOR</span>
  <div class="info"><h1>Jugo del árbol, en botella el mismo día.</h1><p>Fruta de fincas de Santander, prensada en frío y sin azúcar. Baje para ver los sabores.</p></div>
  <div class="cnt"><small>SABOR</small><span id="nm">Naranja</span></div>
 </div></div>
