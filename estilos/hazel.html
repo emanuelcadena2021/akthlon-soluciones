@@ -7,7 +7,7 @@
 *{box-sizing:border-box;margin:0}
 body{background:var(--cream);color:var(--ink);font:16px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
 nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:30px;padding:18px 3vw;font-weight:600;font-size:13px}
-nav b{font:800 22px Outfit}nav .l{margin-left:auto;display:flex;gap:26px;align-items:center}nav a{color:var(--milk);text-decoration:none}
+nav{transition:background .3s}nav.solid{background:rgba(251,246,239,.94);backdrop-filter:blur(8px)}nav b{font:800 22px Outfit}nav .l{margin-left:auto;display:flex;gap:26px;align-items:center}nav a{color:var(--milk);text-decoration:none}
 nav .go{background:var(--milk);color:#fff;padding:9px 18px;border-radius:99px}
 .hero{height:100vh;min-height:620px;position:relative;overflow:hidden}
 .word{position:absolute;left:3vw;right:3vw;bottom:2vh;text-align:center;font:900 min(31vw,46vh)/.8 Outfit;letter-spacing:-.04em;color:transparent;background:linear-gradient(180deg,var(--milk) 0 var(--lvl),var(--esp) var(--lvl) 100%);-webkit-background-clip:text;background-clip:text;--lvl:100%;transition:--lvl 2s}
@@ -69,7 +69,7 @@ footer{padding:0 4vw 30px;color:var(--mut);font-size:12px;display:flex;justify-c
 <footer><span>Hazel · Cafetería</span><span>Ejemplo de estilo · AKTHLON</span></footer>
 <script>
 const R=matchMedia('(prefers-reduced-motion:reduce)').matches;
-setTimeout(()=>word.classList.add('fill'),200);
+setTimeout(()=>word.classList.add('fill'),200);const nv=document.querySelector('nav');addEventListener('scroll',()=>nv.classList.toggle('solid',scrollY>40),{passive:true});
 const cup=document.getElementById('cup'),fls=[...document.querySelectorAll('.fl')];
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 function anchors(){return[...document.querySelectorAll('[data-cup]')].map(a=>{const r=a.getBoundingClientRect(),y=r.top+scrollY;const end=a.hasAttribute('data-end');

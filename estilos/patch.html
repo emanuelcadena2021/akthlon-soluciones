@@ -7,7 +7,7 @@
 *{box-sizing:border-box;margin:0}
 body{background:var(--ink);color:#fff;font:15px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
 nav{position:fixed;top:0;left:0;right:0;z-index:9;display:flex;align-items:center;padding:0 3vw;height:62px;border-bottom:1px solid var(--line);background:rgba(5,5,5,.85);backdrop-filter:blur(8px)}
-.logo{font:400 26px "Archivo Black";letter-spacing:-.03em;position:relative}.logo i{position:absolute;left:44px;top:15px;width:14px;height:6px;background:var(--skin);border-radius:3px;transform:rotate(-30deg)}
+.logo{font:400 26px "Archivo Black";letter-spacing:-.03em;position:relative}.logo i{position:absolute;left:20px;top:2px;width:14px;height:6px;background:var(--skin);border-radius:3px;transform:rotate(-30deg)}
 .rib{position:absolute;right:calc(3vw + 70px);top:0;background:var(--blue);color:#fff;font:400 11px/1.15 "Archivo Black";text-align:center;padding:12px 10px 20px;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);text-decoration:none;transition:padding .25s}
 .rib:hover{padding-bottom:28px}
 .burger{margin-left:auto;width:30px;display:flex;flex-direction:column;gap:6px;background:none;border:0;cursor:pointer;padding:6px 0}.burger i{height:2px;background:#fff}
@@ -31,7 +31,7 @@ h1 .b{color:var(--blue)}
 section{max-width:1180px;margin:0 auto;padding:110px 4vw}
 h2.s{font:400 clamp(34px,4.6vw,66px)/1 "Archivo Black";text-transform:uppercase}h2.s span{color:var(--blue)}
 .sv{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:40px}
-.sv div{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;transition:border-color .2s,transform .2s}.sv div:hover{border-color:var(--blue);transform:translateY(-4px)}
+.sv>div{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;transition:border-color .2s,transform .2s}.sv>div:hover{border-color:var(--blue);transform:translateY(-4px)}
 .sv .ic{font-size:30px}.sv h3{font:800 19px Manrope;margin:12px 0 4px}.sv .p{font:400 22px "Archivo Black";color:var(--blue);margin-top:12px}.sv small{color:#8c8fa0}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:40px;counter-reset:s}
 .steps div{border-top:3px solid var(--blue);padding-top:16px;counter-increment:s}.steps div:before{content:counter(s);font:400 40px "Archivo Black";color:var(--blue)}

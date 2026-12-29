@@ -14,7 +14,8 @@ body{background:var(--deep);color:#fff;font:15px/1.6 Inter,system-ui,sans-serif;
 .hero.open{clip-path:circle(150% at 50% 50%)}
 .ph{position:absolute;inset:-4%;background:url(img/solua.jpg) center 60%/cover;transform:scale(1.08);transition:transform 6s ease-out,filter 1.2s}
 .hero.open .ph{transform:scale(1)}
-body.night .ph{filter:brightness(.42) saturate(.75) hue-rotate(195deg) contrast(1.1)}
+body.night .ph{filter:brightness(.55) saturate(.6) contrast(1.12)}
+.nightblue{position:absolute;inset:0;background:linear-gradient(180deg,#0b1a4a,#18306e 55%,#0d1d40);mix-blend-mode:multiply;opacity:0;transition:opacity 1.2s;pointer-events:none}body.night .nightblue{opacity:.85}
 .nightfx{position:absolute;inset:0;opacity:0;transition:opacity 1.2s;pointer-events:none;background:radial-gradient(circle at 14% 72%,rgba(255,190,90,.55),transparent 7%),radial-gradient(circle at 63% 62%,rgba(255,190,90,.45),transparent 6%),radial-gradient(circle at 83% 60%,rgba(255,190,90,.45),transparent 6%),radial-gradient(ellipse at 45% 98%,rgba(80,230,255,.45),transparent 22%),linear-gradient(180deg,rgba(5,10,40,.6),transparent 55%)}
 body.night .nightfx{opacity:1}
 .stars{position:absolute;inset:0 0 50% 0;opacity:0;transition:opacity 1.4s;background-image:radial-gradient(1.2px 1.2px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 40% 12%,#fff,transparent),radial-gradient(1.4px 1.4px at 66% 22%,#fff,transparent),radial-gradient(1px 1px at 80% 8%,#fff,transparent),radial-gradient(1.2px 1.2px at 52% 38%,#fff,transparent),radial-gradient(1px 1px at 30% 6%,#fff,transparent)}
@@ -23,7 +24,7 @@ body.night .stars{opacity:.9}
 body.night .moon{opacity:1}
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18),transparent 30%,transparent 60%,rgba(0,0,0,.35))}
 nav{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;justify-content:space-between;padding:22px 3vw}
-.badge{width:70px;height:70px;border-radius:50%;border:1px solid rgba(255,255,255,.7);display:grid;place-items:center;font:500 9px Oswald;letter-spacing:.2em;position:relative}
+.badge{width:70px;height:70px;border-radius:50%;border:1px solid rgba(255,255,255,.7);display:grid;place-items:end center;padding-bottom:14px;font:500 9px Oswald;letter-spacing:.2em;position:relative}
 .badge:after{content:"";position:absolute;width:20px;height:10px;border-radius:20px 20px 0 0;background:#fff;top:28px}
 .menu{text-align:right;font:500 11px/1.9 Oswald;letter-spacing:.2em;text-transform:uppercase}
 .menu a{color:#fff;text-decoration:none;display:block}.menu a:first-child{border-top:1px solid #fff}
@@ -65,7 +66,7 @@ footer{padding:22px 6vw;font-size:12px;color:#8fa79d;display:flex;justify-conten
 </style></head><body>
 <div class="intro" id="intro"><div class="o"></div></div>
 <header class="hero" id="hero">
-<div class="ph"></div><div class="stars"></div><div class="moon"></div><div class="nightfx"></div><div class="shade"></div>
+<div class="ph"></div><div class="nightblue"></div><div class="stars"></div><div class="moon"></div><div class="nightfx"></div><div class="shade"></div>
 <nav><div class="badge">Solua</div><div class="menu"><a href="#res">Elegir una residencia</a><a href="#vis">Agendar visita</a><a href="#vis">Contacto</a></div></nav>
 <div class="tit" id="tit"><h1 data-split>Solua<br>Residencial</h1><span class="sc" data-split>Frente al mar</span></div>
 <div class="dn"><span>Sol en la terraza</span><button class="sw" id="sw" aria-label="Cambiar entre día y noche"><span class="d">De día</span><i></i><span class="n">De noche</span></button><span>Luna en la piscina</span></div>
@@ -89,7 +90,7 @@ footer{padding:22px 6vw;font-size:12px;color:#8fa79d;display:flex;justify-conten
 <footer><span>Solua Residencial</span><span>Ejemplo de estilo · AKTHLON</span></footer>
 <script>
 const R=matchMedia('(prefers-reduced-motion:reduce)').matches;
-document.querySelectorAll('[data-split]').forEach(el=>{const parts=el.innerHTML.split(/(<br>)/);el.innerHTML=parts.map(p=>p==='<br>'?p:[...p].map(c=>c===' '?' ':`<span class="ch">${c}</span>`).join('')).join('')});
+document.querySelectorAll('[data-split]').forEach(el=>{el.setAttribute('aria-label',el.textContent);const parts=el.innerHTML.split(/(<br>)/);el.innerHTML=parts.map(p=>p==='<br>'?p:[...p].map(c=>c===' '?' ':`<span class="ch" aria-hidden="true">${c}</span>`).join('')).join('')});
 let k=0;document.querySelectorAll('.ch').forEach(c=>c.style.transitionDelay=(k++*45)+'ms');
 const hero=document.getElementById('hero'),intro=document.getElementById('intro');
 setTimeout(()=>{hero.classList.add('open');intro.style.opacity=0},R?0:1300);
@@ -99,5 +100,5 @@ const pop=document.getElementById('pop');
 document.querySelectorAll('.hot').forEach(h=>{const show=()=>{const[a,b]=h.dataset.t.split('|');pop.innerHTML=`<b>${a}</b>${b}`;pop.style.left=h.style.left;pop.style.top=h.style.top;pop.classList.add('on')};h.addEventListener('mouseenter',show);h.addEventListener('focus',show);h.addEventListener('click',show);h.addEventListener('mouseleave',()=>pop.classList.remove('on'));h.addEventListener('blur',()=>pop.classList.remove('on'))});
 // títulos de secciones letra por letra al entrar
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.4});
-document.querySelectorAll('section h2').forEach(h=>{const html=h.innerHTML;h.innerHTML=html.replace(/>([^<]+)</g,(m,t)=>'>'+[...t].map(c=>c===' '?' ':`<span class="ch">${c}</span>`).join('')+'<').replace(/^([^<]+)/,(m,t)=>[...t].map(c=>c===' '?' ':`<span class="ch">${c}</span>`).join(''));let i=0;h.querySelectorAll('.ch').forEach(c=>c.style.transitionDelay=(i++*35)+'ms');io.observe(h)});
+document.querySelectorAll('section h2').forEach(h=>{h.setAttribute('aria-label',h.textContent);const html=h.innerHTML;h.innerHTML=html.replace(/>([^<]+)</g,(m,t)=>'>'+[...t].map(c=>c===' '?' ':`<span class="ch" aria-hidden="true">${c}</span>`).join('')+'<').replace(/^([^<]+)/,(m,t)=>[...t].map(c=>c===' '?' ':`<span class="ch" aria-hidden="true">${c}</span>`).join(''));let i=0;h.querySelectorAll('.ch').forEach(c=>c.style.transitionDelay=(i++*35)+'ms');io.observe(h)});
 </script></body></html>

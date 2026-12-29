@@ -14,12 +14,12 @@ nav .go{background:var(--sand);color:var(--ink);padding:9px 16px;border-radius:9
 .hero{height:100vh;min-height:620px;position:relative;overflow:hidden}
 .word{position:absolute;left:0;right:0;top:9vh;text-align:center;font:800 min(30vw,44vh)/.85 "Plus Jakarta Sans";letter-spacing:-.06em;color:#cbbfae}
 .prop{position:absolute;bottom:14vh;opacity:.55;filter:blur(1px) saturate(.8)}
-.prop.a{left:-3vw;width:22vw;max-width:300px;transform:scaleX(-1) rotate(-4deg)}
+.prop.a{left:-5vw;bottom:30vh;width:18vw;max-width:260px;transform:scaleX(-1) rotate(-4deg);opacity:.35}
 .stool{position:absolute;right:9vw;bottom:15vh;width:clamp(90px,10vw,150px);aspect-ratio:1/1.1;opacity:.75}
 .stool i{position:absolute;left:0;right:0;top:0;height:14%;border-radius:50%;background:linear-gradient(#d9ab73,#b98950)}
 .stool b{position:absolute;left:36%;right:36%;top:8%;bottom:8%;background:linear-gradient(90deg,#b98950,#d6a66d,#a87a44);border-radius:30% 30% 10% 10%/10%}
 .stool u{position:absolute;left:18%;right:18%;bottom:0;height:12%;border-radius:50%;background:#b98950}
-.copy{position:absolute;left:3vw;bottom:5vh;max-width:420px}
+.copy{position:absolute;left:3vw;bottom:5vh;max-width:420px;z-index:2}
 .copy h1{font:800 clamp(22px,2.4vw,34px)/1.15 "Plus Jakarta Sans";color:#9e8d76}.copy p{font-size:12px;color:var(--mut);margin-top:8px}
 .acts{position:absolute;right:3vw;bottom:6vh;display:flex;gap:16px;align-items:center}
 .acts a{font-weight:700;font-size:12px;color:var(--ink)}.acts a.p{background:#b9a98f;color:#fff;padding:12px 18px;border-radius:99px;text-decoration:none}
@@ -79,16 +79,26 @@ const fly=document.getElementById('fly'),ha=document.getElementById('heroAnchor'
 function place(){const a=ha.getBoundingClientRect(),b=ca.getBoundingClientRect();const tot=b.top+scrollY-innerHeight*.18;const k=Math.min(1,Math.max(0,scrollY/tot));const e=k*k*(3-2*k);
  const w=a.width+(b.width-a.width)*e,x=a.left+(b.left-a.left)*e,y=a.top+(b.top+ (b.height-b.width*767/900)/2-a.top)*e;
  fly.style.width=w+'px';fly.style.transform=`translate(${x}px,${y}px) rotate(${Math.sin(e*Math.PI)*-10}deg)`;
- const done=k>=1;fly.style.opacity=done?0:1;c3.style.opacity=done?1:0;pg.style.width=(e*100)+'%'}
+ const done=k>=1&&window.__3d;fly.style.opacity=done?0:1;c3.style.opacity=done?1:0;pg.style.width=(e*100)+'%'}
 addEventListener('scroll',place,{passive:true});addEventListener('resize',place);place();
+// precio y opciones (funcionan aunque el navegador no tenga 3D)
+let st={size:1,wood:'roble',fab:'crudo'},has3d=false,api=null;
+const BASE={1:2900000,2:4300000,3:5600000},WD={roble:0,nogal:450000,fresno:-150000},FD={crudo:0,salvia:120000,terracota:120000};
+function price(){const v=BASE[st.size]+WD[st.wood]*st.size+FD[st.fab]*st.size;document.getElementById('pr').textContent='$'+v.toLocaleString('es-CO')}
+const FF={crudo:'',salvia:'sepia(.35) hue-rotate(50deg) saturate(1.4)',terracota:'sepia(.6) hue-rotate(-25deg) saturate(2.2)'},WF={roble:'',nogal:'brightness(.78) contrast(1.1)',fresno:'brightness(1.08) saturate(.8)'};
+function flat(){const im=fly.querySelector('img');im.style.filter=[FF[st.fab],WF[st.wood]].join(' ')+' drop-shadow(0 30px 30px rgba(70,45,15,.22))';im.style.transform=`scaleX(${1+(st.size-1)*.35})`}
+document.querySelectorAll('.chips').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');st[g.dataset.g]=g.dataset.g==='size'?+b.dataset.v:b.dataset.v;price();
+ if(has3d){api.update(g.dataset.g);c3.style.opacity=1;fly.style.opacity=0}else flat()}));
+price();
 // sillón 3D
+try{
 const ren=new THREE.WebGLRenderer({canvas:c3,antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,50);cam.position.set(0,1.1,4.2);cam.lookAt(0,.42,0);
 scene.add(new THREE.HemisphereLight(0xfff4e6,0xb9a68a,1.1));const dl=new THREE.DirectionalLight(0xffffff,1.6);dl.position.set(2,4,3);scene.add(dl);
 const floor=new THREE.Mesh(new THREE.CircleGeometry(1.6,48),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.08}));floor.rotation.x=-Math.PI/2;scene.add(floor);
 const WOOD={roble:0xc89a62,nogal:0x6b4428,fresno:0xe3c9a0},FAB={crudo:0xefe7da,salvia:0x8fa48a,terracota:0xb8664a};
 const mW=new THREE.MeshStandardMaterial({color:WOOD.roble,roughness:.55}),mF=new THREE.MeshStandardMaterial({color:FAB.crudo,roughness:1});
-let chair=new THREE.Group();scene.add(chair);let st={size:1,wood:'roble',fab:'crudo'};
+let chair=new THREE.Group(),rot=-.6,vel=0,drag=false,lx=0;scene.add(chair);
 function arm(){const D=.86,H=.62,r=.2,t=.075;const s=new THREE.Shape();s.moveTo(0,0);s.lineTo(0,H-r);s.absarc(r,H-r,r,Math.PI,Math.PI/2,true);s.lineTo(D-r,H);s.absarc(D-r,H-r,r,Math.PI/2,0,true);s.lineTo(D,0);s.lineTo(D-t,0);s.lineTo(D-t,H-r);s.absarc(D-r,H-r,r-t,0,Math.PI/2,false);s.lineTo(r,H-t);s.absarc(r,H-r,r-t,Math.PI/2,Math.PI,false);s.lineTo(t,0);s.closePath();
  const g=new THREE.ExtrudeGeometry(s,{depth:.09,bevelEnabled:true,bevelThickness:.012,bevelSize:.012,bevelSegments:3,curveSegments:20});g.translate(-D/2,0,-.045);const m=new THREE.Mesh(g,mW);m.rotation.y=Math.PI/2;return m}
 function build(){scene.remove(chair);chair=new THREE.Group();const w=.62+(st.size-1)*.6;
@@ -97,18 +107,14 @@ function build(){scene.remove(chair);chair=new THREE.Group();const w=.62+(st.siz
  const seat=new THREE.Mesh(new RoundedBoxGeometry(w,.17,.72,5,.07),mF);seat.position.set(0,.31,.02);chair.add(seat);
  const back=new THREE.Mesh(new RoundedBoxGeometry(w,.5,.16,5,.07),mF);back.position.set(0,.62,-.31);back.rotation.x=-.18;chair.add(back);
  for(let i=1;i<st.size;i++){const l=new THREE.Mesh(new THREE.BoxGeometry(.006,.17,.7),new THREE.MeshStandardMaterial({color:0x000000,transparent:true,opacity:.12}));l.position.set(-w/2+i*w/st.size,.315,.02);chair.add(l)}
- chair.rotation.y=rot;scene.add(chair);const s=1/(.9+(st.size-1)*.42);chair.scale.setScalar(s);price()}
-const BASE={1:2900000,2:4300000,3:5600000},WD={roble:0,nogal:450000,fresno:-150000},FD={crudo:0,salvia:120000,terracota:120000};
-function price(){const v=BASE[st.size]+WD[st.wood]*st.size+FD[st.fab]*st.size;document.getElementById('pr').textContent='$'+v.toLocaleString('es-CO')}
-let rot=-.6,vel=0,drag=false,lx=0;const view=document.getElementById('view');
+ chair.rotation.y=rot;scene.add(chair);chair.scale.setScalar(1/(.9+(st.size-1)*.42))}
+api={update(k){if(k==='size')build();if(k==='wood')mW.color.setHex(WOOD[st.wood]);if(k==='fab')mF.color.setHex(FAB[st.fab])}};
+const view=document.getElementById('view');
 view.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;view.setPointerCapture(e.pointerId)});
 view.addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-lx;lx=e.clientX;vel=d*.01;rot+=vel});
 view.addEventListener('pointerup',()=>drag=false);view.addEventListener('pointercancel',()=>drag=false);
 function size(){const r=c3.getBoundingClientRect();if(!r.width)return;ren.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix()}
-new ResizeObserver(size).observe(view);size();
-document.querySelectorAll('.chips').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');const k=g.dataset.g,v=b.dataset.v;
- if(k==='size'){st.size=+v;build()}if(k==='wood'){st.wood=v;mW.color.setHex(WOOD[v]);price()}if(k==='fab'){st.fab=v;mF.color.setHex(FAB[v]);price()}
- if(c3.style.opacity==='0'){c3.style.opacity=1;fly.style.opacity=0}}));
-build();
-function loop(){if(!drag){vel*=.94;rot+=vel+(R?0:.003)}chair.rotation.y=rot;ren.render(scene,cam);requestAnimationFrame(loop)}loop();
+new ResizeObserver(size).observe(view);size();build();has3d=true;window.__3d=true;place();
+(function loop(){if(!drag){vel*=.94;rot+=vel+(R?0:.003)}chair.rotation.y=rot;ren.render(scene,cam);requestAnimationFrame(loop)})();
+}catch(err){has3d=false;document.querySelector('.view .hint').textContent='Toque las opciones para cambiarlo'}
 </script></body></html>

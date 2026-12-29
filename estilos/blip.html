@@ -75,7 +75,7 @@ function pal(i){const[a,b,c]=P[i];root.setProperty('--bg',a);root.setProperty('-
 const NS='http://www.w3.org/2000/svg',g1=bg1,g2=bg2,g3=bg3;let pts=[];
 function col(){const c=getComputedStyle(document.documentElement).getPropertyValue('--hi').trim();g1.querySelectorAll('circle').forEach(e=>e.setAttribute('fill',c))}
 function mk(){[g1,g2,g3].forEach(g=>g.innerHTML='');const W=innerWidth,H=innerHeight;pts=[];
- const base=[[.2,.32,.11],[.28,.26,.07],[.14,.44,.05],[.32,.4,.04],[.75,.4,.1],[.82,.5,.06],[.69,.48,.04]];
+ const base=[[.2,.28,.07],[.27,.24,.045],[.15,.36,.035],[.155,.47,.02],[.24,.4,.025],[.765,.38,.065],[.81,.47,.035],[.73,.5,.02],[.79,.58,.015]];
  base.forEach(([a,b,r])=>{pts.push({x:a*W,y:b*H,r:r*Math.min(W,H*1.6),ox:a*W,oy:b*H,s:Math.random()*7})});
  pts.forEach(p=>{[[g3,'#00e5ff'],[g2,'#ff2bd6'],[g1,'#fff']].forEach(([g,c])=>{const e=document.createElementNS(NS,'circle');e.setAttribute('r',p.r);e.setAttribute('fill',c);g.appendChild(e)})});col()}
 mk();addEventListener('resize',mk);
