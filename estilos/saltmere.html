@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estilo Saltmere · agencia de carga</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,500;112..125,800;112..125,900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--sea:#071a1d;--deep:#0c2a2e;--foam:#e9f1ee;--mut:#8fa6a3;--org:#ff7a3d;--line:rgba(233,241,238,.14)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--sea);color:var(--foam);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:28px;padding:18px 4vw;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.12em;transition:background .3s}
+nav.solid{background:rgba(7,26,29,.88);backdrop-filter:blur(8px)}
+nav b{font:900 18px Archivo;font-stretch:125%;letter-spacing:.02em}
+nav .lk{margin-left:auto;display:flex;gap:26px}nav .lk a{text-decoration:none;opacity:.8}
+.cta{background:var(--org);color:#1a0b04;text-decoration:none;font:700 13px "IBM Plex Sans";letter-spacing:0;padding:12px 20px;border-radius:4px;display:inline-flex;align-items:center;min-height:44px}
+.hero{position:relative;height:100vh;min-height:640px;overflow:hidden}
+.sea{position:absolute;inset:-4%;background:url(img/saltmere-mar.jpg) center/cover;filter:url(#live) brightness(.9);animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.08) translate(-2%,1%)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,26,29,.45),rgba(7,26,29,0) 30%,rgba(7,26,29,0) 60%,rgba(7,26,29,.9))}
+#foam{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.plane{position:absolute;z-index:4;width:150vw;left:0;top:0;pointer-events:none;transform:translate(70vw,60vh) rotate(-24deg) scale(1.3);filter:blur(2px) drop-shadow(0 40px 40px rgba(0,0,0,.4));opacity:0}
+.plane.go{animation:fly 2.6s cubic-bezier(.4,.1,.3,1) forwards}
+@keyframes fly{0%{opacity:1;transform:translate(60vw,70vh) rotate(-24deg) scale(1.5)}100%{opacity:1;transform:translate(-160vw,-80vh) rotate(-24deg) scale(1.1)}}
+.shadow{position:absolute;z-index:1;width:40vw;left:0;top:0;opacity:0;filter:blur(18px);transform:translate(80vw,70vh) rotate(-24deg)}
+.shadow.go{animation:sh 3s cubic-bezier(.4,.1,.3,1) .1s forwards}
+@keyframes sh{0%{opacity:.5;transform:translate(80vw,70vh) rotate(-24deg)}100%{opacity:.5;transform:translate(-60vw,-40vh) rotate(-24deg)}}
+.meta{position:absolute;z-index:3;left:4vw;right:4vw;bottom:6vh;display:flex;justify-content:space-between;align-items:end;gap:30px;font:500 11px/1.6 "IBM Plex Mono",monospace;letter-spacing:.08em;color:#c9d6d3;opacity:0;transition:opacity 1s 2.4s}
+.ready .meta{opacity:1}
+.meta p{max-width:300px}.meta .hint{opacity:.6}
+section{padding:120px 4vw;border-top:1px solid var(--line)}
+.kick{font:500 11px "IBM Plex Mono";letter-spacing:.2em;color:var(--org);margin-bottom:18px}
+h2{font:800 clamp(36px,5vw,76px)/.95 Archivo;font-stretch:118%;letter-spacing:-.02em;max-width:900px}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:56px}
+.svc article{background:var(--sea);padding:30px 24px 34px}
+.svc svg{width:40px;height:40px;margin-bottom:28px}
+.svc h3{font:800 22px Archivo;font-stretch:112%}.svc p{color:var(--mut);font-size:14px;margin-top:8px}
+.quote{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start}
+form{background:var(--deep);border:1px solid var(--line);border-radius:8px;padding:30px;display:grid;gap:16px}
+label{font:500 11px "IBM Plex Mono";letter-spacing:.12em;color:var(--mut);display:grid;gap:6px}
+select,input{background:var(--sea);border:1px solid var(--line);color:var(--foam);font:16px "IBM Plex Sans";padding:12px;border-radius:4px;min-height:44px}
+.res{border-top:1px dashed var(--line);padding-top:16px;display:flex;justify-content:space-between;align-items:end}
+.res b{font:800 40px Archivo;font-stretch:118%}.res span{color:var(--mut);font-size:13px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);margin-top:60px}
+.nums div{border-left:1px solid var(--line);padding:0 24px}.nums b{display:block;font:900 clamp(44px,6vw,88px)/1 Archivo;font-stretch:125%}.nums span{color:var(--mut)}
+.track{display:flex;gap:10px;margin-top:30px;max-width:560px}.track input{flex:1}
+.route{margin-top:30px;max-width:560px;display:none}.route.on{display:block}
+.route ol{list-style:none;padding:0;border-left:2px solid var(--line);margin-left:6px}
+.route li{position:relative;padding:0 0 18px 22px;color:var(--mut)}.route li:before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--line)}
+.route li.ok{color:var(--foam)}.route li.ok:before{background:var(--org)}
+.end{text-align:center;padding:140px 4vw}.end h2{margin:0 auto 30px}
+footer{padding:24px 4vw;color:var(--mut);font-size:12px;display:flex;justify-content:space-between;border-top:1px solid var(--line)}
+:focus-visible{outline:2px solid var(--org);outline-offset:3px}
+@media (max-width:860px){nav .lk{display:none}.svc,.quote,.nums{grid-template-columns:1fr}.nums div{border:0;padding:0 0 20px}.meta .hint{display:none}}
+@media (prefers-reduced-motion:reduce){.sea{animation:none;filter:none}.plane,.shadow{display:none}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="live"><feTurbulence id="tb" type="fractalNoise" baseFrequency=".008 .02" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="16"/></filter>
+<symbol id="pl" viewBox="0 0 600 600"><path d="M300 20c14 0 24 24 24 60v150l250 120v42L324 330v150l66 50v32l-90-22-90 22v-32l66-50V330L26 392v-42l250-120V80c0-36 10-60 24-60z" fill="#f3f5f4"/><path d="M300 20c14 0 24 24 24 60v150l250 120v42L324 330" fill="none" stroke="#b9c3c1" stroke-width="3"/><path d="M296 60h8v12h-8z" fill="#20363a"/><ellipse cx="190" cy="300" rx="16" ry="34" fill="#c9d0ce"/><ellipse cx="410" cy="300" rx="16" ry="34" fill="#c9d0ce"/></symbol></svg>
+<nav id="nav"><b>SALTMERE</b><div class="lk"><a href="#servicios">SERVICIOS</a><a href="#cotizar">COTIZAR</a><a href="#rastreo">RASTREO</a><a href="#nosotros">NOSOTROS</a></div><a class="cta" href="#cotizar">Cotizar un envío</a></nav>
+<header class="hero" id="hero">
+ <div class="sea" aria-hidden="true"></div>
+ <canvas id="foam" aria-label="Saltmere escrito en espuma sobre el mar" role="img"></canvas>
+ <svg class="shadow" id="sh" aria-hidden="true"><use href="#pl" fill="#000"/></svg>
+ <svg class="plane" id="pl1" viewBox="0 0 600 600" aria-hidden="true"><use href="#pl"/></svg>
+ <div class="meta"><p>CARGA MARÍTIMA, AÉREA Y TERRESTRE.<br>PUERTA A PUERTA DESDE ASIA, EE. UU. Y EUROPA.</p><p class="hint">PASE EL CURSOR POR EL NOMBRE ↗</p><p>DEL PUERTO DE ORIGEN A LA PUERTA DEL CLIENTE,<br>CON UNA SOLA PERSONA A CARGO.</p></div>
+</header>
+<section id="servicios"><p class="kick">SERVICIOS</p><h2>Movemos su carga por mar, aire y tierra.</h2>
+ <div class="svc">
+  <article><svg viewBox="0 0 40 40" fill="none" stroke="#e9f1ee" stroke-width="2"><path d="M4 26h32l-4 8H8zM10 26V14h20v12M16 14V8h8v6"/></svg><h3>Marítimo</h3><p>Contenedor completo o carga consolidada desde Shanghái, Miami y Rotterdam.</p></article>
+  <article><svg viewBox="0 0 40 40" fill="none" stroke="#e9f1ee" stroke-width="2"><path d="M20 4v32M6 22l14-6 14 6M14 34l6-3 6 3"/></svg><h3>Aéreo</h3><p>Muestras y carga urgente en 3 a 6 días hábiles.</p></article>
+  <article><svg viewBox="0 0 40 40" fill="none" stroke="#e9f1ee" stroke-width="2"><path d="M4 12h20v16H4zM24 18h7l5 5v5H24"/><circle cx="11" cy="30" r="3"/><circle cx="30" cy="30" r="3"/></svg><h3>Terrestre</h3><p>Del puerto a su bodega en Bogotá, Medellín o Bucaramanga.</p></article>
+  <article><svg viewBox="0 0 40 40" fill="none" stroke="#e9f1ee" stroke-width="2"><path d="M8 4h18l6 6v26H8z"/><path d="M14 18h12M14 24h12M14 30h8"/></svg><h3>Aduana</h3><p>Clasificación, permisos y nacionalización sin sorpresas.</p></article>
+ </div></section>
+<section id="cotizar"><div class="quote"><div><p class="kick">COTIZAR</p><h2>Sepa cuánto tarda antes de pagar.</h2><p style="color:var(--mut);margin-top:20px;max-width:440px">Una estimación rápida con los tiempos de nuestras rutas. El precio final se lo enviamos el mismo día.</p></div>
+ <form id="q" onsubmit="return false"><label>ORIGEN<select id="o"><option value="cn">Shanghái, China</option><option value="us">Miami, EE. UU.</option><option value="eu">Rotterdam, Países Bajos</option></select></label>
+  <label>MODALIDAD<select id="m"><option value="sea">Marítimo</option><option value="air">Aéreo</option></select></label>
+  <label>DESTINO<select id="d"><option value="bga">Bucaramanga</option><option value="bog">Bogotá</option><option value="med">Medellín</option></select></label>
+  <div class="res"><div><span>Tiempo estimado</span><br><b id="t">32 días</b></div><a class="cta" href="#fin">Pedir precio</a></div></form></div></section>
+<section id="rastreo"><p class="kick">RASTREO</p><h2>¿Dónde va su envío?</h2><div class="track"><input id="g" placeholder="Número de guía, ej. SM-24081" aria-label="Número de guía"><button class="cta" id="gb" style="border:0;cursor:pointer">Buscar</button></div>
+ <div class="route" id="r"><ol><li class="ok">Recogido en origen</li><li class="ok">Zarpó del puerto</li><li class="ok">En tránsito por el Pacífico</li><li>Llegada a Buenaventura</li><li>Entrega en bodega</li></ol></div></section>
+<section id="nosotros"><p class="kick">NOSOTROS</p><h2>Doce años moviendo carga de pequeñas y medianas empresas.</h2><div class="nums"><div><b>12</b><span>años en logística</span></div><div><b>3.400</b><span>contenedores entregados</span></div><div><b>48 h</b><span>respuesta a cada cotización</span></div></div></section>
+<section class="end" id="fin"><h2>Su próxima importación empieza con una llamada.</h2><a class="cta" href="#fin">Hablar con un asesor</a></section>
+<footer><span>Saltmere · Agencia de carga</span><span>Ejemplo de estilo · AKTHLON</span></footer>
+<script>
+const R=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>innerHeight*.8),{passive:true});
+// mar vivo
+const tb=document.getElementById('tb');let tt=0,fc=0;
+// espuma
+const cv=document.getElementById('foam'),cx=cv.getContext('2d');let P=[],W,H,dpr,mouse={x:-999,y:-999},reveal=R?1:0,t0=performance.now();
+function build(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+ const o=document.createElement('canvas'),oc=o.getContext('2d');o.width=W;o.height=H;const fs=Math.min(W*.19,H*.42);oc.font=`900 expanded ${fs}px Archivo`;
+ oc.textAlign='center';oc.textBaseline='middle';oc.fillStyle='#fff';oc.fillText('SALTMERE',W/2,H*.48);
+ const d=oc.getImageData(0,0,W,H).data;P=[];const step=W<700?4:5;
+ for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step){if(d[(y*W+x)*4+3]>128)P.push({hx:x,hy:y,x,y,vx:0,vy:0,r:Math.random()*1.4+.7,a:Math.random()*.5+.5})}}
+function frame(now){tt+=.004;if(!R&&(fc++%3===0)){tb.setAttribute('baseFrequency',`${.008+Math.sin(tt)*.002} ${.02+Math.cos(tt*.8)*.004}`)}
+ const k=(now-t0-900)/1300;if(!R)reveal=Math.max(0,Math.min(1,k));
+ cx.clearRect(0,0,W,H);const edge=W*(1.1-reveal*1.3);
+ for(const p of P){const dx=p.x-mouse.x,dy=p.y-mouse.y,d2=dx*dx+dy*dy;
+  if(d2<9000){const f=(9000-d2)/9000;p.vx+=dx/Math.sqrt(d2+1)*f*3.2+(Math.random()-.5)*f*2;p.vy+=dy/Math.sqrt(d2+1)*f*3.2+(Math.random()-.5)*f*2}
+  p.vx+=(p.hx-p.x)*.012;p.vy+=(p.hy-p.y)*.012;p.vx*=.9;p.vy*=.9;p.x+=p.vx;p.y+=p.vy;
+  if(p.hx<edge)continue;const sp=Math.min(1,Math.hypot(p.vx,p.vy)/4);
+  cx.globalAlpha=p.a*(1-sp*.5);cx.fillStyle='#eef5f2';cx.beginPath();cx.arc(p.x,p.y,p.r*(1+sp),0,6.283);cx.fill()}
+ cx.globalAlpha=1;requestAnimationFrame(frame)}
+addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top},{passive:true});
+addEventListener('pointerleave',()=>{mouse.x=mouse.y=-999});
+addEventListener('resize',build);
+document.fonts.ready.then(()=>{build();requestAnimationFrame(frame);
+ if(!R){document.getElementById('pl1').classList.add('go');document.getElementById('sh').classList.add('go')}
+ setTimeout(()=>document.getElementById('hero').classList.add('ready'),100)});
+// cotizador
+const D={cn:{sea:32,air:6},us:{sea:12,air:3},eu:{sea:24,air:5}},X={bga:3,bog:2,med:2};
+const q=()=>{const o=document.getElementById('o').value,m=document.getElementById('m').value,d=document.getElementById('d').value;document.getElementById('t').textContent=(D[o][m]+X[d])+' días'};
+['o','m','d'].forEach(i=>document.getElementById(i).onchange=q);q();
+document.getElementById('gb').onclick=()=>document.getElementById('r').classList.add('on');
+</script></body></html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estilo Kairo · portafolio de ingeniero de IA</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:ital,wght@1,500&family=Sora:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080606;--ink:#f3eeee;--mut:#8d8484;--red:#e4141b;--dark:#3d0a0c;--line:#241c1c}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 Sora,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.mono{font:500 11px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:40px;padding:16px 4vw;background:linear-gradient(var(--bg),rgba(8,6,6,0))}
+nav b{font:700 20px Sora;display:flex;align-items:center;gap:8px}nav b svg{width:22px}
+nav .lk{margin:0 auto;display:flex;gap:34px;font-size:13px;color:#bdb3b3}nav .lk a{text-decoration:none}
+.btn{background:var(--red);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:12px 20px;display:inline-flex;gap:10px;align-items:center;min-height:44px;border:0;cursor:pointer}
+.btn.g{background:transparent;border:1px solid #3a3030}
+.hero{position:relative;height:100vh;min-height:680px;overflow:hidden}
+.pw{position:absolute;left:0;right:0;top:15vh;text-align:center;font:400 min(24vw,40vh)/.86 Anton,sans-serif;color:var(--dark);letter-spacing:.01em}
+.face{position:absolute;left:50%;top:0;height:100%;aspect-ratio:16/9;transform:translateX(-50%);background:url(img/kairo-retrato.jpg) center/cover;mix-blend-mode:lighten;-webkit-mask:radial-gradient(ellipse 30% 55% at 50% 45%,#000 55%,transparent 100%);mask:radial-gradient(ellipse 30% 55% at 50% 45%,#000 55%,transparent 100%)}
+.l{position:absolute;left:4vw;top:22vh;max-width:380px;z-index:2}
+.l .hi{font:italic 500 clamp(30px,3.6vw,52px) "Playfair Display",serif;color:#d8d0d0}
+.l h1{font:400 clamp(64px,8.6vw,138px)/.85 Anton;letter-spacing:.01em}
+.l h1 span{color:var(--red)}
+.l .role{color:var(--red);font:700 clamp(16px,1.6vw,22px)/1.15 Sora;margin:18px 0 14px;text-transform:uppercase}
+.l p{color:#bcb2b2;font-size:14px;margin-bottom:22px}
+.l small{display:block;color:var(--mut);margin-top:14px;font-size:12px}
+.r{position:absolute;right:4vw;top:34vh;width:300px;z-index:2}
+.r .q{color:#c7bebe;margin-bottom:30px;font-size:15px;border-left:2px solid var(--red);padding-left:14px}
+.stat{display:flex;gap:18px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.stat b{font:400 56px/1 Anton;color:var(--red);min-width:110px}.stat span{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:14px;background:rgba(20,14,14,.86);backdrop-filter:blur(10px);border:1px solid #2e2525;border-radius:10px;padding:8px 10px 8px 16px}
+.bar .p{width:110px;height:3px;background:#2e2525;border-radius:3px;overflow:hidden}.bar .p i{display:block;height:100%;width:0;background:#4d8bff;transition:width .3s}
+.bar button{all:unset;cursor:pointer;font:500 11px "JetBrains Mono";padding:6px 10px;border-radius:6px;background:#241b1b;min-width:24px;text-align:center}
+.bar button:focus-visible{outline:2px solid #fff}
+[data-b]{opacity:0;transform:translateY(6px) scale(.985);transition:opacity .45s,transform .6s cubic-bezier(.2,.9,.2,1)}
+[data-b].on{opacity:1;transform:none}
+.sel{position:fixed;z-index:55;border:1.5px dashed var(--c);background:color-mix(in srgb,var(--c) 10%,transparent);pointer-events:none;border-radius:3px}
+.cur{position:fixed;left:0;top:0;z-index:58;width:18px;height:18px;pointer-events:none;will-change:transform}
+.cur svg{width:18px;height:18px;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.cur span{position:absolute;left:14px;top:14px;font:600 9px Sora;background:var(--c);color:#000;padding:1px 5px;border-radius:4px;white-space:nowrap;opacity:.95}
+section{padding:120px 4vw;border-top:1px solid var(--line)}
+.kick{color:var(--red);margin-bottom:14px}
+h2{font:400 clamp(48px,7vw,110px)/.9 Anton;text-transform:uppercase}
+.pj{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+.pj article{background:#110c0c;border:1px solid var(--line);padding:26px;min-height:260px;display:flex;flex-direction:column;gap:10px}
+.pj .tg{display:flex;gap:6px;flex-wrap:wrap}.pj .tg span{font:500 10px "JetBrains Mono";border:1px solid #3a2c2c;padding:2px 8px;border-radius:99px;color:#c9bcbc}
+.pj h3{font:600 22px Sora;margin-top:auto}.pj p{color:var(--mut);font-size:14px}.pj b{font:400 44px Anton;color:var(--red)}
+.sv{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:40px}
+.sv div{padding:26px 0;border-bottom:1px solid var(--line);display:flex;gap:24px}.sv div:nth-child(odd){padding-right:40px}.sv div:nth-child(even){padding-left:40px;border-left:1px solid var(--line)}
+.sv b{font:400 30px Anton;color:#4a1416}.sv h3{font-size:19px;font-weight:600}.sv p{color:var(--mut);font-size:14px}
+.end{text-align:center;padding:150px 4vw 160px}.end p{color:var(--mut);margin:18px 0 30px}
+footer{padding:22px 4vw 80px;color:var(--mut);font-size:12px;display:flex;justify-content:space-between;border-top:1px solid var(--line)}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (max-width:900px){nav .lk{display:none}.r{display:none}.pj,.sv{grid-template-columns:1fr}.sv div{padding:20px 0!important;border-left:0!important}}
+</style></head><body>
+<nav data-b><b><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M2 2l10 16L22 2h-6l-4 7-4-7z" fill="#e4141b"/></svg>KAIRO</b><div class="lk"><a href="#proyectos">Proyectos</a><a href="#sobre">Sobre mí</a><a href="#trabajo">Cómo trabajo</a><a href="#contacto">Contacto</a></div><a class="btn g" href="#contacto">Hablemos ›</a></nav>
+<header class="hero">
+ <div class="pw" data-b aria-hidden="true">PORTFOLIO</div>
+ <div class="face" data-b role="img" aria-label="Retrato de Kairo con luz roja"></div>
+ <div class="l"><div class="hi" data-b>Hola, soy</div><h1 data-b>KAIRO<span>.</span></h1><div class="role" data-b>Ingeniero de IA<br>&amp; automatización</div><p data-b>Creo agentes que atienden clientes por WhatsApp, llenan el CRM y mueven la operación las 24 horas, sin que usted tenga que estar encima.</p><div data-b><a class="btn" href="#proyectos">Ver proyectos ›</a><small>Respondo en menos de un día.</small></div></div>
+ <div class="r"><p class="q" data-b>Cada tarea repetida<br>se vuelve un agente.</p><div class="stat" data-b><b>9</b><span>años programando</span></div><div class="stat" data-b><b>120</b><span>flujos automatizados<br>en producción</span></div><div class="stat" data-b><b>26</b><span>agentes de IA<br>funcionando ahora</span></div></div>
+</header>
+<section id="proyectos"><p class="kick mono">Proyectos</p><h2 data-b>Lo que ya<br>está corriendo</h2>
+ <div class="pj"><article data-b><div class="tg"><span>WhatsApp</span><span>Agenda</span></div><b>−70%</b><p>Llamadas perdidas en una cadena de barberías con agenda automática.</p><h3>Agente de citas</h3></article>
+  <article data-b><div class="tg"><span>CRM</span><span>Ventas</span></div><b>×2</b><p>Cotizaciones enviadas por semana en una distribuidora de repuestos.</p><h3>Cotizador inteligente</h3></article>
+  <article data-b><div class="tg"><span>Inventario</span><span>Reportes</span></div><b>8 h</b><p>Ahorradas cada semana en cierres de caja de un restaurante.</p><h3>Cierre automático</h3></article></div></section>
+<section id="trabajo"><p class="kick mono">Cómo trabajo</p><h2 data-b>Del problema<br>al agente</h2>
+ <div class="sv"><div data-b><b>01</b><div><h3>Diagnóstico</h3><p>Una llamada para ver qué tarea le quita más tiempo.</p></div></div><div data-b><b>02</b><div><h3>Prototipo en 7 días</h3><p>Lo prueba con clientes reales antes de pagar el resto.</p></div></div><div data-b><b>03</b><div><h3>Puesta en marcha</h3><p>Conectado a su WhatsApp, su hoja de cálculo o su CRM.</p></div></div><div data-b><b>04</b><div><h3>Mejora mensual</h3><p>Reviso las conversaciones y ajusto lo que falle.</p></div></div></div></section>
+<section class="end" id="contacto"><h2 data-b>¿Qué tarea<br>automatizamos?</h2><p>Cuénteme cuál le quita más horas y le digo si se puede.</p><a class="btn" href="#contacto">Escribirme por WhatsApp ›</a></section>
+<footer id="sobre"><span>Kairo · Ingeniero de IA</span><span>Ejemplo de estilo · AKTHLON</span></footer>
+<div class="bar" role="status"><span class="mono" id="lb">Escaneando la página…</span><span class="p"><i id="pg"></i></span><button id="tour" aria-label="Recorrer de nuevo">Tour</button><button id="sp" aria-label="Velocidad">1×</button><button id="rp" aria-label="Volver a armar">↻</button></div>
+<script>
+const R=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const COLS=['#ff5d5d','#ffb547','#5ee0a0','#5aa9ff','#c58bff','#ff86c8','#f4f0a0','#7fe7f2'];
+const NAMES=['Diseño','Copy','Datos','QA','Layout','Agente','CRM','Bot'];
+const cur=[];let speed=1;
+for(let i=0;i<22;i++){const c=document.createElement('div');c.className='cur';const col=COLS[i%COLS.length];c.style.setProperty('--c',col);
+ c.innerHTML=`<svg viewBox="0 0 18 18"><path d="M2 1l13 7-6 1.6L6 16z" fill="${col}" stroke="#000" stroke-width="1"/></svg>`+(i<8?`<span>${NAMES[i]}</span>`:'');
+ document.body.appendChild(c);const o={el:c,x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.45+(Math.random()-.5)*160,tx:0,ty:0,busy:false,ph:Math.random()*6.28};o.tx=o.x;o.ty=o.y;cur.push(o)}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms/speed));
+let T=0;(function f(){T+=.016;for(const c of cur){if(!c.busy){const cx=innerWidth*.5,cy=innerHeight*.46;c.tx=cx+Math.cos(T*.7+c.ph)*90+Math.sin(T*1.3+c.ph*2)*50;c.ty=cy+Math.sin(T*.9+c.ph)*80}
+ c.x+=(c.tx-c.x)*(c.busy?.16:.05)*speed;c.y+=(c.ty-c.y)*(c.busy?.16:.05)*speed;c.el.style.transform=`translate(${c.x}px,${c.y}px)`}requestAnimationFrame(f)})();
+async function draw(el,n=3){const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight){el.classList.add('on');return}
+ const free=cur.filter(c=>!c.busy).slice(0,n);if(!free.length){el.classList.add('on');return}
+ free.forEach(c=>c.busy=true);const [a,...rest]=free;a.tx=r.left;a.ty=r.top;rest.forEach((c,i)=>{c.tx=r.left+r.width*(i%2?1:.5);c.ty=r.top+r.height*(i%2?.5:1)});
+ await sleep(380);const s=document.createElement('div');s.className='sel';s.style.setProperty('--c',a.el.style.getPropertyValue('--c'));s.style.cssText+=`left:${r.left}px;top:${r.top}px;width:0;height:0`;document.body.appendChild(s);
+ const t0=performance.now(),dur=420/speed;await new Promise(res=>{(function g(now){const k=Math.min(1,(now-t0)/dur);s.style.width=r.width*k+'px';s.style.height=r.height*k+'px';a.tx=r.left+r.width*k;a.ty=r.top+r.height*k;k<1?requestAnimationFrame(g):res()})(t0)});
+ el.classList.add('on');await sleep(260);s.remove();free.forEach(c=>c.busy=false)}
+const hero=[...document.querySelectorAll('nav[data-b],.hero [data-b]')];
+let run=0;
+async function build(){const id=++run;hero.forEach(e=>e.classList.remove('on'));document.getElementById('lb').textContent='Escaneando la página…';const pg=document.getElementById('pg');pg.style.width='0';
+ if(R){hero.forEach(e=>e.classList.add('on'));pg.style.width='100%';document.getElementById('lb').textContent='Página lista';return}
+ await sleep(700);let k=0;const jobs=[];
+ for(const el of hero){if(id!==run)return;jobs.push(draw(el,el.classList.contains('pw')||el.classList.contains('face')?6:3));k++;pg.style.width=(k/hero.length*100)+'%';await sleep(el.classList.contains('stat')?300:520)}
+ await Promise.all(jobs);if(id===run)document.getElementById('lb').textContent='Página lista'}
+build();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);R?e.target.classList.add('on'):setTimeout(()=>draw(e.target,2),Math.random()*300)}}),{threshold:.4});
+document.querySelectorAll('section [data-b]').forEach(el=>io.observe(el));
+document.getElementById('rp').onclick=()=>{scrollTo({top:0});build()};
+document.getElementById('tour').onclick=()=>{scrollTo({top:0});build()};
+document.getElementById('sp').onclick=e=>{speed=speed===1?2:speed===2?.5:1;e.target.textContent=speed+'×'};
+</script></body></html>

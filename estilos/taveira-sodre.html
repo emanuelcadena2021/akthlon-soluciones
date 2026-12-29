@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estilo Taveira &amp; Sodré · firma de abogados</title>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--k:#0e0d0b;--ink:#f3efe8;--mut:#b3aca1;--stone:#e9e3d8;--gold:#c4a36b;--card:rgba(26,24,21,.72)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--k);color:var(--ink);font:16px/1.6 Urbanist,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.mono{font:500 11px "DM Mono",monospace;letter-spacing:.18em;text-transform:uppercase}
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;padding:16px 3vw;gap:20px}
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none}.brand i{width:34px;height:34px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font:600 16px Urbanist;font-style:normal;color:var(--gold)}
+.brand b{font:600 14px Urbanist;letter-spacing:.14em;line-height:1.1}.brand small{display:block;font:500 9px "DM Mono";letter-spacing:.3em;color:var(--mut)}
+.pill{margin:0 auto;display:flex;gap:4px;background:rgba(30,28,25,.55);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);border-radius:99px;padding:4px}
+.pill a{text-decoration:none;font-size:13px;padding:6px 14px;border-radius:99px;color:#ddd6ca}.pill a.on{background:rgba(255,255,255,.16);color:#fff}
+.talk{background:#fff;color:var(--k);text-decoration:none;font-weight:600;font-size:13px;border-radius:99px;padding:10px 18px;display:inline-flex;gap:8px;min-height:44px;align-items:center}
+.hero{position:relative;height:100vh;min-height:680px;overflow:hidden}
+.bg{position:absolute;inset:0;background:url(img/taveira-fachada.jpg) center/cover;transform:scale(1.08);transition:transform 1.6s cubic-bezier(.2,.8,.2,1),background-position 1.6s}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,13,11,.82),rgba(14,13,11,.25) 55%,rgba(14,13,11,.4)),linear-gradient(transparent 60%,rgba(14,13,11,.8))}
+.hc{position:absolute;z-index:2;left:4vw;top:24vh;max-width:640px}
+.hc .mono{color:#d8d1c5;margin-bottom:16px}
+.hc h1{font:600 clamp(42px,5.6vw,86px)/.98 Urbanist;letter-spacing:-.02em;text-transform:uppercase}
+.hc h1 span{color:#9d968c}
+.area{position:absolute;z-index:2;right:4vw;top:36vh;width:min(320px,30vw)}
+.area p{font-size:15px;color:#e8e2d8;min-height:96px;transition:opacity .4s}
+.ctl{display:flex;align-items:center;gap:12px;margin-top:16px;font:500 12px "DM Mono"}
+.ctl button{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:50%}
+.ctl button:focus-visible{outline:2px solid #fff}
+.ctl .tr{flex:1;height:2px;background:rgba(255,255,255,.2);position:relative}.ctl .tr i{position:absolute;left:0;top:0;bottom:0;background:#fff;width:0}
+.chips{position:absolute;z-index:2;left:4vw;bottom:6vh;display:flex;flex-wrap:wrap;gap:8px;max-width:620px}
+.chips button{all:unset;cursor:pointer;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:8px 16px;font-size:13px;transition:background .3s,color .3s}
+.chips button[aria-pressed=true]{background:#fff;color:var(--k);border-color:#fff}
+.chips button:focus-visible{outline:2px solid var(--gold)}
+.partner{position:absolute;z-index:2;right:4vw;bottom:6vh;display:flex;gap:14px;background:var(--card);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px;width:min(320px,36vw)}
+.partner .ph{width:84px;height:96px;border-radius:10px;background:#2a2723 url(img/nobrega-abogado.webp) 50% 0/130% auto no-repeat;flex:none}
+.partner b{font-weight:600;font-size:16px}.partner .mono{display:block;color:var(--mut);font-size:9px;margin:2px 0 10px}
+.partner .ln{height:2px;background:rgba(255,255,255,.2);margin-bottom:8px}.partner .ln i{display:block;height:100%;width:72%;background:#fff}
+.partner small{color:var(--mut);font-size:12px}
+/* secciones que suben una encima de otra */
+.stack{position:relative}
+.sheet{position:sticky;top:0;min-height:100vh;padding:120px 4vw 80px;border-radius:28px 28px 0 0;box-shadow:0 -30px 60px rgba(0,0,0,.35)}
+.sheet.l{background:var(--stone);color:var(--k)}.sheet.d{background:#171512}
+.sheet .mono{color:#8a8274;margin-bottom:16px}
+.sheet h2{font:600 clamp(36px,4.6vw,72px)/1 Urbanist;letter-spacing:-.02em;max-width:900px}
+.sheet h2 span{color:#9a9184}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6vw;margin-top:50px}
+.two p{font-size:18px;color:#4a453e}.d .two p{color:var(--mut)}
+.ag{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#3a3530;margin-top:50px;border:1px solid #3a3530}
+.ag article{background:#171512;padding:30px 26px;min-height:200px;display:flex;flex-direction:column}
+.ag b{font:500 12px "DM Mono";color:var(--gold)}.ag h3{font-size:24px;font-weight:600;margin:auto 0 6px}.ag p{color:var(--mut);font-size:14px}
+.how{list-style:none;padding:0;margin-top:40px;counter-reset:s}
+.how li{display:grid;grid-template-columns:90px 1fr 1fr;gap:30px;padding:26px 0;border-top:1px solid #cfc6b7;counter-increment:s;align-items:baseline}
+.how li:before{content:"0" counter(s);font:500 13px "DM Mono";color:#8a8274}
+.how h3{font-size:24px;font-weight:600}.how p{color:#4a453e}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px}
+.posts article{border-top:2px solid var(--gold);padding-top:18px}.posts small{color:var(--mut)}.posts h3{font-size:21px;font-weight:600;margin:8px 0}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:6vw;margin-top:40px}
+form{display:grid;gap:12px}
+input,select,textarea{font:16px Urbanist;padding:14px;border:1px solid #cfc6b7;border-radius:10px;background:#f6f2ea;color:var(--k);min-height:44px}
+.send{background:var(--k);color:#fff;border:0;border-radius:99px;padding:14px 24px;font:600 15px Urbanist;cursor:pointer;justify-self:start;min-height:44px}
+footer{padding:22px 4vw;color:#8a8274;font-size:12px;display:flex;justify-content:space-between;background:var(--stone);position:relative;z-index:2}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (max-width:900px){.pill{display:none}.area,.partner{display:none}.two,.ag,.posts,.contact{grid-template-columns:1fr}.how li{grid-template-columns:50px 1fr}.how li p{grid-column:2}}
+</style></head><body>
+<nav><a class="brand" href="#"><i>&amp;</i><b>TAVEIRA &amp; SODRÉ<small>ABOGADOS</small></b></a><div class="pill"><a class="on" href="#">Inicio</a><a href="#nosotros">Nosotros</a><a href="#areas">Áreas de práctica</a><a href="#contenido">Contenido</a><a href="#contacto">Contacto</a></div><a class="talk" href="#contacto">Hable con un abogado →</a></nav>
+<header class="hero">
+ <div class="bg" id="bg" role="img" aria-label="Fachada de piedra de la firma al anochecer"></div>
+ <div class="hc"><p class="mono">Derecho en lenguaje claro</p><h1>Entiende<br>cada paso<br><span>de su caso.</span></h1></div>
+ <div class="area" aria-live="polite"><p id="ad"></p><div class="ctl"><button id="pv" aria-label="Área anterior">‹</button><span id="an">01</span><span class="tr"><i id="ab"></i></span><span>06</span><button id="nx" aria-label="Área siguiente">›</button></div></div>
+ <div class="chips" id="chips"></div>
+ <div class="partner"><div class="ph" role="img" aria-label="Socio fundador"></div><div><b>Julián Sodré</b><span class="mono">Socio fundador</span><div class="ln"><i></i></div><small>+20 años de ejercicio</small></div></div>
+</header>
+<div class="stack">
+ <section class="sheet l" id="nosotros"><p class="mono">Nosotros</p><h2>Una firma pequeña a propósito. <span>Usted habla siempre con un socio.</span></h2>
+  <div class="two"><p>Fundada en 2004 en Bucaramanga, hoy acompañamos a 180 empresas y familias en todo el país. Cada caso tiene un socio a cargo, de principio a fin.</p><p>Le explicamos cada decisión con palabras sencillas y le damos los honorarios por escrito antes de empezar. Sin cobros sorpresa.</p></div></section>
+ <section class="sheet d" id="areas"><p class="mono">Áreas de práctica</p><h2>Seis áreas, <span>un mismo equipo.</span></h2>
+  <div class="ag" id="ag"></div></section>
+ <section class="sheet l"><p class="mono">Cómo trabajamos</p><h2>Tres reuniones <span>y su caso está en marcha.</span></h2>
+  <ol class="how"><li><h3>Diagnóstico</h3><p>Escuchamos el caso y revisamos documentos en una reunión de 45 minutos.</p></li><li><h3>Propuesta por escrito</h3><p>Le enviamos la estrategia, los tiempos y los honorarios en un solo documento.</p></li><li><h3>Seguimiento mensual</h3><p>Un informe corto cada mes con lo que pasó y lo que sigue.</p></li></ol></section>
+ <section class="sheet d" id="contenido"><p class="mono">Contenido</p><h2>Derecho explicado <span>sin tecnicismos.</span></h2>
+  <div class="posts"><article><small>Laboral · 5 min</small><h3>Qué revisar antes de despedir a un empleado</h3><p style="color:var(--mut)">Los cinco documentos que debe tener en orden.</p></article><article><small>Familia · 4 min</small><h3>Sucesión sin pelear: cómo empezar</h3><p style="color:var(--mut)">Notaría o juzgado, y cuánto tarda cada camino.</p></article><article><small>Empresas · 6 min</small><h3>Contratos con proveedores que sí lo protegen</h3><p style="color:var(--mut)">Las cláusulas que casi todos olvidan.</p></article></div></section>
+ <section class="sheet l" id="contacto"><p class="mono">Contacto</p><h2>Cuéntenos su caso. <span>Le respondemos hoy.</span></h2>
+  <div class="contact"><div><p style="font-size:18px;color:#4a453e">Carrera 29 # 45-12, Cabecera · Bucaramanga<br>Lunes a viernes, 8:00 a. m. a 6:00 p. m.</p></div>
+   <form onsubmit="return false"><input placeholder="Nombre" aria-label="Nombre"><select aria-label="Área"><option>Laboral empresarial</option><option>Concurso mercantil</option><option>Derecho corporativo</option><option>Derecho civil</option><option>Familia y sucesiones</option><option>Tributario</option></select><textarea rows="4" placeholder="Cuéntenos brevemente su caso" aria-label="Su caso"></textarea><button class="send">Enviar consulta</button></form></div></section>
+</div>
+<footer><span>Taveira &amp; Sodré · Abogados</span><span>Ejemplo de estilo · AKTHLON</span></footer>
+<script>
+const A=[['Laboral empresarial','Prevención de demandas y defensa en procesos laborales, con asesoría práctica para recursos humanos.','50% 50%'],
+['Insolvencia y reorganización','Reorganización de empresas con deudas y negociación con acreedores para seguir operando.','40% 45%'],
+['Derecho corporativo','Constitución de sociedades, acuerdos entre socios y contratos con proveedores y clientes.','60% 40%'],
+['Derecho civil','Arrendamientos, compraventas, responsabilidad civil y cobro de deudas.','45% 60%'],
+['Familia y sucesiones','Sucesiones, divorcios y capitulaciones, con mediación antes de ir a juicio.','55% 55%'],
+['Tributario','Planeación tributaria, respuesta a requerimientos de la DIAN y defensa en discusiones.','50% 35%']];
+const chips=document.getElementById('chips'),ad=document.getElementById('ad'),an=document.getElementById('an'),ab=document.getElementById('ab'),bg=document.getElementById('bg');
+let i=0,timer;
+A.forEach((a,k)=>{const b=document.createElement('button');b.textContent=a[0];b.onclick=()=>go(k);chips.appendChild(b)});
+document.getElementById('ag').innerHTML=A.map((a,k)=>`<article><b>0${k+1}</b><h3>${a[0]}</h3><p>${a[1]}</p></article>`).join('');
+function go(k){i=(k+A.length)%A.length;ad.style.opacity=0;setTimeout(()=>{ad.textContent=A[i][1];ad.style.opacity=1},200);an.textContent='0'+(i+1);ab.style.width=((i+1)/A.length*100)+'%';
+ chips.querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',n===i));bg.style.backgroundPosition=A[i][2];bg.style.transform=`scale(${1.08+(i%2)*.04})`;clearTimeout(timer);timer=setTimeout(()=>go(i+1),6000)}
+document.getElementById('pv').onclick=()=>go(i-1);document.getElementById('nx').onclick=()=>go(i+1);go(0);
+const pills=[...document.querySelectorAll('.pill a')];addEventListener('scroll',()=>{const y=scrollY+innerHeight/2;let on=0;pills.forEach((a,n)=>{const h=a.getAttribute('href');if(h.length>1){const s=document.querySelector(h);if(s&&s.offsetTop<y)on=n}});pills.forEach((a,n)=>a.classList.toggle('on',n===on))},{passive:true});
+</script></body></html>

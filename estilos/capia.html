@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estilo Capiá · hamburguesería</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat+Brush&display=swap" rel="stylesheet">
+<style>
+:root{--choc:#1d140e;--cream:#f4ecdc;--yel:#f6b81a;--red:#e2412b;--ink:#1d140e;--mut:#7a6a5c}
+*{box-sizing:border-box;margin:0}
+body{background:var(--cream);color:var(--ink);font:16px/1.55 "Bricolage Grotesque",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:28px;padding:16px 4vw;color:#fff;transition:background .3s}
+nav.solid{background:rgba(29,20,14,.92);backdrop-filter:blur(8px)}
+.logo{display:flex;align-items:center;gap:10px;font:800 24px "Bricolage Grotesque";text-decoration:none}
+.logo svg{width:52px;height:38px}
+nav .lk{margin-left:auto;display:flex;gap:30px;font-weight:700;font-size:13px;letter-spacing:.06em}nav .lk a{text-decoration:none}
+.hero{position:relative;height:100vh;min-height:660px;background:var(--choc);color:#fff;overflow:hidden}
+.hero h1{position:absolute;left:8vw;top:20vh;font:800 clamp(46px,6.4vw,100px)/.95 "Bricolage Grotesque";letter-spacing:-.03em;z-index:3}
+.hero h1 span{display:block;font:400 1em "Caveat Brush",cursive;color:var(--yel);transform:rotate(-4deg);margin-top:-.05em;margin-left:-.3em}
+.pill{position:absolute;left:12vw;top:calc(20vh + clamp(46px,6.4vw,100px)*2.6);background:var(--cream);color:var(--ink);text-decoration:none;font-weight:800;padding:12px 24px;border-radius:99px;transform:rotate(-4deg);z-index:3;box-shadow:0 6px 0 rgba(0,0,0,.25);min-height:44px}
+.stage{position:absolute;right:6vw;top:13vh;width:min(46vw,640px);aspect-ratio:1;z-index:2}
+.stage .burger{position:absolute;left:14%;top:16%;width:72%;filter:drop-shadow(0 30px 30px rgba(0,0,0,.45));transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.stage .burger.pop{transform:scale(.9) rotate(-4deg)}
+.ing{position:absolute;width:var(--w);left:var(--x);top:var(--y);transition:opacity .4s,transform .6s cubic-bezier(.3,1.6,.5,1);animation:bob 4s ease-in-out infinite;animation-delay:var(--d)}
+.ing.off{opacity:0;transform:scale(.3) rotate(40deg)}
+@keyframes bob{50%{translate:0 -14px;rotate:8deg}}
+.badge{position:absolute;right:-2%;top:-4%;width:28%;aspect-ratio:1;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tagr{position:absolute;left:4%;top:62%;background:var(--red);color:#fff;font-weight:800;line-height:1.1;padding:14px 18px;border-radius:12px;transform:rotate(-6deg);z-index:3;font-size:clamp(14px,1.4vw,19px);box-shadow:0 8px 0 rgba(0,0,0,.25)}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:30vh;z-index:1}
+/* menú con paneles de papel rasgado */
+.menu{position:relative;padding:40px 4vw 80px}
+.menu .t{text-align:center;margin:40px 0 50px}
+.menu .t small{display:inline-block;background:#2f7d3b;color:#fff;font-weight:700;border-radius:6px;padding:2px 10px;transform:rotate(-3deg);font-size:13px}
+.menu h2{font:800 clamp(44px,7vw,110px)/.9 "Bricolage Grotesque";letter-spacing:-.03em}
+.menu h2 span{font:400 1em "Caveat Brush";color:var(--red)}
+.paper{position:sticky;top:12vh;margin:0 auto 9vh;max-width:1100px;background:#fffaf0;padding:70px 5vw 60px;--edge:polygon(0 4%,3% 1%,7% 3.5%,11% .5%,16% 3%,21% 1%,26% 4%,31% .8%,36% 3%,42% 1.2%,47% 3.8%,53% .6%,58% 3.2%,63% 1%,69% 3.6%,74% .9%,80% 3%,85% .4%,90% 3.4%,95% 1%,100% 3.2%,100% 100%,0 100%);clip-path:var(--edge);box-shadow:0 -10px 30px rgba(0,0,0,.08);transform:translateY(80px) rotate(var(--r));opacity:0;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.paper.in{transform:rotate(var(--r));opacity:1}
+.paper:nth-of-type(2){background:#fff3d6}.paper:nth-of-type(3){background:#ffe9e2}
+.paper h3{font:800 clamp(30px,3.6vw,48px) "Bricolage Grotesque";letter-spacing:-.02em;margin-bottom:24px}
+.paper h3 span{font:400 1.1em "Caveat Brush";color:var(--red)}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:6px 60px}
+.row{display:flex;gap:12px;align-items:baseline;padding:12px 0;border-bottom:2px dotted #d9c9ae}
+.row b{font-size:19px}.row i{flex:1;border-bottom:0}.row em{font-style:normal;font-weight:800;color:var(--red)}
+.row p{flex-basis:100%;font-size:14px;color:var(--mut);margin-top:-6px}
+.row{flex-wrap:wrap}
+/* selector de hamburguesas */
+.pick{background:var(--choc);color:#fff;padding:110px 4vw;display:grid;grid-template-columns:1fr 1.1fr;gap:5vw;align-items:center;position:relative;overflow:hidden}
+.pick h2{font:800 clamp(40px,5vw,76px)/.95 "Bricolage Grotesque";letter-spacing:-.03em;margin-bottom:26px}.pick h2 span{font:400 1em "Caveat Brush";color:var(--yel)}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opts button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-radius:14px;border:2px solid rgba(255,255,255,.15);font-weight:700;font-size:18px;min-height:44px}
+.opts button small{display:block;font-weight:500;font-size:13px;opacity:.7}
+.opts button[aria-pressed=true]{background:var(--yel);color:var(--ink);border-color:var(--yel)}
+.opts button:focus-visible{outline:2px solid #fff}
+.pick .stage{position:relative;right:auto;top:auto;width:100%;max-width:560px;margin:0 auto}
+.mascot{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;max-width:1000px;margin:0 auto;padding:110px 4vw}
+.mascot svg{width:min(260px,40vw)}
+.mascot h2{font:800 clamp(34px,4vw,56px)/1 "Bricolage Grotesque";letter-spacing:-.02em;margin-bottom:14px}.mascot p{color:var(--mut);font-size:18px}
+.end{background:var(--red);color:#fff;text-align:center;padding:110px 4vw}
+.end h2{font:400 clamp(60px,10vw,150px)/.9 "Caveat Brush";margin-bottom:24px}
+.end a{display:inline-block;background:#fff;color:var(--ink);font-weight:800;text-decoration:none;border-radius:99px;padding:14px 28px}
+footer{padding:22px 4vw;color:var(--mut);font-size:12px;display:flex;justify-content:space-between}
+:focus-visible{outline:2px solid var(--yel);outline-offset:3px}
+@media (max-width:860px){nav .lk{display:none}.stage{width:84vw;right:8vw;top:auto;bottom:8vh}.hero h1{top:14vh}.pill{top:calc(14vh + 26vw)}.rows,.pick{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.ing,.badge{animation:none}.paper{transition:none;opacity:1;transform:none}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="capi" viewBox="0 0 120 86"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 70c-8-6-12-16-10-28 2-14 14-24 32-26 10-1 18 1 26 4 8-6 20-6 28 0 6 5 8 12 6 20-2 10-10 16-20 18-2 8-6 14-12 16"/><path d="M30 74v8M48 76v8M74 74v8M86 70v10"/><path d="M28 72c14 6 40 8 58 0"/><circle cx="92" cy="30" r="3" fill="currentColor"/><path d="M104 40c2 2 4 2 6 0"/><path d="M80 18c0-6 4-10 8-10"/><path d="M60 6h22l-2 8H62z"/><path d="M58 6c0-4 26-4 26 0"/></g></symbol>
+</defs></svg>
+<nav id="nav"><a class="logo" href="#"><svg aria-hidden="true"><use href="#capi"/></svg>Capiá</a><div class="lk"><a href="#menu">MENÚ ▾</a><a href="#capi">EL CAPIÁ</a><a href="#fin">CONTACTO</a></div></nav>
+<header class="hero">
+ <h1>Mi Capiá,<span>mi calma.</span></h1>
+ <a class="pill" href="#menu">Ver el menú ›</a>
+ <div class="stage" id="s1">
+  <svg class="badge" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="c" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs><circle cx="100" cy="100" r="96" fill="none"/><text fill="#fff" font-family="Bricolage Grotesque" font-weight="800" font-size="19" letter-spacing="4"><textPath href="#c">A LA PLANCHA · SIN PRISA · Y CON CALMA · </textPath></text><circle cx="100" cy="100" r="44" fill="none" stroke="#fff" stroke-width="4"/><use href="#capi" x="68" y="78" width="64" height="46" style="color:#fff"/></svg>
+  <img class="burger" src="img/capia-burger.webp" alt="Hamburguesa doble con queso derretido">
+ </div>
+ <div class="tagr" style="left:auto;right:calc(6vw + min(46vw,640px)*.62);top:56vh">Clásica<br>de la casa ›</div>
+ <svg class="wave" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 230C300 300 640 290 900 210S1300 70 1440 40V300H0z" fill="#f4ecdc"/></svg>
+</header>
+<section class="menu" id="menu">
+ <div class="t"><small>DON CAPIÁ</small><h2>Cómelas <span>con calma</span></h2></div>
+ <div class="paper" style="--r:-1deg"><h3>Hamburguesas <span>a la plancha</span></h3><div class="rows">
+  <div class="row"><b>Clásica de la casa</b><i></i><em>$24.000</em><p>Doble carne, cheddar, pepinillos, cebolla y salsa rosada.</p></div>
+  <div class="row"><b>La tranquila</b><i></i><em>$22.000</em><p>Carne, lechuga, tomate y queso costeño a la plancha.</p></div>
+  <div class="row"><b>Capiá BBQ</b><i></i><em>$27.000</em><p>Tocineta crocante, cebolla caramelizada y salsa BBQ de la casa.</p></div>
+  <div class="row"><b>Pollo apanado</b><i></i><em>$23.000</em><p>Pechuga crocante, lechuga y mayonesa de ajo.</p></div></div></div>
+ <div class="paper" style="--r:1.2deg"><h3>Para <span>acompañar</span></h3><div class="rows">
+  <div class="row"><b>Papas rústicas</b><i></i><em>$9.000</em><p>Con sal de romero.</p></div>
+  <div class="row"><b>Aros de cebolla</b><i></i><em>$10.000</em><p>Apanados en cerveza.</p></div>
+  <div class="row"><b>Papas con queso</b><i></i><em>$13.000</em><p>Cheddar fundido y tocineta.</p></div>
+  <div class="row"><b>Ensalada fresca</b><i></i><em>$11.000</em><p>Lechuga, tomate cherry y aderezo de la casa.</p></div></div></div>
+ <div class="paper" style="--r:-.6deg"><h3>Para <span>tomar</span></h3><div class="rows">
+  <div class="row"><b>Limonada de coco</b><i></i><em>$9.000</em></div><div class="row"><b>Malteada de arequipe</b><i></i><em>$12.000</em></div>
+  <div class="row"><b>Gaseosa</b><i></i><em>$5.000</em></div><div class="row"><b>Cerveza artesanal</b><i></i><em>$11.000</em></div></div></div>
+</section>
+<section class="pick" aria-label="Arme su favorita">
+ <div><h2>Elija la suya <span>y mire qué lleva</span></h2><div class="opts" id="opts">
+  <button aria-pressed="true" data-i="tomate,queso,cebolla,pepinillos">Clásica de la casa<small>Doble carne y cheddar</small><span>$24.000</span></button>
+  <button aria-pressed="false" data-i="lechuga,tomate,queso">La tranquila<small>Lechuga, tomate y queso</small><span>$22.000</span></button>
+  <button aria-pressed="false" data-i="tocineta,cebolla,queso">Capiá BBQ<small>Tocineta y cebolla</small><span>$27.000</span></button>
+  <button aria-pressed="false" data-i="lechuga,pepinillos,tomate">Pollo apanado<small>Lechuga y pepinillos</small><span>$23.000</span></button></div></div>
+ <div class="stage" id="s2"><img class="burger" src="img/capia-burger.webp" alt="Hamburguesa elegida"></div>
+</section>
+<section class="mascot" id="capi"><svg style="color:var(--ink)" aria-hidden="true"><use href="#capi"/></svg><div><h2>¿Por qué un capibara?</h2><p>Porque es el animal más tranquilo del mundo. Aquí la plancha va sin afán y usted come igual: sentado, con calma y bien atendido.</p></div></section>
+<div class="end" id="fin"><h2>Pida su Capiá</h2><a href="#fin">Pedir por WhatsApp</a></div>
+<footer><span>Capiá · Hamburguesería</span><span>Ejemplo de estilo · AKTHLON</span></footer>
+<script>
+const ING={tomate:['8%','10%','17%'],lechuga:['40%','-2%','22%'],queso:['-4%','40%','17%'],cebolla:['80%','56%','15%'],pepinillos:['74%','18%','14%'],tocineta:['6%','74%','16%']};
+function build(st,on){Object.entries(ING).forEach(([k,[x,y,w]],i)=>{const im=new Image();im.src='img/capia-'+k+'.webp';im.alt='';im.className='ing';im.dataset.k=k;im.style.cssText=`--x:${x};--y:${y};--w:${w};--d:${-i*.7}s`;if(on&&!on.includes(k))im.classList.add('off');st.appendChild(im)})}
+build(document.getElementById('s1'));
+const s2=document.getElementById('s2');build(s2,['tomate','queso','cebolla','pepinillos']);
+document.querySelectorAll('#opts button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#opts button').forEach(o=>o.setAttribute('aria-pressed',o===b));const on=b.dataset.i.split(',');s2.querySelectorAll('.ing').forEach(im=>im.classList.toggle('off',!on.includes(im.dataset.k)));const bg=s2.querySelector('.burger');bg.classList.add('pop');setTimeout(()=>bg.classList.remove('pop'),260)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.15});document.querySelectorAll('.paper').forEach(p=>io.observe(p));
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>innerHeight*.7),{passive:true});
+</script></body></html>
