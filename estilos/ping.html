@@ -18,7 +18,7 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px #7d8a7a}
 h1 span+span{color:#7d8a7a;-webkit-text-stroke:0}
 h2{font-size:clamp(46px,7vw,96px)}h2 span{color:var(--lime)}
 .s p{max-width:340px;color:#a4ada2;margin-top:18px}.s p b{color:#fff}
-.box{max-width:420px}
+.box{max-width:640px}.box p{max-width:340px}
 .right{justify-content:flex-end;text-align:right}.right .box p{margin-left:auto}
 .stats{display:flex;gap:30px;margin-top:24px}.stats b{font:700 40px "Barlow Condensed";color:var(--lime);display:block}.stats small{color:var(--mut)}
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1100px;margin:0 auto;padding:120px 4vw}
@@ -48,7 +48,7 @@ const d=g.getImageData(0,0,400,300).data,pts=[];for(let y=0;y<300;y+=3)for(let q
 const S=[0,1,2,3].map(shape);
 function tg(i){const s=S[i],sc=Math.min(w,h)/420,ox=w*.62-200*sc,oy=h/2-150*sc;return Array.from({length:N},(_,j)=>{const p=s[j%s.length];return[ox+p[0]*sc+(Math.random()-.5)*3,oy+p[1]*sc+(Math.random()-.5)*3]})}
 function rs(){w=c.width=innerWidth;h=c.height=innerHeight;T=tg(k);if(!P.length)P=T.map(p=>({x:Math.random()*w,y:Math.random()*h,c:Math.random()}))}
-const ro=new ResizeObserver(rs);ro.observe(document.body);
+rs();const ro=new ResizeObserver(rs);ro.observe(document.body);
 const io=new IntersectionObserver(e=>e.forEach(v=>{if(v.isIntersecting){const n=+v.target.dataset.k;if(n!==k){k=n;T=tg(k);P.forEach(p=>{p.x+=(Math.random()-.5)*260;p.y+=(Math.random()-.5)*260})}}}),{threshold:.5});
 document.querySelectorAll('[data-k]').forEach(s=>io.observe(s));
 function f(){x.clearRect(0,0,w,h);for(let i=0;i<N;i++){const p=P[i],t=T[i];p.x+=(t[0]-p.x)*.06;p.y+=(t[1]-p.y)*.06;x.fillStyle=p.c>.5?'rgba(198,242,78,.85)':'rgba(63,208,168,.8)';x.fillRect(p.x,p.y,1.6,1.6)}if(!red)requestAnimationFrame(f)}f()}
