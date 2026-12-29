@@ -87,10 +87,10 @@ const tb=document.getElementById('tb');let tt=0,fc=0;
 // espuma
 const cv=document.getElementById('foam'),cx=cv.getContext('2d');let P=[],W,H,dpr,mouse={x:-999,y:-999},reveal=R?1:0,t0=performance.now();
 function build(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
- const o=document.createElement('canvas'),oc=o.getContext('2d');o.width=W;o.height=H;const fs=Math.min(W*.19,H*.42);oc.font=`900 expanded ${fs}px Archivo`;
+ const o=document.createElement('canvas'),oc=o.getContext('2d');o.width=W;o.height=H;let fs=Math.min(W*.19,H*.42);oc.font=`900 expanded ${fs}px Archivo`;const mw=oc.measureText('SALTMERE').width;if(mw>W*.9){fs*=W*.9/mw;oc.font=`900 expanded ${fs}px Archivo`}
  oc.textAlign='center';oc.textBaseline='middle';oc.fillStyle='#fff';oc.fillText('SALTMERE',W/2,H*.48);
  const d=oc.getImageData(0,0,W,H).data;P=[];const step=W<700?4:5;
- for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step){if(d[(y*W+x)*4+3]>128)P.push({hx:x,hy:y,x,y,vx:0,vy:0,r:Math.random()*1.4+.7,a:Math.random()*.5+.5})}}
+ for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step){if(d[(y*W+x)*4+3]>128){const jx=x+(Math.random()-.5)*3,jy=y+(Math.random()-.5)*3;P.push({hx:jx,hy:jy,x:jx,y:jy,vx:0,vy:0,r:Math.random()*1.4+.7,a:Math.random()*.55+.35})}}}
 function frame(now){tt+=.004;if(!R&&(fc++%3===0)){tb.setAttribute('baseFrequency',`${.008+Math.sin(tt)*.002} ${.02+Math.cos(tt*.8)*.004}`)}
  const k=(now-t0-900)/1300;if(!R)reveal=Math.max(0,Math.min(1,k));
  cx.clearRect(0,0,W,H);const edge=W*(1.1-reveal*1.3);

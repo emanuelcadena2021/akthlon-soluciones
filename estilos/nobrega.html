@@ -16,7 +16,7 @@ nav .lk{margin-left:auto;display:flex;gap:28px;font-size:13px}nav .lk a{text-dec
 .box{border:1px solid #fff;padding:10px 16px;font-weight:600;font-size:13px;text-decoration:none;display:inline-flex;gap:10px;align-items:center;min-height:44px}
 .box.fill{background:#fff;color:#000}
 .hero{height:100vh;min-height:680px;position:relative;overflow:hidden}
-.statue{position:absolute;left:50%;top:0;height:100%;aspect-ratio:3/4;transform:translateX(-50%)}
+.statue{position:absolute;left:50%;top:0;height:100%;aspect-ratio:3/4;transform:translateX(-50%);-webkit-mask:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
 .statue img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .statue .sharp{-webkit-mask:linear-gradient(#000 0 40%,transparent 66%);mask:linear-gradient(#000 0 40%,transparent 66%)}
 .statue .soft{filter:blur(14px) brightness(1.15);-webkit-mask:linear-gradient(transparent 32%,#000 58%,transparent 96%);mask:linear-gradient(transparent 32%,#000 58%,transparent 96%)}
@@ -26,10 +26,10 @@ nav .lk{margin-left:auto;display:flex;gap:28px;font-size:13px}nav .lk a{text-dec
 .ready .lawyer{transform:translateX(-50%);opacity:1;filter:none}
 .lawyer:after{content:""}
 .base{position:absolute;left:0;right:0;bottom:0;height:16vh;background:linear-gradient(transparent,#050505);z-index:3}
-.big{position:absolute;bottom:13vh;font:700 clamp(54px,9.4vw,150px)/.82 Antonio,sans-serif;letter-spacing:-.01em;z-index:4;text-transform:uppercase;opacity:0;transition:opacity 1s 1.4s,transform 1.2s 1.4s}
+.big{position:absolute;bottom:17vh;font:700 clamp(54px,9.4vw,150px)/.82 Antonio,sans-serif;letter-spacing:-.01em;z-index:4;text-transform:uppercase;opacity:0;transition:opacity 1s 1.4s,transform 1.2s 1.4s}
 .big.l{left:3vw;transform:translateX(-30px)}.big.r{right:3vw;transform:translateX(30px)}
 .ready .big{opacity:1;transform:none}
-.name{position:absolute;bottom:calc(13vh + clamp(54px,9.4vw,150px) * .9);font:italic 400 clamp(14px,1.5vw,20px) "Libre Caslon Text",serif;z-index:4;color:#e6e2da}
+.name{position:absolute;bottom:calc(17vh + clamp(54px,9.4vw,150px) * .9);font:italic 400 clamp(14px,1.5vw,20px) "Libre Caslon Text",serif;z-index:4;color:#e6e2da}
 .name.l{left:calc(3vw + 9vw)}.name.r{right:3vw}
 .under{position:absolute;bottom:4vh;z-index:4;font-size:12px;color:#c9c5be;max-width:260px}
 .under.l{left:calc(3vw + 5vw);text-align:right}.under.r{right:3vw;display:flex;gap:16px;align-items:center;max-width:none}

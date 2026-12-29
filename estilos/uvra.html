@@ -23,10 +23,10 @@ nav .rt a.pk{background:var(--pink);color:#2a0d16;border-color:var(--pink)}
 .frame .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
 .frame .glass{position:absolute;inset:0;opacity:0;background:#2a140b}
 .frame .glass svg{position:absolute;left:50%;top:50%;height:86%;transform:translate(-50%,-50%)}
-.crowd{position:absolute;left:0;right:0;bottom:-2vh;height:34vh;z-index:3;pointer-events:none}
+.crowd{position:absolute;left:0;right:0;bottom:-2vh;height:30vh;z-index:3;pointer-events:none;width:100%}
 .ttl{position:absolute;left:3vw;right:3vw;bottom:5vh;z-index:4}
 .ttl p{font-weight:600;font-size:15px;max-width:330px;margin-bottom:12px}.ttl p em{font:italic 500 1.1em "EB Garamond",serif;font-weight:500}
-.ttl h1{font:400 clamp(54px,8.6vw,140px)/.9 Gloock,serif;letter-spacing:-.02em}
+.ttl h1{font:400 clamp(40px,6.3vw,104px)/.9 Gloock,serif;letter-spacing:-.02em;white-space:nowrap}
 .ttl h1 em{font:italic 400 1.08em "EB Garamond",serif;color:var(--pink)}
 .lab{position:absolute;left:50%;top:13vh;transform:translateX(-50%);font-size:11px;letter-spacing:.22em;z-index:4;opacity:.75}
 .lab:before{content:"• "}
@@ -64,7 +64,7 @@ footer{padding:22px 4vw;color:var(--mut);font-size:12px;display:flex;justify-con
    <g filter="url(#oil)"><rect id="liq" x="30" y="170" width="140" height="160" fill="#7a0f2a" clip-path="url(#bowl)"/><path d="M40 30h120c4 70-6 120-60 140C46 150 36 100 40 30z" fill="rgba(255,255,255,.08)" stroke="#f1e2cc" stroke-width="3"/><path d="M100 170v150" stroke="#f1e2cc" stroke-width="5"/><path d="M60 330c10-10 70-10 80 0" stroke="#f1e2cc" stroke-width="5" fill="none"/><path d="M58 50c-2 40 4 70 20 90" stroke="rgba(255,255,255,.5)" stroke-width="4" fill="none"/></g></svg></div>
  </div>
  <div class="vig" id="vig"></div>
- <svg class="crowd" id="crowd" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><filter id="bl"><feGaussianBlur stdDeviation="5"/></filter></defs><g fill="#0d0907" filter="url(#bl)"><ellipse cx="80" cy="250" rx="90" ry="130"/><ellipse cx="250" cy="230" rx="70" ry="110"/><ellipse cx="420" cy="270" rx="95" ry="120"/><ellipse cx="600" cy="260" rx="70" ry="100"/><ellipse cx="840" cy="260" rx="80" ry="110"/><ellipse cx="1000" cy="230" rx="66" ry="110"/><ellipse cx="1180" cy="260" rx="95" ry="125"/><ellipse cx="1360" cy="240" rx="80" ry="120"/><rect x="0" y="260" width="1440" height="60"/></g><g fill="#3a2316" opacity=".55" filter="url(#bl)"><ellipse cx="250" cy="150" rx="40" ry="10"/><ellipse cx="1000" cy="150" rx="40" ry="10"/></g></svg>
+ <svg class="crowd" id="crowd" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><filter id="bl"><feGaussianBlur stdDeviation="5"/></filter></defs><g fill="#040302" filter="url(#bl)"><ellipse cx="80" cy="250" rx="90" ry="130"/><ellipse cx="250" cy="230" rx="70" ry="110"/><ellipse cx="420" cy="270" rx="95" ry="120"/><ellipse cx="600" cy="260" rx="70" ry="100"/><ellipse cx="840" cy="260" rx="80" ry="110"/><ellipse cx="1000" cy="230" rx="66" ry="110"/><ellipse cx="1180" cy="260" rx="95" ry="125"/><ellipse cx="1360" cy="240" rx="80" ry="120"/><rect x="0" y="260" width="1440" height="60"/></g><g fill="#3a2316" opacity=".55" filter="url(#bl)"><ellipse cx="250" cy="150" rx="40" ry="10"/><ellipse cx="1000" cy="150" rx="40" ry="10"/></g></svg>
  <div class="ttl" id="ttl"><p>Vinos de altura, cosechados a mano y guardados <em>el tiempo que piden.</em></p><h1>Todo vino tiene un <em>paisaje</em></h1></div>
  <div class="cap" data-c="1"><small>VIÑEDO · 2.100 M S. N. M.</small><h2>Donde el sol <em>madura despacio</em></h2><p>Las vides crecen en ladera, entre el frío de la noche y el sol de la mañana.</p></div>
  <div class="cap" data-c="2"><small>COSECHA · MARZO</small><h2>Racimo por racimo, <em>a mano</em></h2><p>Elegimos cada racimo en su punto. Lo que no está listo se queda en la planta.</p></div>
@@ -87,7 +87,7 @@ const film=document.getElementById('film'),frame=document.getElementById('frame'
 const ttl=document.getElementById('ttl'),crowd=document.getElementById('crowd'),lab=document.getElementById('lab'),vig=document.getElementById('vig');
 const caps=[...document.querySelectorAll('.cap')],idx=[...document.querySelectorAll('#idx li[data-s]')];
 // keyframes: p, full(0 framed..1 pantalla), zoom, fx, fy, glass
-const K=[[0,0,1,.5,.5,0],[.1,0,1,.5,.5,0],[.2,1,1.15,.5,.4,0],[.32,1,1.9,.82,.3,0],[.46,1,2.6,.22,.16,0],[.6,1,2.3,.72,.84,0],[.68,1,2.3,.72,.84,1],[.84,1,1,.5,.5,1],[.94,0,1,.5,.5,1],[1,0,1,.5,.5,1]];
+const K=[[0,0,1,.5,.5,0],[.1,0,1,.5,.5,0],[.2,1,1.15,.5,.4,0],[.32,1,1.7,.85,.32,0],[.46,1,2.4,.2,.1,0],[.6,1,2.2,.8,.86,0],[.68,1,2.2,.8,.86,1],[.84,1,1,.5,.5,1],[.94,0,1,.5,.5,1],[1,0,1,.5,.5,1]];
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 function sample(p){for(let i=0;i<K.length-1;i++){const a=K[i],b=K[i+1];if(p<=b[0]){const k=ease((p-a[0])/(b[0]-a[0]||1));return a.map((v,j)=>v+(b[j]-v)*k)}}return K[K.length-1]}
 let cur=0,tgt=0;
@@ -97,7 +97,9 @@ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd
  const fh=Math.min(H*.56,W*.5),fw=fh*.78;const w=fw+(W-fw)*full,h=fh+(H-fh)*full;
  frame.style.width=w+'px';frame.style.height=h+'px';frame.style.top=(H*.47+(H*.5-H*.47)*full)+'px';
  const b=Math.round(14*(1-full));frame.style.boxShadow=full>.98?'none':`0 0 0 ${b}px #c9a050,0 0 0 ${b+4}px #7a5521,0 0 0 ${b*1.8}px #d8b463,0 30px 80px 30px rgba(0,0,0,.7)`;
- pic.style.transform=`scale(${z}) translate(${(.5-fx)*100}%,${(.5-fy)*100}%)`;
+ const iw=pic.naturalWidth||768,ih=pic.naturalHeight||1024,c=Math.max(w/iw,h/ih),pw=iw*c,ph=ih*c;
+ let tx=(.5-fx)*pw,ty=(.5-fy)*ph;const mx=Math.max(0,(z*pw-w)/(2*z)),my=Math.max(0,(z*ph-h)/(2*z));tx=Math.max(-mx,Math.min(mx,tx));ty=Math.max(-my,Math.min(my,ty));
+ pic.style.transform=`scale(${z}) translate(${tx}px,${ty}px)`;
  glass.style.opacity=g;liq.setAttribute('y',300-Math.min(1,Math.max(0,(cur-.68)/.12))*170);
  const gal=1-full;ttl.style.opacity=cur<.12?1-cur/.12:0;crowd.style.opacity=gal;lab.style.opacity=gal*.75;vig.style.opacity=full;
  let s=-1;if(cur>.24&&cur<.38)s=1;else if(cur>=.38&&cur<.53)s=2;else if(cur>=.53&&cur<.66)s=3;else if(cur>=.72&&cur<.88)s=4;

@@ -17,7 +17,7 @@ nav .lk{margin-left:auto;display:flex;gap:30px;font-weight:700;font-size:13px;le
 .hero h1 span{display:block;font:400 1em "Caveat Brush",cursive;color:var(--yel);transform:rotate(-4deg);margin-top:-.05em;margin-left:-.3em}
 .pill{position:absolute;left:12vw;top:calc(20vh + clamp(46px,6.4vw,100px)*2.6);background:var(--cream);color:var(--ink);text-decoration:none;font-weight:800;padding:12px 24px;border-radius:99px;transform:rotate(-4deg);z-index:3;box-shadow:0 6px 0 rgba(0,0,0,.25);min-height:44px}
 .stage{position:absolute;right:6vw;top:13vh;width:min(46vw,640px);aspect-ratio:1;z-index:2}
-.stage .burger{position:absolute;left:14%;top:16%;width:72%;filter:drop-shadow(0 30px 30px rgba(0,0,0,.45));transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.stage .burger{position:absolute;left:19%;top:20%;width:62%;filter:drop-shadow(0 30px 30px rgba(0,0,0,.45));transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
 .stage .burger.pop{transform:scale(.9) rotate(-4deg)}
 .ing{position:absolute;width:var(--w);left:var(--x);top:var(--y);transition:opacity .4s,transform .6s cubic-bezier(.3,1.6,.5,1);animation:bob 4s ease-in-out infinite;animation-delay:var(--d)}
 .ing.off{opacity:0;transform:scale(.3) rotate(40deg)}
@@ -70,7 +70,7 @@ footer{padding:22px 4vw;color:var(--mut);font-size:12px;display:flex;justify-con
  <h1>Mi Capiá,<span>mi calma.</span></h1>
  <a class="pill" href="#menu">Ver el menú ›</a>
  <div class="stage" id="s1">
-  <svg class="badge" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="c" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs><circle cx="100" cy="100" r="96" fill="none"/><text fill="#fff" font-family="Bricolage Grotesque" font-weight="800" font-size="19" letter-spacing="4"><textPath href="#c">A LA PLANCHA · SIN PRISA · Y CON CALMA · </textPath></text><circle cx="100" cy="100" r="44" fill="none" stroke="#fff" stroke-width="4"/><use href="#capi" x="68" y="78" width="64" height="46" style="color:#fff"/></svg>
+  <svg class="badge" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="c" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs><circle cx="100" cy="100" r="96" fill="none"/><text fill="#fff" font-family="Bricolage Grotesque" font-weight="800" font-size="16.5" letter-spacing="2.2"><textPath href="#c">A LA PLANCHA · SIN PRISA · Y CON CALMA · </textPath></text><circle cx="100" cy="100" r="44" fill="none" stroke="#fff" stroke-width="4"/><use href="#capi" x="68" y="78" width="64" height="46" style="color:#fff"/></svg>
   <img class="burger" src="img/capia-burger.webp" alt="Hamburguesa doble con queso derretido">
  </div>
  <div class="tagr" style="left:auto;right:calc(6vw + min(46vw,640px)*.62);top:56vh">Clásica<br>de la casa ›</div>
@@ -104,7 +104,7 @@ footer{padding:22px 4vw;color:var(--mut);font-size:12px;display:flex;justify-con
 <div class="end" id="fin"><h2>Pida su Capiá</h2><a href="#fin">Pedir por WhatsApp</a></div>
 <footer><span>Capiá · Hamburguesería</span><span>Ejemplo de estilo · AKTHLON</span></footer>
 <script>
-const ING={tomate:['8%','10%','17%'],lechuga:['40%','-2%','22%'],queso:['-4%','40%','17%'],cebolla:['80%','56%','15%'],pepinillos:['74%','18%','14%'],tocineta:['6%','74%','16%']};
+const ING={tomate:['8%','10%','17%'],lechuga:['40%','-2%','22%'],queso:['-4%','40%','17%'],cebolla:['80%','56%','15%'],pepinillos:['82%','34%','13%'],tocineta:['10%','70%','14%']};
 function build(st,on){Object.entries(ING).forEach(([k,[x,y,w]],i)=>{const im=new Image();im.src='img/capia-'+k+'.webp';im.alt='';im.className='ing';im.dataset.k=k;im.style.cssText=`--x:${x};--y:${y};--w:${w};--d:${-i*.7}s`;if(on&&!on.includes(k))im.classList.add('off');st.appendChild(im)})}
 build(document.getElementById('s1'));
 const s2=document.getElementById('s2');build(s2,['tomate','queso','cebolla','pepinillos']);
