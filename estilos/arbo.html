@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estilo Arbo · inmobiliaria</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#e6c98f;--ink:#f5f2ec}
+*{box-sizing:border-box;margin:0}
+body{background:#0b1226;color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.hero{position:relative;height:100vh;min-height:600px;overflow:hidden;background:#0b1226 url(img/arbo-torre.jpg) center/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,10,24,.6),transparent 45%),linear-gradient(0deg,rgba(6,10,24,.7),transparent 35%)}
+.city{position:absolute;bottom:0;left:0;width:100%;height:46%}
+.tower{position:absolute;left:calc(50% - var(--tw)/2);top:var(--tt);width:var(--tw);height:var(--th);display:flex;flex-direction:column-reverse;gap:1px;z-index:2}
+.tower button{flex:1;border:0;background:transparent;cursor:pointer;transition:.25s}
+.tower button:hover,.tower button:focus-visible,.tower button.on{background:rgba(255,214,140,.35);box-shadow:0 0 24px rgba(255,200,110,.8),inset 0 0 0 1px rgba(255,255,255,.8);outline:0}
+.modal{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(5,8,20,.75);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:.4s}
+.modal.on{opacity:1;visibility:visible}.modal figure{margin:0;width:min(1000px,92vw);transform:scale(.6) rotateX(30deg);transition:.6s cubic-bezier(.2,.9,.3,1.1)}.modal.on figure{transform:none}
+.modal img{width:100%;border-radius:16px;display:block}.modal figcaption{display:flex;justify-content:space-between;margin-top:12px}.modal button{background:#fff;color:#111;border:0;border-radius:99px;padding:9px 16px;font:inherit;cursor:pointer}
+nav{position:absolute;top:18px;left:3vw;right:3vw;display:flex;justify-content:space-between;z-index:3;font-size:12px}
+.g{background:rgba(255,255,255,.12);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:6px 6px 6px 14px;display:flex;gap:16px;align-items:center}
+.g b{font:500 20px "Cormorant Garamond",serif}.g small{opacity:.7;border-left:1px solid rgba(255,255,255,.3);padding-left:12px}
+.g a{background:#fff;color:#111;border-radius:9px;padding:6px 12px;font-weight:500}
+h1{position:absolute;left:4vw;bottom:70px;z-index:3;font:500 clamp(40px,5.6vw,72px)/1 Inter,sans-serif;letter-spacing:-.03em}
+h1 em{font:italic 500 1.12em "Cormorant Garamond",serif;color:var(--gold)}
+.lbl{position:absolute;bottom:24px;font-size:10px;letter-spacing:.12em;opacity:.75;z-index:3}
+.card{position:absolute;right:3vw;top:90px;width:280px;z-index:3;background:rgba(10,14,30,.82);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px;transform:translateX(120%);transition:.4s}
+.card.on{transform:none}
+.card h3{font:500 22px Inter}.card .m{display:flex;gap:14px;margin:10px 0;font-size:13px}.card .m b{display:block;font:500 22px "Cormorant Garamond",serif}
+.card li{list-style:none;font-size:12px;padding:6px 0;border-top:1px solid rgba(255,255,255,.1);color:#cfd3e2}
+.card .bt{display:flex;gap:8px;margin-top:12px}.card .bt a{flex:1;text-align:center;border-radius:99px;padding:8px;font-size:12px;border:1px solid rgba(255,255,255,.3)}.card .bt a:first-child{background:#fff;color:#111}
+section{padding:110px 4vw;max-width:1240px;margin:0 auto}
+h2{font:500 clamp(34px,4.6vw,58px)/1.05 Inter;letter-spacing:-.03em}h2 em{font:italic 500 1.1em "Cormorant Garamond",serif;color:var(--gold)}
+.plan{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:30px;margin-top:40px;align-items:center}
+.iso{aspect-ratio:16/10;border-radius:18px;background:#141c36;display:grid;place-items:center}
+.iso svg{width:84%}
+.spec div{display:flex;justify-content:space-between;padding:14px 0;border-top:1px solid rgba(255,255,255,.12)}.spec span{color:#9aa3bf}
+footer{padding:30px 4vw;font-size:12px;color:#7d86a3}
+@media(max-width:760px){.card{left:3vw;right:3vw;width:auto;top:auto;bottom:150px}.plan{grid-template-columns:1fr}.g small{display:none}}
+</style></head><body>
+<header class="hero">
+<div class="tower" id="tw"></div>
+<nav><div class="g"><b>Arbo</b><small>Cabecera · Bucaramanga</small></div><div class="g"><span>Proyecto</span><span>Apartamento</span><span>Penthouse</span><a>Agendar visita</a></div></nav>
+<h1>Veinte pisos,<br><em>un apartamento</em><br>en cada uno.</h1>
+<span class="lbl" style="left:4vw">● PASA EL MOUSE POR UN PISO</span><span class="lbl" style="right:4vw">ENTREGA DIC 2028 · BAJA PARA VER EL PROYECTO</span>
+<aside class="card" id="cd"><small style="opacity:.6">Piso <span id="fl">12</span></small><h3>Apartamento <span id="ap">1201</span></h3>
+<div class="m"><span><b>148 m²</b>área</span><span><b>3</b>alcobas</span><span><b>4</b>baños</span></div>
+<ul><li>Sala y comedor con balcón</li><li>Cocina abierta</li><li>Alcoba principal con vestier</li><li>Estudio</li></ul>
+<div class="bt"><a href="#" id="v3">Ver en 3D</a><a>Cotizar</a></div></aside>
+<div class="modal" id="md" role="dialog" aria-label="Apartamento en 3D"><figure><img src="img/arbo-depto.jpg" alt="Maqueta 3D amueblada del apartamento"><figcaption><span>Apartamento <b id="ap2">1201</b> · 148 m²</span><button id="cx">Cerrar</button></figcaption></figure></div></header>
+<section><h2>Así se ve <em>por dentro</em></h2><div class="plan"><div class="iso"><img src="img/arbo-depto.jpg" alt="" style="width:100%;border-radius:18px"><svg style="display:none" viewBox="0 0 400 240"><path d="M40 140 L200 60 L360 140 L200 220Z" fill="#e9dfcf"/><path d="M40 140 L40 160 L200 240 L200 220Z" fill="#b9ab94"/><path d="M200 220 L200 240 L360 160 L360 140Z" fill="#cfc2ab"/>
+<g stroke="#8d7f69" stroke-width="2" fill="none"><path d="M120 100 L280 180"/><path d="M200 60 L120 180"/><path d="M280 100 L200 140"/></g><g fill="#7a6a52"><rect x="150" y="120" width="30" height="14" transform="skewY(26)"/><circle cx="250" cy="150" r="10"/><rect x="100" y="135" width="22" height="10"/></g></svg></div>
+<div class="spec"><div><span>Precio desde</span><b>$980 millones</b></div><div><span>Área</span><b>148 m²</b></div><div><span>Parqueaderos</span><b>2</b></div><div><span>Entrega</span><b>Diciembre 2028</b></div></div></div></section>
+<footer>Arbo · proyecto, cifras y textos de ejemplo · fotos creadas con IA · recreación de estilo AKTHLON</footer>
+<script>{const t=document.getElementById('tw'),c=document.getElementById('cd');for(let i=1;i<=20;i++){const b=document.createElement('button');b.setAttribute('aria-label','Piso '+i);const s=()=>{[...t.children].forEach(x=>x.classList.toggle('on',x===b));fl.textContent=i;ap.textContent=i+'01';ap2.textContent=i+'01';c.classList.add('on')};b.onmouseenter=s;b.onfocus=s;b.onclick=()=>{s();md.classList.add('on')};t.appendChild(b)}
+v3.onclick=e=>{e.preventDefault();md.classList.add('on')};cx.onclick=()=>md.classList.remove('on');md.onclick=e=>{if(e.target===md)md.classList.remove('on')};addEventListener('keydown',e=>{if(e.key==='Escape')md.classList.remove('on')});
+const h=document.querySelector('.hero');function fit(){const W=h.clientWidth,H=h.clientHeight,r=1280/720,sc=W/H>r?W/1280:H/720,iw=1280*sc,ih=720*sc,oy=(H-ih)/2;h.style.setProperty('--tw',(184*sc)+'px');h.style.setProperty('--tt',(oy+48*sc)+'px');h.style.setProperty('--th',(510*sc)+'px')}const ro=new ResizeObserver(fit);ro.observe(h);fit()}</script>
+</body></html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estilo Ping · rastreo vehicular</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--lime:#c6f24e;--teal:#3fd0a8;--ink:#e8efe6;--mut:#7f8a80}
+*{box-sizing:border-box;margin:0}
+body{background:#040705;color:var(--ink);font:15px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+#c{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+nav{position:fixed;top:0;left:0;right:0;z-index:3;display:flex;align-items:center;gap:22px;padding:18px 4vw;font-size:12px;color:#b9c2b8}
+nav b{font:700 20px "Barlow Condensed";color:#fff;letter-spacing:.06em;display:flex;gap:6px;align-items:center}nav b:before{content:"";width:14px;height:14px;border-radius:50%;border:3px solid var(--lime)}
+nav .l{margin-left:auto;display:flex;gap:20px}nav a{background:var(--lime);color:#000;border-radius:99px;padding:7px 14px;font-weight:600}
+.ring{position:fixed;left:50%;top:50%;width:120vh;height:120vh;transform:translate(-50%,-50%);border:1px solid rgba(198,242,78,.12);border-radius:50%;z-index:1;pointer-events:none}
+main{position:relative;z-index:2}
+.s{min-height:100vh;display:flex;align-items:center;padding:0 4vw}
+h1,h2{font:700 clamp(56px,9vw,128px)/.88 "Barlow Condensed",sans-serif;text-transform:uppercase}
+h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px #7d8a7a}
+h1 span+span{color:#7d8a7a;-webkit-text-stroke:0}
+h2{font-size:clamp(46px,7vw,96px)}h2 span{color:var(--lime)}
+.s p{max-width:340px;color:#a4ada2;margin-top:18px}.s p b{color:#fff}
+.box{max-width:420px}
+.right{justify-content:flex-end;text-align:right}.right .box p{margin-left:auto}
+.stats{display:flex;gap:30px;margin-top:24px}.stats b{font:700 40px "Barlow Condensed";color:var(--lime);display:block}.stats small{color:var(--mut)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1100px;margin:0 auto;padding:120px 4vw}
+.plans div{border:1px solid rgba(198,242,78,.25);background:rgba(4,7,5,.7);backdrop-filter:blur(6px);border-radius:16px;padding:24px}
+.plans h3{font:700 26px "Barlow Condensed";text-transform:uppercase}.plans b{font:700 34px "Barlow Condensed";color:var(--lime);display:block;margin:8px 0}
+.plans li{list-style:none;color:#a4ada2;padding:5px 0;border-top:1px solid #1a221b;font-size:13px}
+footer{position:relative;z-index:2;padding:30px 4vw;color:#55604f;font-size:12px}
+@media(max-width:760px){nav .l{display:none}.plans{grid-template-columns:1fr}.right{text-align:left;justify-content:flex-start}.right .box p{margin-left:0}}
+</style></head><body>
+<canvas id="c"></canvas><div class="ring"></div>
+<nav><b>PING</b><div class="l"><span>Auto y moto</span><span>Flotas</span><span>Cobertura</span><span>Área de clientes</span></div><a>Cotizar</a></nav>
+<main>
+<section class="s" data-k="0"><div class="box"><h1><span>Nada sale</span><span>del mapa</span></h1><p>Rastreo por <b>satélite y GPS</b> para auto, moto y camión, con <b>bloqueo desde la app</b> y central de recuperación 24 horas.</p></div></section>
+<section class="s right" data-k="1"><div class="box"><h2>Cobertura <span>total</span></h2><p>Señal en todo el país, también en vías rurales de Santander.</p><div class="stats"><span><b>1.200</b><small>municipios</small></span><span><b>24/7</b><small>central</small></span></div></div></section>
+<section class="s" data-k="2"><div class="box"><h2>Tu carro, <span>en vivo</span></h2><p>Mira dónde está, a qué velocidad va y recibe alertas si sale de la zona.</p></div></section>
+<section class="s right" data-k="3"><div class="box"><h2>Flotas <span>sin sustos</span></h2><p>Rutas, paradas y consumo de cada camión en un solo panel.</p></div></section>
+<div class="plans"><div><h3>Moto</h3><b>$39.900/mes</b><ul><li>Ubicación en vivo</li><li>Alerta de movimiento</li></ul></div><div><h3>Auto</h3><b>$49.900/mes</b><ul><li>Bloqueo de motor</li><li>Historial de rutas</li></ul></div><div><h3>Flota</h3><b>A medida</b><ul><li>Panel para empresas</li><li>Reportes de consumo</li></ul></div></div>
+</main><footer>PING · marca, precios y cifras de ejemplo · recreación de estilo AKTHLON</footer>
+<script>{
+const c=document.getElementById('c'),x=c.getContext('2d'),N=2600,red=matchMedia('(prefers-reduced-motion: reduce)').matches;let w,h,P=[],T=[],k=0;
+function shape(i){const o=document.createElement('canvas');o.width=400;o.height=300;const g=o.getContext('2d');g.fillStyle='#fff';
+if(i===0){g.save();g.translate(200,150);g.rotate(-.5);g.fillRect(-150,-40,110,80);g.fillRect(40,-40,110,80);g.fillRect(-40,-10,80,20);g.beginPath();g.arc(0,0,30,0,7);g.fill();g.fillRect(-4,-80,8,60);g.restore()}
+if(i===1){g.beginPath();g.arc(200,150,120,0,7);g.fill();g.globalCompositeOperation='destination-out';for(let a=0;a<14;a++){g.beginPath();g.arc(120+Math.random()*160,60+Math.random()*180,10+Math.random()*24,0,7);g.fill()}}
+if(i===2){g.beginPath();g.moveTo(30,200);g.lineTo(60,150);g.lineTo(140,140);g.lineTo(190,95);g.lineTo(290,95);g.lineTo(340,140);g.lineTo(375,155);g.lineTo(375,200);g.closePath();g.fill();g.globalCompositeOperation='destination-out';g.beginPath();g.arc(110,205,30,0,7);g.arc(300,205,30,0,7);g.fill();g.globalCompositeOperation='source-over';g.beginPath();g.arc(110,205,22,0,7);g.fill();g.beginPath();g.arc(300,205,22,0,7);g.fill()}
+if(i===3){g.fillRect(20,90,250,120);g.fillRect(275,120,95,90);g.beginPath();g.arc(80,220,26,0,7);g.arc(320,220,26,0,7);g.fill()}
+const d=g.getImageData(0,0,400,300).data,pts=[];for(let y=0;y<300;y+=3)for(let q=0;q<400;q+=3)if(d[(y*400+q)*4+3]>128)pts.push([q,y]);return pts}
+const S=[0,1,2,3].map(shape);
+function tg(i){const s=S[i],sc=Math.min(w,h)/420,ox=w*.62-200*sc,oy=h/2-150*sc;return Array.from({length:N},(_,j)=>{const p=s[j%s.length];return[ox+p[0]*sc+(Math.random()-.5)*3,oy+p[1]*sc+(Math.random()-.5)*3]})}
+function rs(){w=c.width=innerWidth;h=c.height=innerHeight;T=tg(k);if(!P.length)P=T.map(p=>({x:Math.random()*w,y:Math.random()*h,c:Math.random()}))}
+const ro=new ResizeObserver(rs);ro.observe(document.body);
+const io=new IntersectionObserver(e=>e.forEach(v=>{if(v.isIntersecting){const n=+v.target.dataset.k;if(n!==k){k=n;T=tg(k);P.forEach(p=>{p.x+=(Math.random()-.5)*260;p.y+=(Math.random()-.5)*260})}}}),{threshold:.5});
+document.querySelectorAll('[data-k]').forEach(s=>io.observe(s));
+function f(){x.clearRect(0,0,w,h);for(let i=0;i<N;i++){const p=P[i],t=T[i];p.x+=(t[0]-p.x)*.06;p.y+=(t[1]-p.y)*.06;x.fillStyle=p.c>.5?'rgba(198,242,78,.85)':'rgba(63,208,168,.8)';x.fillRect(p.x,p.y,1.6,1.6)}if(!red)requestAnimationFrame(f)}f()}
+</script></body></html>

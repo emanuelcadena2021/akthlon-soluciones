@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estilo Chill · sello discográfico</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500&family=Rubik+Mono+One&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f3eadb;--mut:#c4b59c;--amber:#e3a35a}
+*{box-sizing:border-box;margin:0}
+body{background:#120d09;color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.intro{height:200vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.photo{position:absolute;inset:-4%;background:url(img/chill-hero.jpg) center/cover;animation:kb 22s ease-in-out infinite alternate;filter:saturate(1.05) contrast(1.05)}
+@keyframes kb{to{transform:scale(1.08) translate(-1.5%,1%)}}
+.grain{position:absolute;inset:0;opacity:.18;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr .6s steps(3) infinite}
+@keyframes gr{50%{transform:translate(-3%,2%)}}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,13,9,.7),rgba(18,13,9,.05) 55%)}
+.chrome{position:absolute;left:50%;top:50%;font:400 clamp(90px,19vw,300px)/1 "Rubik Mono One",sans-serif;letter-spacing:-.04em;transform-origin:center;background:linear-gradient(175deg,#fff 0%,#8c8378 30%,#fefcf8 45%,#5d554c 60%,#e8e2d8 80%,#9a9187 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 8px 18px rgba(0,0,0,.55));white-space:nowrap;will-change:transform}
+nav{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:20px;padding:20px 4vw;z-index:3;font-size:12px}
+nav .slot{width:90px;height:30px}
+nav .r{margin-left:auto;display:flex;gap:18px;align-items:center}
+nav .r a{border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:6px 12px}
+.side{position:absolute;right:3vw;top:20%;writing-mode:vertical-rl;font:400 15px Newsreader,serif;color:var(--mut);z-index:2}
+h1{position:absolute;left:4vw;top:50%;transform:translateY(-50%);font:400 clamp(40px,6vw,78px)/1.02 Newsreader,serif;letter-spacing:-.02em;z-index:2;transition:opacity .4s}
+.since{position:absolute;left:4vw;bottom:26px;font-size:11px;color:var(--mut);z-index:2}
+.tt{position:absolute;right:3vw;bottom:24px;width:140px;height:108px;border-radius:10px;background:linear-gradient(145deg,#ddd0b0,#8f7e5f);box-shadow:0 12px 30px rgba(0,0,0,.55);z-index:2;display:grid;place-items:center}
+.tt .arm{position:absolute;right:12px;top:12px;width:6px;height:64px;background:#ccc;border-radius:3px;transform-origin:top;transform:rotate(18deg)}
+.tt i{width:84px;height:84px;border-radius:50%;background:repeating-radial-gradient(#111 0 2px,#262626 2px 4px);display:grid;place-items:center;transform:translateY(var(--drop,-160px));opacity:var(--op,0);transition:transform .7s cubic-bezier(.3,1.4,.5,1),opacity .3s}
+.tt i:after{content:"";width:24px;height:24px;border-radius:50%;background:#5b6b3a}
+.tt.on i{--drop:0;--op:1;animation:sp 3s linear .7s infinite}
+@keyframes sp{to{transform:rotate(1turn)}}
+section{padding:110px 4vw;max-width:1240px;margin:0 auto}
+h2{font:400 clamp(34px,5vw,60px)/1.05 Newsreader,serif;margin-bottom:34px}
+.cat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.disc{position:relative;isolation:isolate}
+.disc .sl{aspect-ratio:1;border-radius:4px;position:relative;overflow:hidden;transition:transform .5s}
+.disc .sl img{width:100%;height:100%;object-fit:cover;filter:sepia(.25)}
+.disc:hover .sl{transform:translateX(-14%)}
+.disc .vn{position:absolute;inset:4% 4% auto;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(#0b0b0b 0 2px,#1b1b1b 2px 4px);z-index:-1;transition:transform .5s}
+.disc:hover .vn{transform:translateX(26%) rotate(90deg)}
+.disc h4{font:500 18px Newsreader,serif;margin-top:12px}.disc p{color:var(--mut);font-size:12px}
+.burn .sl:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 110%,#ffb347,#ff5a1f 30%,#2a0d02 60%,transparent 75%);transform:translateY(var(--b,100%));mix-blend-mode:screen;transition:transform 1.2s}
+.burn.lit .sl:after{--b:35%}
+.live{text-align:center;background:linear-gradient(180deg,#120d09,#2b1408 50%,#120d09);max-width:none}
+.live h2{font-size:clamp(56px,11vw,150px);background:linear-gradient(0deg,#ff7a2a,#ffd28a 40%,#f3eadb 70%);-webkit-background-clip:text;color:transparent}
+.live p{color:var(--mut);max-width:440px;margin:0 auto 26px}
+.live a{display:inline-block;border:1px solid var(--amber);color:var(--amber);border-radius:99px;padding:11px 22px}
+footer{padding:30px 4vw;font-size:12px;color:var(--mut);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:760px){.cat{grid-template-columns:repeat(2,minmax(0,1fr))}.side{display:none}}
+@media(prefers-reduced-motion:reduce){.photo,.grain{animation:none}}
+</style></head><body>
+<div class="intro"><div class="stage" id="st"><div class="photo"></div><div class="shade"></div><div class="grain"></div>
+<nav><span class="slot"></span><div class="r"><span>Catálogo</span><span>Artistas</span><span>Tienda</span><a>Envía tu demo</a></div></nav>
+<span class="chrome" id="lg">Chill</span>
+<span class="side">Vol. 03 · Rosa Lumen · sesión en vivo</span>
+<h1 id="hd">Discos para oír<br>sin prisa.</h1><span class="since">↘ Sello independiente<br>desde 1994</span>
+<div class="tt" id="tt"><span class="arm"></span><i></i></div></div></div>
+<section><h2>Catálogo</h2><div class="cat" id="cat">
+<div class="disc burn"><div class="vn"></div><div class="sl"><img src="img/chill-hero.jpg" alt="" style="object-position:70% 30%"></div><h4>Horas lentas</h4><p>Rosa Lumen · 2026</p></div>
+<div class="disc burn"><div class="vn"></div><div class="sl"><img src="img/laurel-isla.jpg" alt=""></div><h4>Mesa de madera</h4><p>Los Quietos · 2025</p></div>
+<div class="disc burn"><div class="vn"></div><div class="sl"><img src="img/ding-hero.jpg" alt="" style="object-position:70% 50%"></div><h4>Verde noche</h4><p>Dúo Ceiba · 2024</p></div>
+<div class="disc burn"><div class="vn"></div><div class="sl"><img src="img/arbo-torre.jpg" alt=""></div><h4>Ciudad en vinilo</h4><p>Marta Ruiz · 2023</p></div></div></section>
+<section class="live"><h2>En vivo</h2><p>Sesiones acústicas cada viernes en el estudio. Cupo para 40 personas.</p><a>Reservar mi lugar</a></section>
+<footer><span>Chill · nombres y discos de ejemplo · fotos creadas con IA</span><span>Recreación de estilo AKTHLON</span></footer>
+<script>{
+const lg=document.getElementById('lg'),hd=document.getElementById('hd'),tt=document.getElementById('tt'),st=document.getElementById('st');
+function up(){const p=Math.min(1,Math.max(0,scrollY/(innerHeight*.9)));const s=1-.82*p;
+const tx=(1-p)*(innerWidth/2)+p*(innerWidth*.04+lg.offsetWidth*s/2),ty=(1-p)*(innerHeight/2)+p*35;
+lg.style.transform=`translate(${tx-innerWidth/2}px,${ty-innerHeight/2}px) translate(-50%,-50%) scale(${s}) rotateY(${(1-p)*-18}deg)`;
+hd.style.opacity=p>.6?1:0;tt.classList.toggle('on',p>.75)}
+addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up();
+const io=new IntersectionObserver(e=>e.forEach(v=>v.target.classList.toggle('lit',v.isIntersecting)),{threshold:.6});
+document.querySelectorAll('.burn').forEach(d=>io.observe(d))}
+</script></body></html>

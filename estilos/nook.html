@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estilo Nook · estudio de arquitectura</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f2efe9;--mut:#a39e96}
+*{box-sizing:border-box;margin:0}
+body{background:#0c0b0a;color:var(--ink);font:15px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+.hero{position:relative;min-height:100vh;overflow:hidden;background:#0c0b0a}
+.arch{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(1100px,96vw);height:80vh;border-radius:50% 50% 0 0/40% 40% 0 0;background:linear-gradient(180deg,#120e0a 0%,#7a2c06 35%,#f06a10 65%,#ffb430 100%);overflow:hidden}
+.arch:before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 50% 120%,rgba(255,255,255,.06) 0 2px,transparent 2px 26px);animation:wv 6s linear infinite}
+@keyframes wv{to{background-position:0 -26px}}
+nav{position:relative;z-index:3;display:flex;align-items:center;gap:26px;padding:22px 5vw;font-size:13px}
+nav b{font-weight:600;display:flex;gap:7px;align-items:center}nav b:before{content:"";width:12px;height:15px;background:#fff;border-radius:6px 6px 0 0}
+nav .l{display:flex;gap:22px;color:#ccc;margin:0 auto}
+nav a{border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:7px 14px}
+h1{position:relative;z-index:3;font-weight:500;font-size:clamp(56px,10vw,140px);line-height:.92;letter-spacing:-.05em;padding:30px 5vw 0;max-width:900px}
+.aside{position:absolute;z-index:3;right:5vw;top:120px;width:260px}
+.aside h3{font-weight:600;font-size:19px;line-height:1.2}.aside p{color:#cfc8bd;font-size:13px;margin:12px 0}
+.aside a{display:flex;justify-content:space-between;border:1px solid rgba(255,255,255,.3);padding:12px;font-size:13px}
+.model{position:absolute;z-index:2;left:50%;bottom:-2%;transform:translateX(-50%);width:min(640px,86vw)}
+.model img{width:100%;display:block;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-10px)}}
+section{padding:110px 5vw;max-width:1240px;margin:0 auto}
+.scenes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:1240px;margin:0 auto;padding:0 5vw}
+.fixarch{grid-column:2;grid-row:1/4;align-self:start;position:sticky;top:10vh;height:80vh;width:100%;max-width:520px;justify-self:center;border-radius:280px 280px 0 0;overflow:hidden;background:#1b1712}
+.fixarch i{position:absolute;inset:0;opacity:0;transition:opacity .8s}
+.fixarch .sky{background:linear-gradient(180deg,#2a5fb8,#8fb6e8 60%,#ffd9a0)}
+.fixarch .plan{background:#123a7a;background-image:linear-gradient(#ffffff22 1px,transparent 1px),linear-gradient(90deg,#ffffff22 1px,transparent 1px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 260'%3E%3Cg fill='none' stroke='%23fff' stroke-width='2'%3E%3Crect x='30' y='40' width='140' height='180'/%3E%3Cpath d='M30 120h80v100M110 40v40M110 160h60'/%3E%3C/g%3E%3C/svg%3E");background-size:20px 20px,20px 20px,70% auto;background-repeat:repeat,repeat,no-repeat;background-position:0 0,0 0,center}
+.fixarch .sketch{background:#f3efe6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23333' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M30 150l50-40 50 40M40 145v40h80v-40M130 150l40-25v55h-40'/%3E%3Ccircle cx='150' cy='60' r='22'/%3E%3Cpath d='M20 186h170'/%3E%3C/g%3E%3C/svg%3E") center/70% no-repeat}
+.fixarch i.on{opacity:1}
+.sc{grid-column:1;height:90vh;display:flex;flex-direction:column;justify-content:center;max-width:340px}.sc h2{font-size:clamp(28px,3.4vw,44px)}.sc p{color:var(--mut)}
+h2{font-weight:500;font-size:clamp(34px,5vw,64px);letter-spacing:-.04em;line-height:1}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.p{border-radius:18px;aspect-ratio:4/5;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:18px}
+.p:nth-child(1){background:linear-gradient(180deg,#2a3c55,#e88b3a)}.p:nth-child(2){background:linear-gradient(180deg,#1d2a1d,#7da15a)}.p:nth-child(3){background:linear-gradient(180deg,#3a2a40,#ffb430)}
+.p h4{font-weight:600;font-size:18px}.p small{display:block;color:rgba(255,255,255,.75)}
+.proc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:40px;border-top:1px solid #2b2824}
+.proc div{padding:22px 18px 0 0}.proc b{font-weight:500;color:#f06a10}.proc p{color:var(--mut);font-size:13px}
+.end{text-align:center;background:linear-gradient(180deg,#0c0b0a,#3a1503);border-radius:40px 40px 0 0;padding:120px 5vw}
+.end a{display:inline-block;margin-top:24px;background:#fff;color:#000;border-radius:99px;padding:12px 22px;font-weight:600}
+footer{padding:26px 5vw;color:var(--mut);font-size:12px;background:#3a1503}
+@media(max-width:860px){.scenes{grid-template-columns:1fr}.fixarch{grid-column:1;height:60vh}.sc{grid-column:1;grid-row:auto;height:auto;padding:30px 0}.aside{position:relative;right:auto;top:auto;padding:20px 5vw;width:auto}nav .l{display:none}.grid,.proc{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.arch:before,.model img{animation:none}}
+</style></head><body>
+<header class="hero"><div class="arch"></div>
+<nav><b>nook</b><div class="l"><span>Proyectos</span><span>Estudio</span><span>Servicios</span><span>Proceso</span><span>Contacto</span></div><a>Agendar reunión ↗</a></nav>
+<h1>Proyectamos tu lugar</h1>
+<div class="aside"><h3>Estudio de arquitectura e interiores</h3><p>Casas, remodelaciones e interiores desde el terreno y la rutina de quien va a vivir ahí. Del primer croquis a la entrega de llaves.</p><a>Agendar una reunión <span>↗</span></a></div>
+<div class="model"><img src="img/nook-maqueta.webp" alt="Maqueta de casa con patio y árbol de flores rojas"></div></div></header>
+<div class="scenes" id="sc"><div class="fixarch"><i class="sky"></i><i class="plan"></i><i class="sketch"></i></div>
+<div class="sc"><h2>Primero, el cielo</h2><p>Estudiamos el sol y el viento del terreno antes de dibujar una línea.</p></div>
+<div class="sc"><h2>Después, el plano</h2><p>Cada espacio con su medida y su luz, listo para la licencia.</p></div>
+<div class="sc"><h2>Al final, el croquis</h2><p>El dibujo que se vuelve tu casa.</p></div></div>
+<section><h2>Proyectos</h2><div class="grid"><div class="p"><span><small>Ruitoque · 2026</small><h4>Casa del guayacán</h4></span></div><div class="p"><span><small>Girón · 2025</small><h4>Patio interior</h4></span></div><div class="p"><span><small>Cabecera · 2025</small><h4>Ático de ladrillo</h4></span></div></div></section>
+<section><h2>Proceso</h2><div class="proc"><div><b>Croquis</b><p>Visitamos el terreno y dibujamos a mano contigo.</p></div><div><b>Plano</b><p>Planos y licencias listos para radicar.</p></div><div><b>Maqueta</b><p>Recorres la casa en 3D antes de construir.</p></div><div><b>Obra</b><p>Dirigimos la obra hasta la entrega.</p></div></div></section>
+<div class="end"><h2>Hablemos de tu terreno</h2><a>Agendar reunión</a></div>
+<footer>nook · proyectos y textos de ejemplo · maqueta creada con IA · recreación de estilo AKTHLON</footer>
+<script>{const L=[...document.querySelectorAll('.fixarch i')],S=[...document.querySelectorAll('.sc')];const io=new IntersectionObserver(e=>e.forEach(v=>{if(v.isIntersecting){const i=S.indexOf(v.target);L.forEach((l,j)=>l.classList.toggle('on',j===i))}}),{threshold:.5});S.forEach(x=>io.observe(x));L[0].classList.add('on')}</script>
+</body></html>
