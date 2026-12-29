@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estilo Dowel · carpintería a medida</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--cream:#f4ebdc;--sand:#d8cbb6;--ink:#2a2219;--mut:#8a7c69;--oak:#c89a62}
+*{box-sizing:border-box;margin:0}
+body{background:var(--cream);color:var(--ink);font:15px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:28px;padding:16px 3vw;font-size:12px;color:var(--mut)}
+nav b{font:800 19px "Plus Jakarta Sans";color:var(--ink);display:flex;gap:6px;align-items:center}nav b:before{content:"";width:16px;height:4px;border-radius:3px;background:var(--oak);transform:rotate(-40deg)}
+nav .l{margin-left:auto;display:flex;gap:24px;align-items:center}nav a{color:inherit;text-decoration:none}
+nav .go{background:var(--sand);color:var(--ink);padding:9px 16px;border-radius:99px;font-weight:700}
+.hero{height:100vh;min-height:620px;position:relative;overflow:hidden}
+.word{position:absolute;left:0;right:0;top:9vh;text-align:center;font:800 min(30vw,44vh)/.85 "Plus Jakarta Sans";letter-spacing:-.06em;color:#cbbfae}
+.prop{position:absolute;bottom:14vh;opacity:.55;filter:blur(1px) saturate(.8)}
+.prop.a{left:-3vw;width:22vw;max-width:300px;transform:scaleX(-1) rotate(-4deg)}
+.stool{position:absolute;right:9vw;bottom:15vh;width:clamp(90px,10vw,150px);aspect-ratio:1/1.1;opacity:.75}
+.stool i{position:absolute;left:0;right:0;top:0;height:14%;border-radius:50%;background:linear-gradient(#d9ab73,#b98950)}
+.stool b{position:absolute;left:36%;right:36%;top:8%;bottom:8%;background:linear-gradient(90deg,#b98950,#d6a66d,#a87a44);border-radius:30% 30% 10% 10%/10%}
+.stool u{position:absolute;left:18%;right:18%;bottom:0;height:12%;border-radius:50%;background:#b98950}
+.copy{position:absolute;left:3vw;bottom:5vh;max-width:420px}
+.copy h1{font:800 clamp(22px,2.4vw,34px)/1.15 "Plus Jakarta Sans";color:#9e8d76}.copy p{font-size:12px;color:var(--mut);margin-top:8px}
+.acts{position:absolute;right:3vw;bottom:6vh;display:flex;gap:16px;align-items:center}
+.acts a{font-weight:700;font-size:12px;color:var(--ink)}.acts a.p{background:#b9a98f;color:#fff;padding:12px 18px;border-radius:99px;text-decoration:none}
+.prog{position:absolute;left:50%;bottom:12vh;transform:translateX(-50%);width:120px;height:2px;background:#d8cbb6}.prog i{display:block;height:100%;width:0;background:var(--ink)}
+#fly{position:fixed;left:0;top:0;z-index:12;pointer-events:none;will-change:transform,opacity}
+#fly img{width:100%;display:block;filter:drop-shadow(0 30px 30px rgba(70,45,15,.22))}
+section{max-width:1180px;margin:0 auto;padding:110px 4vw}
+h2{font:800 clamp(38px,5vw,72px)/.95 "Plus Jakarta Sans";letter-spacing:-.045em}
+.lead{color:var(--mut);max-width:460px;margin-top:14px}
+.cfg{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;margin-top:40px}
+.view{position:relative;aspect-ratio:1/1;border-radius:30px;background:radial-gradient(circle at 50% 60%,#fff8ee,#eadfcc 70%);overflow:hidden;cursor:grab;touch-action:pan-y}
+.view:active{cursor:grabbing}
+#c3{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}
+.view .hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font-size:11px;color:var(--mut);background:rgba(255,255,255,.7);padding:5px 12px;border-radius:99px}
+.opt h3{font:700 12px "Plus Jakarta Sans";letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:22px 0 10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{font:600 13px "Plus Jakarta Sans";border:1.5px solid #cdbfa8;background:#fff;border-radius:99px;padding:9px 14px;cursor:pointer;min-height:42px;display:flex;align-items:center;gap:8px}
+.chips button i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.chips button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.price{margin-top:28px;padding-top:20px;border-top:1.5px solid #dccfba;display:flex;justify-content:space-between;align-items:flex-end}
+.price b{font:800 34px "Plus Jakarta Sans";letter-spacing:-.03em}.price small{color:var(--mut)}
+.price a{background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:14px 20px;border-radius:99px}
+.wk{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:40px}
+.wk div{border-top:2px solid var(--ink);padding-top:16px}.wk b{font:800 20px "Plus Jakarta Sans"}
+footer{padding:0 4vw 30px;color:var(--mut);font-size:12px;display:flex;justify-content:space-between}
+:focus-visible{outline:3px solid var(--oak);outline-offset:3px}
+@media(max-width:800px){.cfg{grid-template-columns:1fr}.acts{display:none}nav .l a:not(.go){display:none}}
+</style></head><body>
+<nav><b>dowel</b><div class="l"><a href="#piezas">Piezas</a><a href="#medida">A medida</a><a href="#taller">Taller</a><a href="#taller">Contacto</a><a class="go" href="#medida">Pedir cotización</a></div></nav>
+<header class="hero" id="hero">
+<div class="word" aria-hidden="true">dowel</div>
+<img class="prop a" src="img/dowel-sillon.webp" alt="" aria-hidden="true">
+<div class="stool" aria-hidden="true"><b></b><i></i><u></u></div>
+<div id="heroAnchor" style="position:absolute;left:50%;top:56%;width:min(44vw,520px);aspect-ratio:900/767;transform:translate(-50%,-50%)"></div>
+<div class="prog"><i id="pg"></i></div>
+<div class="copy"><h1>Muebles de madera maciza,<br>hechos a la medida de su casa.</h1><p>Diseñados con usted y armados a mano en el taller,<br>con ensambles y tarugos, sin tornillos a la vista.</p></div>
+<div class="acts"><a class="p" href="#medida">Diseñar el mío ›</a><a href="#piezas">Ver las piezas</a></div>
+</header>
+<div id="fly" aria-hidden="true"><img src="img/dowel-sillon.webp" alt=""></div>
+<section id="medida"><h2>Hágalo a<br>su medida</h2><p class="lead">Arrastre el sillón para verlo por todos lados. Cambie el tamaño, la madera y la tela, y le damos el precio al instante.</p>
+<div class="cfg"><div class="view" id="view"><div id="cfgAnchor" style="position:absolute;inset:12%"></div><canvas id="c3"></canvas><span class="hint">Arrastre para girar</span></div>
+<div class="opt">
+<h3>Tamaño</h3><div class="chips" data-g="size"><button aria-pressed="true" data-v="1">1 puesto</button><button aria-pressed="false" data-v="2">2 puestos</button><button aria-pressed="false" data-v="3">3 puestos</button></div>
+<h3>Madera</h3><div class="chips" data-g="wood"><button aria-pressed="true" data-v="roble"><i style="background:#c89a62"></i>Roble</button><button aria-pressed="false" data-v="nogal"><i style="background:#6b4428"></i>Nogal</button><button aria-pressed="false" data-v="fresno"><i style="background:#e3c9a0"></i>Fresno</button></div>
+<h3>Tela</h3><div class="chips" data-g="fab"><button aria-pressed="true" data-v="crudo"><i style="background:#efe7da"></i>Bouclé crudo</button><button aria-pressed="false" data-v="salvia"><i style="background:#8fa48a"></i>Salvia</button><button aria-pressed="false" data-v="terracota"><i style="background:#b8664a"></i>Terracota</button></div>
+<div class="price"><div><small>Precio estimado</small><br><b id="pr">$2.900.000</b><br><small>Entrega en 4 a 6 semanas</small></div><a href="#taller">Cotizar</a></div>
+</div></div></section>
+<section id="piezas" style="padding-top:0"><h2>Piezas del taller</h2>
+<div class="wk"><div><b>Sillón Tarugo</b><p>El de arriba. Brazos curvos de una sola pieza de madera.</p></div><div><b>Banco Hongo</b><p>Torneado a mano, sirve de mesa auxiliar.</p></div><div><b>Silla Rejilla</b><p>Asiento tejido en fibra natural.</p></div></div></section>
+<section id="taller" style="padding-top:0"><h2>Visite el taller</h2><p class="lead">Lunes a sábado de 8:00 a. m. a 5:00 p. m. Le mostramos las maderas y las telas en persona.</p></section>
+<footer><span>dowel · carpintería</span><span>Ejemplo de estilo · AKTHLON</span></footer>
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const R=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fly=document.getElementById('fly'),ha=document.getElementById('heroAnchor'),ca=document.getElementById('cfgAnchor'),c3=document.getElementById('c3'),pg=document.getElementById('pg');
+function place(){const a=ha.getBoundingClientRect(),b=ca.getBoundingClientRect();const tot=b.top+scrollY-innerHeight*.18;const k=Math.min(1,Math.max(0,scrollY/tot));const e=k*k*(3-2*k);
+ const w=a.width+(b.width-a.width)*e,x=a.left+(b.left-a.left)*e,y=a.top+(b.top+ (b.height-b.width*767/900)/2-a.top)*e;
+ fly.style.width=w+'px';fly.style.transform=`translate(${x}px,${y}px) rotate(${Math.sin(e*Math.PI)*-10}deg)`;
+ const done=k>=1;fly.style.opacity=done?0:1;c3.style.opacity=done?1:0;pg.style.width=(e*100)+'%'}
+addEventListener('scroll',place,{passive:true});addEventListener('resize',place);place();
+// sillón 3D
+const ren=new THREE.WebGLRenderer({canvas:c3,antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,50);cam.position.set(0,1.1,4.2);cam.lookAt(0,.42,0);
+scene.add(new THREE.HemisphereLight(0xfff4e6,0xb9a68a,1.1));const dl=new THREE.DirectionalLight(0xffffff,1.6);dl.position.set(2,4,3);scene.add(dl);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(1.6,48),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.08}));floor.rotation.x=-Math.PI/2;scene.add(floor);
+const WOOD={roble:0xc89a62,nogal:0x6b4428,fresno:0xe3c9a0},FAB={crudo:0xefe7da,salvia:0x8fa48a,terracota:0xb8664a};
+const mW=new THREE.MeshStandardMaterial({color:WOOD.roble,roughness:.55}),mF=new THREE.MeshStandardMaterial({color:FAB.crudo,roughness:1});
+let chair=new THREE.Group();scene.add(chair);let st={size:1,wood:'roble',fab:'crudo'};
+function arm(){const D=.86,H=.62,r=.2,t=.075;const s=new THREE.Shape();s.moveTo(0,0);s.lineTo(0,H-r);s.absarc(r,H-r,r,Math.PI,Math.PI/2,true);s.lineTo(D-r,H);s.absarc(D-r,H-r,r,Math.PI/2,0,true);s.lineTo(D,0);s.lineTo(D-t,0);s.lineTo(D-t,H-r);s.absarc(D-r,H-r,r-t,0,Math.PI/2,false);s.lineTo(r,H-t);s.absarc(r,H-r,r-t,Math.PI/2,Math.PI,false);s.lineTo(t,0);s.closePath();
+ const g=new THREE.ExtrudeGeometry(s,{depth:.09,bevelEnabled:true,bevelThickness:.012,bevelSize:.012,bevelSegments:3,curveSegments:20});g.translate(-D/2,0,-.045);const m=new THREE.Mesh(g,mW);m.rotation.y=Math.PI/2;return m}
+function build(){scene.remove(chair);chair=new THREE.Group();const w=.62+(st.size-1)*.6;
+ [-1,1].forEach(sd=>{const a=arm();a.position.x=sd*(w/2+.06);chair.add(a)});
+ const rail=(z,y)=>{const m=new THREE.Mesh(new RoundedBoxGeometry(w+.1,.05,.06,3,.015),mW);m.position.set(0,y,z);chair.add(m)};rail(.32,.2);rail(-.34,.2);rail(-.4,.56);
+ const seat=new THREE.Mesh(new RoundedBoxGeometry(w,.17,.72,5,.07),mF);seat.position.set(0,.31,.02);chair.add(seat);
+ const back=new THREE.Mesh(new RoundedBoxGeometry(w,.5,.16,5,.07),mF);back.position.set(0,.62,-.31);back.rotation.x=-.18;chair.add(back);
+ for(let i=1;i<st.size;i++){const l=new THREE.Mesh(new THREE.BoxGeometry(.006,.17,.7),new THREE.MeshStandardMaterial({color:0x000000,transparent:true,opacity:.12}));l.position.set(-w/2+i*w/st.size,.315,.02);chair.add(l)}
+ chair.rotation.y=rot;scene.add(chair);const s=1/(.9+(st.size-1)*.42);chair.scale.setScalar(s);price()}
+const BASE={1:2900000,2:4300000,3:5600000},WD={roble:0,nogal:450000,fresno:-150000},FD={crudo:0,salvia:120000,terracota:120000};
+function price(){const v=BASE[st.size]+WD[st.wood]*st.size+FD[st.fab]*st.size;document.getElementById('pr').textContent='$'+v.toLocaleString('es-CO')}
+let rot=-.6,vel=0,drag=false,lx=0;const view=document.getElementById('view');
+view.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;view.setPointerCapture(e.pointerId)});
+view.addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-lx;lx=e.clientX;vel=d*.01;rot+=vel});
+view.addEventListener('pointerup',()=>drag=false);view.addEventListener('pointercancel',()=>drag=false);
+function size(){const r=c3.getBoundingClientRect();if(!r.width)return;ren.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe(view);size();
+document.querySelectorAll('.chips').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');const k=g.dataset.g,v=b.dataset.v;
+ if(k==='size'){st.size=+v;build()}if(k==='wood'){st.wood=v;mW.color.setHex(WOOD[v]);price()}if(k==='fab'){st.fab=v;mF.color.setHex(FAB[v]);price()}
+ if(c3.style.opacity==='0'){c3.style.opacity=1;fly.style.opacity=0}}));
+build();
+function loop(){if(!drag){vel*=.94;rot+=vel+(R?0:.003)}chair.rotation.y=rot;ren.render(scene,cam);requestAnimationFrame(loop)}loop();
+</script></body></html>

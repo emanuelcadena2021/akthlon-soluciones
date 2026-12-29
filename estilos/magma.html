@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estilo Magma · portafolio de diseñador web</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--lava:#ff5a14;--hot:#ffb347;--bg:#140904;--ink:#f6ece4;--mut:#bca99b}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;padding:16px 3vw;gap:10px}
+nav b{font:600 17px Inter;letter-spacing:-.02em;margin-right:auto}nav b:after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--lava);margin-left:3px}
+nav a{font:500 12px Inter;text-decoration:none;padding:8px 14px;border-radius:99px}nav .a{background:var(--lava);color:#fff}nav .b{background:#f6ece4;color:#140904}
+.stage{height:300vh;position:relative}
+.stick{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(circle at 50% 50%,#c63c06 0,#7a2205 26%,#2a0d04 52%,#140904 75%)}
+.glow{position:absolute;left:50%;top:50%;width:min(96vh,96vw);height:min(96vh,96vw);transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 120px 40px rgba(255,110,30,.55),inset 0 0 80px 30px rgba(255,140,40,.4);pointer-events:none}
+.scene{position:absolute;inset:0;perspective:700px;perspective-origin:50% 50%}
+.well{position:absolute;left:50%;top:50%;transform-style:preserve-3d;will-change:transform}
+.card{position:absolute;left:0;top:0;backface-visibility:hidden;border-radius:6px;overflow:hidden;background:#222 center/cover;box-shadow:0 0 0 1px rgba(0,0,0,.4);transform-origin:50% 50%}
+.lavawrap{position:absolute;left:0;top:0;transform-style:preserve-3d}
+#lava{position:absolute;border-radius:50%;box-shadow:0 0 80px 30px rgba(255,90,20,.7)}
+.hi{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;font:400 clamp(30px,4.4vw,64px)/1.05 "Instrument Serif",serif;letter-spacing:-.01em;z-index:5;pointer-events:none;text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.hi em{font-style:italic}
+.side{position:absolute;top:50%;transform:translateY(-50%);max-width:200px;font-size:11px;color:var(--mut);z-index:5}
+.side.l{left:3vw}.side.r{right:3vw;text-align:right}
+.corner{position:absolute;right:3vw;bottom:3vh;z-index:5;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-size:11px;color:var(--mut)}
+.corner .all{background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.2);color:#fff;padding:8px 12px;border-radius:99px;font-size:11px;text-decoration:none}
+.corner div{display:flex;gap:6px}.corner div a{border:1px solid rgba(255,255,255,.3);color:#fff;text-decoration:none;padding:5px 10px;border-radius:99px;font-size:10px}
+.down{position:absolute;left:50%;bottom:3vh;transform:translateX(-50%);font-size:11px;color:var(--mut);z-index:5}
+.me{position:absolute;inset:0;display:grid;place-items:center;z-index:6;opacity:0;pointer-events:none;text-align:center}
+.me h2{font:400 clamp(44px,7vw,110px)/.95 "Instrument Serif"}.me p{color:#ffd9c0;max-width:420px;margin:16px auto 0}
+section{max-width:1150px;margin:0 auto;padding:110px 5vw}
+.kick{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--lava)}
+h2.t{font:400 clamp(40px,5vw,78px)/1 "Instrument Serif";margin-top:10px}h2.t em{color:var(--hot)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:36px}
+.pj{border-radius:14px;overflow:hidden;background:#1f0f08;border:1px solid #3a1c0e;text-decoration:none;color:inherit;transition:transform .3s,border-color .3s}
+.pj:hover{transform:translateY(-6px);border-color:var(--lava)}
+.pj .im{aspect-ratio:16/10;background:center top/cover}.pj div:last-child{padding:14px 16px}.pj small{color:var(--mut)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:36px}
+.how div{border-top:1px solid #4a2412;padding-top:16px}.how b{font:400 26px "Instrument Serif";display:block}
+.talk{text-align:center;background:radial-gradient(circle at 50% 120%,#c63c06,#140904 60%);padding:120px 5vw}
+.talk a{display:inline-block;margin-top:24px;background:var(--lava);color:#fff;text-decoration:none;padding:15px 28px;border-radius:99px;font-weight:600}
+footer{padding:20px 5vw;color:#7d6658;font-size:12px;display:flex;justify-content:space-between}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+@media(max-width:720px){.side{display:none}}
+</style></head><body>
+<nav><b>magma</b><a class="a" href="#hab">Hablemos</a><a class="b" href="#pro">Menú</a></nav>
+<div class="stage" id="stage"><div class="stick">
+<div class="scene"><div class="well" id="well"></div></div>
+<div class="glow"></div>
+<div class="hi" id="hi">Hola, soy <em>Tomás</em>.<br>Diseñador <em>web</em>.</div>
+<p class="side l">Diseñador independiente, con años de experiencia en tiendas, restaurantes, salud y marcas de consumo.</p>
+<p class="side r">Del primer boceto al sitio en línea. Un solo diseñador, de principio a fin, sin subcontratar.</p>
+<div class="corner"><a class="all" href="#pro">▦ Todos los proyectos</a><span>Búscame en redes</span><div><a href="#hab">Behance</a><a href="#hab">Instagram</a><a href="#hab">LinkedIn</a></div></div>
+<div class="down" id="down">Baje para entrar al pozo</div>
+<div class="me" id="me"><div><h2>Aquí abajo<br>se hace el trabajo</h2><p>Cada proyecto empieza con una conversación y termina con un sitio que vende. Esto es lo que hay en el fondo.</p></div></div>
+</div></div>
+<section id="pro"><div class="kick">Proyectos</div><h2 class="t">Lo que salió <em>del fuego</em></h2><div class="grid" id="grid"></div></section>
+<section style="padding-top:0"><div class="kick">Cómo trabajo</div><h2 class="t">Tres <em>temperaturas</em></h2>
+<div class="how"><div><b>Escuchar</b><p>Una llamada de 30 minutos para entender su negocio y a quién le vende.</p></div><div><b>Diseñar</b><p>Una propuesta visual en 5 días, con dos rondas de ajustes.</p></div><div><b>Lanzar</b><p>El sitio publicado, rápido en el celular y listo para medir.</p></div></div></section>
+<div class="talk" id="hab"><h2 class="t">¿Tiene un proyecto <em>al rojo vivo</em>?</h2><a href="#hab">Escríbame</a></div>
+<footer><span>magma · portafolio</span><span>Ejemplo de estilo · AKTHLON</span></footer>
+<script>
+const R=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const P=[['capturas/folio.jpg','Folio','Consultoría'],['capturas/ding.jpg','ding','App de chat'],['capturas/laurel.jpg','Laurel','Carpintería'],['capturas/chill.jpg','Chill','Bar con vinilos'],['capturas/nook.jpg','Nook','Arquitectura'],['capturas/arbo.jpg','Arbo','Inmobiliaria'],['capturas/nix.jpg','Nix','Tienda de ropa'],['capturas/ping.jpg','Ping','Rastreo GPS'],['img/solua.jpg','Solua','Residencias'],['img/clap-jardin.jpg','clap','Curso online'],['img/malu-retrato.jpg','Malu Maré','Artista'],['img/voca-2.jpg','Voca','Universidad']];
+grid.innerHTML=P.slice(0,9).map(p=>`<a class="pj" href="#pro"><div class="im" style="background-image:url(${p[0]})"></div><div><b>${p[1]}</b><br><small>${p[2]}</small></div></a>`).join('');
+const well=document.getElementById('well');let RAD,CW,CH,RINGS=6,PER=14,DEP;
+function build(){well.innerHTML='';const m=Math.min(innerWidth,innerHeight);RAD=m*.44;CW=2*Math.PI*RAD/PER*.94;CH=CW*.62;DEP=CH*1.06;
+ for(let r=0;r<RINGS;r++)for(let i=0;i<PER;i++){const c=document.createElement('div');c.className='card';const p=P[(i*3+r*5)%P.length];c.style.backgroundImage=`url(${p[0]})`;c.style.width=CW+'px';c.style.height=CH+'px';const a=(i+(r%2)*.5)/PER*360;
+  c.style.transform=`translate(-50%,-50%) rotateZ(${a}deg) translateY(${-RAD}px) translateZ(${-r*DEP-CH/2}px) rotateX(-90deg)`;well.appendChild(c)}
+ const lw=document.createElement('div');lw.className='lavawrap';const cv=document.createElement('canvas');cv.id='lava';const L=RAD*2.1;cv.style.width=cv.style.height=L+'px';cv.style.left=-L/2+'px';cv.style.top=-L/2+'px';lw.style.transform=`translateZ(${-RINGS*DEP}px)`;lw.appendChild(cv);well.appendChild(lw);lava(cv)}
+let lavaImg,lctx,lcv;
+function lava(cv){const N=180;cv.width=cv.height=N;lcv=cv;lctx=cv.getContext('2d');const pts=Array.from({length:34},()=>[Math.random()*N,Math.random()*N]);const id=lctx.createImageData(N,N);lavaImg=new Float32Array(N*N);
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){let d1=1e9,d2=1e9;for(const[px,py]of pts){const d=Math.hypot(x-px,y-py);if(d<d1){d2=d1;d1=d}else if(d<d2)d2=d}const crack=Math.max(0,1-(d2-d1)/4.5);lavaImg[y*N+x]=crack}
+ lavaDraw(0)}
+function lavaDraw(t){if(!lctx)return;const N=lcv.width,id=lctx.createImageData(N,N),pulse=.75+.25*Math.sin(t/700);
+ for(let i=0;i<N*N;i++){const c=lavaImg[i],x=i%N,y=(i/N)|0,dc=Math.hypot(x-N/2,y-N/2)/(N/2);const heat=Math.pow(c,1.6)*pulse+Math.max(0,.35-dc)*.4;
+  id.data[i*4]=Math.min(255,40+heat*260);id.data[i*4+1]=Math.min(255,14+heat*150*heat);id.data[i*4+2]=Math.min(255,8+heat*40*heat*heat);id.data[i*4+3]=dc>1?0:255}
+ lctx.putImageData(id,0,0)}
+build();addEventListener('resize',build);
+const stage=document.getElementById('stage'),hi=document.getElementById('hi'),me=document.getElementById('me'),down=document.getElementById('down');let K=0;
+function onS(){const r=stage.getBoundingClientRect();K=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));hi.style.opacity=1-K*3;down.style.opacity=1-K*4;document.querySelectorAll('.side,.corner').forEach(e=>e.style.opacity=1-K*3);me.style.opacity=Math.max(0,(K-.75)*4)}
+addEventListener('scroll',onS,{passive:true});onS();
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+let last=0;
+function f(t){const rot=R?0:t/400,e=K*K*(3-2*K);const z=e*(RINGS*DEP*.86);
+ well.style.transform=`translateZ(${z}px) rotateX(${my*-6}deg) rotateY(${mx*6}deg) rotateZ(${rot}deg)`;
+ if(t-last>90){lavaDraw(t);last=t}
+ requestAnimationFrame(f)}
+requestAnimationFrame(f);
+</script></body></html>

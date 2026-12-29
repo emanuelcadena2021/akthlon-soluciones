@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estilo Voca · universidad</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--or:#ff4d12;--paper:#f2efe8;--ink:#121212;--mut:#6b675f}
+*{box-sizing:border-box;margin:0}
+body{background:#000;color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+.hero{position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden;background:#000;z-index:0}
+.shot{position:absolute;inset:0;background-size:cover;opacity:0;filter:sepia(.25) saturate(.85) contrast(1.08) brightness(.82)}
+.shot.on{opacity:1;animation:kb 1.6s linear forwards}
+@keyframes kb{from{transform:scale(var(--s0)) translate(var(--x0),var(--y0))}to{transform:scale(var(--s1)) translate(var(--x1),var(--y1))}}
+.grain{position:absolute;inset:-50%;pointer-events:none;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr .4s steps(3) infinite}
+@keyframes gr{0%{transform:translate(0,0)}33%{transform:translate(-4%,3%)}66%{transform:translate(3%,-2%)}}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 40%,rgba(0,0,0,.65)),linear-gradient(0deg,rgba(0,0,0,.6),transparent 45%)}
+nav{position:fixed;top:0;left:0;right:0;z-index:9;display:flex;align-items:flex-start;padding:16px 3vw;gap:26px}
+.logo{background:var(--or);color:#000;font:800 24px/1 "Inter Tight";padding:14px 8px 4px;letter-spacing:-.02em}
+nav .l{margin-left:auto;display:flex;gap:22px;font:700 12px "Inter Tight";color:#fff;padding-top:8px;align-items:center}
+nav .l a{color:inherit;text-decoration:none}nav .l a:before{content:"+ "}
+nav .l .m:before{content:""}
+h1{position:absolute;left:3vw;bottom:5vh;color:#fff;font:800 clamp(52px,8.4vw,128px)/.92 "Inter Tight";letter-spacing:-.045em;z-index:2}
+.tc{position:absolute;right:3vw;bottom:6vh;z-index:2;color:#fff;font:700 11px "Inter Tight";letter-spacing:.1em;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.dots{display:flex;flex-direction:column;gap:6px}.dots i{width:4px;height:4px;background:rgba(255,255,255,.35)}.dots i.on{background:#fff;height:14px}
+.sheet{position:relative;z-index:2;background:var(--paper);border-radius:20px 20px 0 0;margin-top:-6vh;box-shadow:0 -30px 60px rgba(0,0,0,.4);padding:60px 3vw 90px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 26px}
+.tabs button{font:700 13px "Inter Tight";border:1.5px solid var(--ink);background:none;padding:9px 16px;border-radius:99px;cursor:pointer;min-height:40px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+h2{font:800 clamp(38px,5vw,74px)/.95 "Inter Tight";letter-spacing:-.04em}
+.kick{font:700 12px "Inter Tight";letter-spacing:.12em;text-transform:uppercase;color:var(--or)}
+.car{border-top:2px solid var(--ink)}
+.car a{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:20px;padding:18px 0;border-bottom:1px solid #cfc9bd;color:inherit;text-decoration:none;align-items:center;transition:padding .25s,background .25s}
+.car a:hover{padding-left:14px;background:#fff}
+.car b{font:800 22px "Inter Tight";letter-spacing:-.02em}.car span{color:var(--mut);font-size:14px}.car i{font-style:normal;font-weight:800;color:var(--or)}
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:30px}
+.n{background:#fff}.n .im{aspect-ratio:16/9;background-size:cover;filter:sepia(.25) saturate(.85)}
+.n .tx{padding:12px 14px 18px}.n small{font-size:11px;color:var(--mut);display:flex;gap:12px}.n p{font:700 17px/1.25 "Inter Tight";margin-top:24px}.n p b{color:var(--or)}
+.cta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;margin-top:70px;background:var(--or);padding:34px;color:#000}
+.cta a{background:#000;color:#fff;text-decoration:none;font-weight:800;padding:14px 22px}
+footer{background:var(--paper);position:relative;z-index:2;padding:0 3vw 30px;color:var(--mut);font-size:12px;display:flex;justify-content:space-between}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@media(max-width:700px){nav .l a:not(.m){display:none}.car a{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.shot.on{animation:none}.grain{animation:none}}
+</style></head><body>
+<nav><div class="logo">VOCA</div><div class="l"><a href="#car">Carreras</a><a href="#car">Posgrado</a><a href="#new">Estudia en Voca</a><a href="#new">Nosotros</a><a class="m" href="#car">Menú ☰</a></div></nav>
+<header class="hero" id="hero"><div id="shots"></div><div class="grain"></div><div class="vig"></div>
+<h1>Encuentra<br>tu vocación</h1><div class="tc"><span id="tcn">TOMA 1/8</span><div class="dots" id="dots"></div></div></header>
+<main class="sheet">
+<div class="kick" id="car">Carreras 2027</div><h2>Elige por lo que<br>te mueve</h2>
+<div class="tabs" role="group" aria-label="Filtrar carreras"><button aria-pressed="true" data-f="all">Todas</button><button aria-pressed="false" data-f="ing">Ingeniería</button><button aria-pressed="false" data-f="sal">Salud</button><button aria-pressed="false" data-f="cre">Creativas</button><button aria-pressed="false" data-f="neg">Negocios</button></div>
+<div class="car" id="list"></div>
+<div class="kick" id="new" style="margin-top:80px">Novedades</div><h2>Pasa en el campus</h2>
+<div class="news">
+<div class="n"><div class="im" style="background-image:url(img/voca-2.jpg);background-position:30% 40%"></div><div class="tx"><small><span>10 ene 2027</span><span>Nuevo</span></small><p><b>Clase inaugural:</b> 1.200 nuevos estudiantes y laboratorios abiertos al público por un día</p></div></div>
+<div class="n"><div class="im" style="background-image:url(img/voca-1.jpg);background-position:60% 50%"></div><div class="tx"><small><span>4 dic 2026</span><span>Ingeniería</span></small><p><b>Puente de palitos:</b> el equipo de Ingeniería Civil gana el concurso nacional por tercera vez</p></div></div>
+<div class="n"><div class="im" style="background-image:url(img/voca-2.jpg);background-position:85% 30%"></div><div class="tx"><small><span>28 nov 2026</span><span>Campus</span></small><p><b>Biblioteca 24 horas</b> en semana de exámenes, con tutores de guardia hasta la madrugada</p></div></div>
+</div>
+<div class="cta"><h2 style="font-size:clamp(28px,3.4vw,46px)">Inscripciones abiertas<br>hasta el 30 de enero</h2><a href="#car">Inscribirme ›</a></div>
+</main>
+<footer><span>Voca · Universidad</span><span>Ejemplo de estilo · AKTHLON</span></footer>
+<script>
+const R=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// 8 tomas a partir de 2 fotos, con encuadres y movimientos distintos
+const T=[['voca-1',1.15,1.3,'0%','0%','-3%','2%','50% 50%'],['voca-2',1.3,1.15,'4%','0%','-2%','0%','50% 40%'],['voca-1',1.9,2.1,'8%','-6%','6%','-8%','35% 55%'],['voca-2',2.0,1.8,'-10%','6%','-8%','4%','80% 30%'],['voca-1',1.6,1.6,'-12%','4%','-6%','4%','70% 30%'],['voca-2',1.7,1.9,'12%','-4%','10%','-2%','20% 40%'],['voca-1',1.05,1.2,'0%','0%','0%','-2%','50% 50%'],['voca-2',2.4,2.6,'0%','10%','2%','8%','50% 70%']];
+const box=document.getElementById('shots'),dots=document.getElementById('dots'),tcn=document.getElementById('tcn');
+T.forEach((t,i)=>{const d=document.createElement('div');d.className='shot';d.style.backgroundImage=`url(img/${t[0]}.jpg)`;d.style.backgroundPosition=t[7];['--s0','--s1','--x0','--y0','--x1','--y1'].forEach((v,j)=>d.style.setProperty(v,t[j+1]));box.appendChild(d);dots.appendChild(document.createElement('i'))});
+let k=0;const S=box.children,D=dots.children;
+function cut(){[...S].forEach(s=>s.classList.remove('on'));[...D].forEach(s=>s.classList.remove('on'));S[k].classList.add('on');D[k].classList.add('on');tcn.textContent=`TOMA ${k+1}/8`;k=(k+1)%8}
+cut();if(!R)setInterval(cut,1500);
+const C=[['Ingeniería de Sistemas','ing','10 semestres','Presencial'],['Ingeniería Civil','ing','10 semestres','Presencial'],['Medicina','sal','12 semestres','Presencial'],['Enfermería','sal','8 semestres','Presencial'],['Diseño Gráfico','cre','8 semestres','Mixta'],['Comunicación Audiovisual','cre','8 semestres','Presencial'],['Administración de Empresas','neg','8 semestres','Virtual o presencial'],['Contaduría Pública','neg','9 semestres','Virtual']];
+const list=document.getElementById('list');
+function draw(f){list.innerHTML=C.filter(c=>f==='all'||c[1]===f).map(c=>`<a href="#car"><b>${c[0]}</b><span>${c[2]}</span><span>${c[3]}</span><i>Ver plan ›</i></a>`).join('')}
+draw('all');
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');draw(b.dataset.f)});
+</script></body></html>

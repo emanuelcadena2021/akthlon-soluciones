@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estilo Blip · estudio de diseño web</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ff1f1f;--fg:#0a0a0a;--hi:#ffffff}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:14px/1.55 "Space Mono",monospace;overflow-x:clip;transition:background .6s,color .6s}
+nav{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;padding:14px 3vw}
+.logo{font:400 32px/1 "Archivo Black";color:var(--fg);letter-spacing:-.04em;position:relative;transition:color .6s}
+.logo:after{content:"";position:absolute;right:-9px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--hi);transition:background .6s}
+nav .l{margin-left:auto;display:flex;gap:6px}
+nav a{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--fg);color:var(--bg);padding:6px 10px;text-decoration:none;border:2px solid var(--fg);transition:background .6s,color .6s}
+.hero{position:relative;height:100vh;min-height:600px;overflow:hidden}
+.word{position:absolute;left:3vw;right:3vw;top:14vh;font:400 min(38vw,52vh)/.8 "Archivo Black";letter-spacing:-.06em;color:var(--fg);user-select:none;transition:color .6s}
+#blob{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sub{position:absolute;left:3vw;bottom:24vh;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;max-width:240px;color:var(--fg);transition:color .6s}
+.tvwrap{position:absolute;left:50%;bottom:-4vh;width:min(56vw,620px);transform:translateX(-46%);perspective:900px;z-index:3}
+.tv{position:relative;transform-style:preserve-3d;transition:transform .25s ease-out;will-change:transform}
+.tv img{width:100%;display:block;filter:drop-shadow(0 30px 30px rgba(0,0,0,.45))}
+.scr{position:absolute;left:24%;top:32.5%;width:54%;height:47.5%;border-radius:9% / 12%;overflow:hidden;background:#090909;color:#f3efe6;padding:5% 6%;display:flex;flex-direction:column;font-size:clamp(8px,1vw,12px);letter-spacing:.12em;text-transform:uppercase}
+.scr:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 2px,transparent 2px 4px),radial-gradient(ellipse at 40% 30%,rgba(255,255,255,.18),transparent 55%);pointer-events:none}
+.scr .row{display:flex;justify-content:space-between;border-bottom:1px solid #555;padding-bottom:6px}
+.scr .nm{margin-top:auto;margin-bottom:auto;font:400 clamp(18px,3.4vw,44px)/1 "Archivo Black";letter-spacing:.02em;color:var(--bg);transition:color .6s}
+.scr .nm.flash{animation:fl .5s}
+@keyframes fl{0%{opacity:0;transform:skewX(-20deg)}40%{opacity:1}100%{transform:none}}
+.sticker{position:absolute;right:15vw;top:52vh;background:#fff;color:#000;border:2px solid #000;font-weight:700;font-size:13px;letter-spacing:.1em;padding:6px 12px;transform:rotate(-8deg);z-index:4;box-shadow:3px 3px 0 #000}
+.tip{position:absolute;right:3vw;bottom:3vh;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg);z-index:5;background:transparent;border:2px solid var(--fg);padding:8px 12px;cursor:pointer;font-family:inherit;font-weight:700;transition:color .6s,border-color .6s}
+section{padding:110px 3vw}
+h2{font:400 clamp(44px,8vw,120px)/.85 "Archivo Black";letter-spacing:-.05em}
+.lab{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:16px}
+.works{display:flex;gap:16px;overflow-x:auto;padding:30px 0 10px;scroll-snap-type:x mandatory}
+.w{flex:0 0 min(78vw,380px);scroll-snap-align:start;background:var(--fg);color:var(--bg);padding:16px;transition:transform .3s,background .6s,color .6s}
+.w:hover{transform:rotate(-1.5deg) translateY(-6px)}
+.w .s{aspect-ratio:4/3;background:var(--bg);display:grid;place-items:center;font:400 clamp(26px,3vw,40px) "Archivo Black";color:var(--fg);transition:background .6s,color .6s}
+.w b{display:block;margin-top:12px;font:400 18px "Archivo Black"}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0;border-top:3px solid var(--fg);margin-top:40px}
+.svc div{border-bottom:3px solid var(--fg);padding:26px 22px 26px 0}
+.svc h3{font:400 28px "Archivo Black";letter-spacing:-.03em}.svc .p{font-weight:700;margin-top:10px}
+.ct{background:var(--fg);color:var(--bg);text-align:center;transition:background .6s,color .6s}
+.ct a{display:inline-block;margin-top:30px;background:var(--bg);color:var(--fg);font:400 22px "Archivo Black";padding:18px 30px;text-decoration:none;transition:background .6s,color .6s}
+footer{padding:20px 3vw;font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
+@media(max-width:700px){.tvwrap{width:88vw;transform:translateX(-50%)}.sticker{right:6vw;top:44vh}.sub{bottom:46vh}}
+</style></head><body>
+<nav><span class="logo">Blip</span><div class="l"><a href="#tra">Trabajos</a><a href="#ser">Servicios</a><a href="#con">Contacto</a></div></nav>
+<header class="hero" id="hero">
+<div class="word" aria-hidden="true">Blip</div>
+<svg id="blob" aria-hidden="true"><defs><filter id="goo" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence id="tb" type="fractalNoise" baseFrequency=".012" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="38"/><feGaussianBlur stdDeviation="1"/></filter></defs>
+<g filter="url(#goo)"><g id="bg3" transform="translate(-8,0)" opacity=".9"></g><g id="bg2" transform="translate(8,0)" opacity=".9"></g><g id="bg1"></g></g></svg>
+<p class="sub">Sitios, tiendas y landing pages que ponen su negocio en el radar</p>
+<div class="tvwrap"><div class="tv" id="tv"><img src="img/blip-tv.webp" alt="Televisor retro cromado"><div class="scr"><div class="row"><span id="ty">Tienda en línea</span><span>2026</span></div><div class="nm" id="nm">Fornara</div><div id="ki">Panadería</div></div></div></div>
+<div class="sticker">✦ Studios</div>
+<button class="tip" id="sw">Cambiar la mancha</button>
+</header>
+<section id="tra"><div class="lab">Trabajos recientes</div><h2>Canales<br>en el aire</h2>
+<div class="works" tabindex="0">
+<div class="w"><div class="s">Fornara</div><b>Panadería · tienda en línea</b><p>Pedidos para recoger y domicilios en el barrio.</p></div>
+<div class="w"><div class="s">Kuma</div><b>Gimnasio · landing</b><p>Clase de prueba gratis reservada desde el celular.</p></div>
+<div class="w"><div class="s">Tierra</div><b>Café · menú y reservas</b><p>Carta con fotos y botón directo a WhatsApp.</p></div>
+<div class="w"><div class="s">Volta</div><b>Taller · cotizador</b><p>Precio estimado en tres preguntas.</p></div>
+</div></section>
+<section id="ser"><div class="lab">Servicios</div><h2>Lo que<br>sintonizamos</h2>
+<div class="svc">
+<div><h3>Landing page</h3><p>Una página que explica, convence y lleva a WhatsApp.</p><div class="p">Desde $600.000</div></div>
+<div><h3>Tienda en línea</h3><p>Catálogo, carrito y pagos para vender todos los días.</p><div class="p">Desde $1.400.000</div></div>
+<div><h3>Rediseño</h3><p>Su sitio de siempre, más rápido y con cara nueva.</p><div class="p">Desde $800.000</div></div>
+</div></section>
+<section class="ct" id="con"><div class="lab">Contacto</div><h2>Prenda<br>la tele</h2><a href="#hero">Escríbanos ›</a></section>
+<footer><span>Blip Studios</span><span>Ejemplo de estilo · AKTHLON</span></footer>
+<script>
+const P=[['#ff1f1f','#0a0a0a','#ffffff'],['#1d3cff','#ffe14a','#ffffff'],['#0a0a0a','#ff5fb4','#d9ff3f'],['#13c27a','#111111','#fff6e0']];
+let pi=0;const root=document.documentElement.style;
+function pal(i){const[a,b,c]=P[i];root.setProperty('--bg',a);root.setProperty('--fg',b);root.setProperty('--hi',c);col()}
+const NS='http://www.w3.org/2000/svg',g1=bg1,g2=bg2,g3=bg3;let pts=[];
+function col(){const c=getComputedStyle(document.documentElement).getPropertyValue('--hi').trim();g1.querySelectorAll('circle').forEach(e=>e.setAttribute('fill',c))}
+function mk(){[g1,g2,g3].forEach(g=>g.innerHTML='');const W=innerWidth,H=innerHeight;pts=[];
+ const base=[[.2,.32,.11],[.28,.26,.07],[.14,.44,.05],[.32,.4,.04],[.75,.4,.1],[.82,.5,.06],[.69,.48,.04]];
+ base.forEach(([a,b,r])=>{pts.push({x:a*W,y:b*H,r:r*Math.min(W,H*1.6),ox:a*W,oy:b*H,s:Math.random()*7})});
+ pts.forEach(p=>{[[g3,'#00e5ff'],[g2,'#ff2bd6'],[g1,'#fff']].forEach(([g,c])=>{const e=document.createElementNS(NS,'circle');e.setAttribute('r',p.r);e.setAttribute('fill',c);g.appendChild(e)})});col()}
+mk();addEventListener('resize',mk);
+let mx=.5,my=.5,sy=0;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight});
+addEventListener('scroll',()=>{sy=scrollY},{passive:true});
+const tv=document.getElementById('tv'),tb=document.getElementById('tb');
+function f(t){const T=t/1000;pts.forEach((p,i)=>{p.x=p.ox+Math.sin(T*.6+p.s)*18+(mx-.5)*40;p.y=p.oy+Math.cos(T*.5+p.s)*14+(my-.5)*30-sy*.3;[g1,g2,g3].forEach(g=>{const c=g.children[i];c.setAttribute('cx',p.x);c.setAttribute('cy',p.y)})});
+ tb.setAttribute('baseFrequency',(.010+Math.sin(T*.7)*.002).toFixed(4));
+ const k=Math.min(1,sy/innerHeight);tv.style.transform=`rotateY(${(mx-.5)*38+k*-25}deg) rotateX(${(.5-my)*18+k*12}deg) translateY(${-k*60}px) scale(${1-k*.15})`;
+ requestAnimationFrame(f)}
+requestAnimationFrame(f);
+document.getElementById('sw').onclick=()=>{pi=(pi+1)%P.length;pal(pi)};
+const N=[['Tienda en línea','Fornara','Panadería'],['Landing page','Kuma','Gimnasio'],['Menú y reservas','Tierra','Café de origen'],['Cotizador','Volta','Taller de motos']];let ni=0;
+setInterval(()=>{ni=(ni+1)%N.length;const[a,b,c]=N[ni];ty.textContent=a;ki.textContent=c;nm.textContent=b;nm.classList.remove('flash');void nm.offsetWidth;nm.classList.add('flash')},2600);
+</script></body></html>

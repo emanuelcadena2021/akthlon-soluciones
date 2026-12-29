@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estilo Hazel · cafetería de barrio</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fbf6ef;--milk:#7a5644;--esp:#45210f;--ink:#2b1a12;--mut:#8b7566;--card:#f3e9dc}
+*{box-sizing:border-box;margin:0}
+body{background:var(--cream);color:var(--ink);font:16px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:30px;padding:18px 3vw;font-weight:600;font-size:13px}
+nav b{font:800 22px Outfit}nav .l{margin-left:auto;display:flex;gap:26px;align-items:center}nav a{color:var(--milk);text-decoration:none}
+nav .go{background:var(--milk);color:#fff;padding:9px 18px;border-radius:99px}
+.hero{height:100vh;min-height:620px;position:relative;overflow:hidden}
+.word{position:absolute;left:3vw;right:3vw;bottom:2vh;text-align:center;font:900 min(31vw,46vh)/.8 Outfit;letter-spacing:-.04em;color:transparent;background:linear-gradient(180deg,var(--milk) 0 var(--lvl),var(--esp) var(--lvl) 100%);-webkit-background-clip:text;background-clip:text;--lvl:100%;transition:--lvl 2s}
+@property --lvl{syntax:'<percentage>';inherits:false;initial-value:100%}
+.word.fill{--lvl:56%}
+.fl{position:absolute;will-change:transform;filter:drop-shadow(0 18px 18px rgba(80,40,10,.18))}
+.fl img{width:100%;display:block}
+.bean{position:absolute;width:16px;height:22px;border-radius:50%;background:#5a2f16;box-shadow:inset -3px 0 0 #3a1a08}.bean:after{content:"";position:absolute;left:7px;top:3px;bottom:3px;width:2px;background:#2a1205;border-radius:2px;transform:rotate(8deg)}
+.cube{position:absolute;width:20px;height:20px;background:#fff;border-radius:4px;box-shadow:inset -3px -3px 0 #e8e2da;transform:rotate(18deg)}
+#cup{position:fixed;left:0;top:0;width:clamp(200px,24vw,330px);z-index:15;pointer-events:none;will-change:transform}
+#cup img{width:100%;display:block;filter:drop-shadow(0 26px 22px rgba(70,35,10,.25))}
+.steam{position:absolute;left:30%;top:-48%;width:40%;height:60%;pointer-events:none}
+.steam i{position:absolute;bottom:0;width:22px;height:100%;border-radius:50%;background:linear-gradient(0deg,rgba(255,255,255,.75),transparent);filter:blur(9px);animation:sm 3.2s ease-in infinite;opacity:0}
+.steam i:nth-child(2){left:40%;animation-delay:1s}.steam i:nth-child(3){left:75%;animation-delay:2s}
+@keyframes sm{0%{transform:translateY(20%) scaleX(.6);opacity:0}30%{opacity:.8}100%{transform:translateY(-60%) scaleX(1.3) translateX(10px);opacity:0}}
+section{max-width:1140px;margin:0 auto;padding:130px 4vw;position:relative}
+h2{font:900 clamp(44px,6vw,92px)/.9 Outfit;letter-spacing:-.04em;color:var(--esp)}
+.lead{max-width:440px;color:var(--mut);margin-top:16px;font-size:17px}
+.dia{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;min-height:70vh}
+.hours{list-style:none;padding:0;margin-top:30px}.hours li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1.5px dashed #dccdbd;font-weight:600}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:44px}
+.it{background:var(--card);border-radius:26px;padding:20px;text-align:center;transition:transform .3s}.it:hover{transform:translateY(-6px) rotate(-1deg)}
+.it img{height:120px;object-fit:contain;margin:0 auto 10px;display:block;transition:transform .4s}.it:hover img{transform:scale(1.08) rotate(-6deg)}
+.it h3{font:800 20px Outfit}.it p{color:var(--mut);font-size:14px}.it b{display:block;margin-top:10px;color:var(--milk);font-size:18px}
+.casa{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.casa .ph{aspect-ratio:4/5;border-radius:200px 200px 26px 26px;background:linear-gradient(160deg,#e9d6bf,#c7a07e);position:relative;overflow:hidden}
+.casa .ph:after{content:"desde 2014";position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font:800 14px Outfit;color:#fff;background:var(--esp);padding:6px 14px;border-radius:99px}
+.casa .ph img{position:absolute;width:62%;left:19%;top:22%}
+.end{text-align:center;padding-bottom:60px}
+.plate{width:clamp(260px,30vw,400px);height:clamp(60px,7vw,90px);margin:60px auto 0;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#fff 40%,#efe6da 62%,#e1d3c2 70%,#fff 72%,#f2ebe1 100%);box-shadow:0 20px 30px rgba(70,35,10,.15)}
+.end .addr{margin-top:40px;font-weight:600}.end a.go{display:inline-block;margin-top:18px;background:var(--esp);color:#fff;text-decoration:none;padding:15px 28px;border-radius:99px;font-weight:800}
+footer{padding:0 4vw 30px;color:var(--mut);font-size:12px;display:flex;justify-content:space-between}
+:focus-visible{outline:3px solid var(--milk);outline-offset:3px}
+@media(max-width:760px){.dia,.casa{grid-template-columns:1fr}nav .l a:not(.go){display:none}}
+@media (prefers-reduced-motion:reduce){.steam i{animation:none}.word{transition:none}}
+</style></head><body>
+<nav><b>Hazel</b><div class="l"><a href="#dia">El día</a><a href="#menu">Menú</a><a href="#casa">La casa</a><a class="go" href="#llegar">Cómo llegar</a></div></nav>
+<header class="hero" id="hero">
+<div class="fl" data-p="1" style="left:6%;top:16%;width:clamp(120px,15vw,230px)"><img src="img/hazel-croissant.webp" alt=""></div>
+<div class="fl" data-p="1.6" style="left:18%;top:46%;width:clamp(60px,6vw,96px)"><img src="img/hazel-pandebono.webp" alt=""></div>
+<div class="fl" data-p="1.2" style="right:7%;top:24%;width:clamp(110px,13vw,200px)"><img src="img/hazel-torta.webp" alt=""></div>
+<div class="fl" data-p="2" style="right:22%;top:14%;width:clamp(50px,5vw,80px)"><img src="img/hazel-pandebono.webp" alt=""></div>
+<div class="bean fl" data-p="2.4" style="left:6%;top:42%"></div><div class="bean fl" data-p="1.8" style="left:34%;top:20%"></div><div class="bean fl" data-p="2.2" style="right:12%;top:52%"></div>
+<div class="cube fl" data-p="2.6" style="left:24%;top:30%"></div><div class="cube fl" data-p="2" style="right:34%;top:46%"></div>
+<div class="word" id="word" data-cup>Hazel</div>
+</header>
+<div id="cup" aria-hidden="true"><div class="steam"><i></i><i></i><i></i></div><img src="img/hazel-taza.webp" alt=""></div>
+<section id="dia" class="dia"><div><h2>El día<br>empieza aquí</h2><p class="lead">Café de finca santandereana, pan que sale del horno a las 6 y una mesa junto a la ventana para quedarse un rato.</p>
+<ul class="hours"><li><span>Lunes a viernes</span><span>6:00 a. m. – 8:00 p. m.</span></li><li><span>Sábado</span><span>7:00 a. m. – 9:00 p. m.</span></li><li><span>Domingo y festivos</span><span>7:00 a. m. – 2:00 p. m.</span></li></ul></div><div data-cup style="height:300px"></div></section>
+<section id="menu"><div data-cup style="position:absolute;left:4vw;top:40px;width:200px;height:200px"></div><div style="text-align:right"><h2>Para acompañar</h2><p class="lead" style="margin-left:auto">Todo se hace en la casa, todos los días.</p></div>
+<div class="menu">
+<div class="it"><img src="img/hazel-croissant.webp" alt="Croissant"><h3>Croissant de mantequilla</h3><p>Hojaldre de 27 capas</p><b>$7.500</b></div>
+<div class="it"><img src="img/hazel-pandebono.webp" alt="Pandebono"><h3>Pandebono</h3><p>Recién horneado, con queso costeño</p><b>$3.000</b></div>
+<div class="it"><img src="img/hazel-torta.webp" alt="Torta de chocolate"><h3>Torta tres chocolates</h3><p>Con cacao de San Vicente</p><b>$12.000</b></div>
+<div class="it"><img src="img/hazel-taza.webp" alt="Capuchino"><h3>Capuchino</h3><p>Leche espumada y arte latte</p><b>$8.000</b></div>
+</div></section>
+<section id="casa" class="casa"><div class="ph"><img src="img/hazel-torta.webp" alt=""></div><div><h2>La casa</h2><p class="lead">Una casa vieja del barrio que convertimos en cafetería. Las mismas baldosas, las mismas plantas y la misma señora que hace las tortas desde el primer día.</p><div data-cup style="height:160px"></div></div></section>
+<section class="end" id="llegar"><h2>Le guardamos<br>su taza</h2><div class="plate" data-cup data-end></div><p class="addr">Calle 9 # 8-30, barrio La Candelaria · a una cuadra del parque</p><a class="go" href="#llegar">Abrir en Maps</a></section>
+<footer><span>Hazel · Cafetería</span><span>Ejemplo de estilo · AKTHLON</span></footer>
+<script>
+const R=matchMedia('(prefers-reduced-motion:reduce)').matches;
+setTimeout(()=>word.classList.add('fill'),200);
+const cup=document.getElementById('cup'),fls=[...document.querySelectorAll('.fl')];
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function anchors(){return[...document.querySelectorAll('[data-cup]')].map(a=>{const r=a.getBoundingClientRect(),y=r.top+scrollY;const end=a.hasAttribute('data-end');
+ return{x:r.left+r.width/2,y:end?y+r.height*.1:(a.id==='word'?y+r.height*.08:y+r.height/2),end}})}
+let A=anchors();addEventListener('resize',()=>A=anchors());addEventListener('load',()=>A=anchors());
+function f(t){const T=t/1000,s=scrollY,cw=cup.offsetWidth,ch=cup.offsetHeight;
+ // el punto que sigue la taza es el centro de la pantalla, salvo al inicio y al final
+ const focus=s+innerHeight*.5;let i=0;while(i<A.length-2&&focus>A[i+1].y)i++;
+ const a=A[i],b=A[i+1];let k=Math.min(1,Math.max(0,(focus-a.y)/(b.y-a.y)));if(focus<a.y)k=0;
+ const e=k*k*(3-2*k);const x=a.x+(b.x-a.x)*e,y=a.y+(b.y-a.y)*e;
+ const bob=R?0:Math.sin(T*1.6)*6*(1-(b.end?e:0));
+ const spin=Math.sin(e*Math.PI)*-14;
+ cup.style.transform=`translate(${x-cw/2}px,${y-s-ch*.8+bob}px) rotate(${spin}deg)`;
+ fls.forEach(el=>{const p=+el.dataset.p;el.style.transform=`translate(${mx*p*-24}px,${my*p*-18+(R?0:Math.sin(T*1.2+p*3)*8)-s*p*.25}px) rotate(${Math.sin(T+p)*4}deg)`});
+ requestAnimationFrame(f)}
+requestAnimationFrame(f);
+</script></body></html>

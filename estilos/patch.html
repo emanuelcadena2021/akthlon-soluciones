@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estilo Patch · servicio técnico de celulares</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2448ff;--ink:#050505;--card:#101014;--line:#26262e;--skin:#f2c99a}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ink);color:#fff;font:15px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+nav{position:fixed;top:0;left:0;right:0;z-index:9;display:flex;align-items:center;padding:0 3vw;height:62px;border-bottom:1px solid var(--line);background:rgba(5,5,5,.85);backdrop-filter:blur(8px)}
+.logo{font:400 26px "Archivo Black";letter-spacing:-.03em;position:relative}.logo i{position:absolute;left:44px;top:15px;width:14px;height:6px;background:var(--skin);border-radius:3px;transform:rotate(-30deg)}
+.rib{position:absolute;right:calc(3vw + 70px);top:0;background:var(--blue);color:#fff;font:400 11px/1.15 "Archivo Black";text-align:center;padding:12px 10px 20px;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);text-decoration:none;transition:padding .25s}
+.rib:hover{padding-bottom:28px}
+.burger{margin-left:auto;width:30px;display:flex;flex-direction:column;gap:6px;background:none;border:0;cursor:pointer;padding:6px 0}.burger i{height:2px;background:#fff}
+.stage{height:230vh;position:relative}
+.stick{position:sticky;top:0;height:100vh;overflow:hidden}
+.box{position:absolute;inset:62px 0 0 0;border:0 solid var(--blue);transition:none;will-change:inset,border-radius;overflow:hidden;background:var(--ink)}
+.hl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 4vw}
+h1{font:400 clamp(38px,6.4vw,96px)/1.02 "Archivo Black";text-transform:uppercase;letter-spacing:-.01em}
+h1 .b{color:var(--blue)}
+.zap{display:inline-block;color:#ffd21f;transform:rotate(8deg);animation:z 1.6s ease-in-out infinite}@keyframes z{50%{transform:rotate(-6deg) scale(1.12)}}
+.btns{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap;justify-content:center}
+.btns a{min-height:48px;display:inline-flex;align-items:center;padding:0 24px;border-radius:99px;font-weight:800;font-size:14px;text-decoration:none}
+.btns a:first-child{background:#fff;color:#000}.btns a:last-child{border:1.5px solid #fff;color:#fff}
+.band{position:absolute;width:clamp(70px,8vw,120px);height:clamp(30px,3.4vw,50px);background:var(--skin);border-radius:14px;transform:rotate(-24deg);left:16%;top:56%;box-shadow:inset 0 0 0 3px #e0b27f}
+.band:after{content:"";position:absolute;left:30%;right:30%;top:20%;bottom:20%;background:radial-gradient(circle,#c99561 1.5px,transparent 2px) 0 0/8px 8px;border-radius:4px;background-color:#f7d8b3}
+.mascot{position:absolute;right:-1vw;bottom:-6vh;width:clamp(200px,24vw,380px);transform-origin:50% 90%;transition:transform .2s ease-out;will-change:transform}
+.mascot img{width:100%;display:block;filter:drop-shadow(0 20px 30px rgba(36,72,255,.35))}
+.mini{position:absolute;right:4vw;top:15%;width:26px;height:36px;border:2px solid #fff;border-radius:7px;display:grid;place-items:center;font-size:12px}
+.cardtxt{position:absolute;left:6%;top:14%;max-width:46%;opacity:0}
+.cardtxt h2{font:400 clamp(30px,4vw,56px)/1 "Archivo Black";text-transform:uppercase}.cardtxt p{color:#b9bccb;margin-top:14px}
+section{max-width:1180px;margin:0 auto;padding:110px 4vw}
+h2.s{font:400 clamp(34px,4.6vw,66px)/1 "Archivo Black";text-transform:uppercase}h2.s span{color:var(--blue)}
+.sv{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:40px}
+.sv div{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;transition:border-color .2s,transform .2s}.sv div:hover{border-color:var(--blue);transform:translateY(-4px)}
+.sv .ic{font-size:30px}.sv h3{font:800 19px Manrope;margin:12px 0 4px}.sv .p{font:400 22px "Archivo Black";color:var(--blue);margin-top:12px}.sv small{color:#8c8fa0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:40px;counter-reset:s}
+.steps div{border-top:3px solid var(--blue);padding-top:16px;counter-increment:s}.steps div:before{content:counter(s);font:400 40px "Archivo Black";color:var(--blue)}
+.rev{display:flex;gap:12px;overflow-x:auto;margin-top:36px;padding-bottom:8px}
+.rev div{flex:0 0 280px;background:#fff;color:#000;border-radius:20px;padding:20px}.rev b{display:block;margin-top:12px}
+.wa{margin:0 4vw 60px;border-radius:30px;background:var(--blue);padding:70px 6vw;text-align:center}
+.wa a{display:inline-flex;margin-top:22px;background:#fff;color:#000;font-weight:800;padding:16px 28px;border-radius:99px;text-decoration:none}
+footer{padding:0 4vw 30px;color:#6f7282;font-size:12px;display:flex;justify-content:space-between}
+:focus-visible{outline:3px solid #ffd21f;outline-offset:3px}
+@media(max-width:700px){.mascot{width:44vw}.cardtxt{max-width:60%}.rib{right:calc(3vw + 50px)}}
+@media (prefers-reduced-motion:reduce){.zap{animation:none}}
+</style></head><body>
+<nav><span class="logo">patch<i></i></span><a class="rib" href="#wa">COTIZA<br>POR<br>WHATS</a><button class="burger" aria-label="Menú"><i></i><i></i><i></i></button></nav>
+<div class="stage" id="stage"><div class="stick"><div class="box" id="box">
+<div class="hl" id="hl"><h1>Arreglo de<br>celular <span class="zap">⚡</span><br>en tu presencia<br><span class="b">listo<br>en minutos</span></h1>
+<div class="btns"><a href="#wa">Cotiza por WhatsApp ›</a><a href="#sv">Ver servicios</a></div></div>
+<div class="band" aria-hidden="true"></div><div class="mini" aria-hidden="true">☺</div>
+<div class="cardtxt" id="ct"><h2>Tu cel en<br>buenas manos</h2><p>Pantallas, baterías y puertos de carga con repuestos de calidad y 90 días de garantía.</p></div>
+<div class="mascot" id="mas"><img src="img/patch-mascota.webp" alt="Mascota de Patch: un celular azul con curita que saluda"></div>
+</div></div></div>
+<section id="sv"><h2 class="s">Lo que <span>arreglamos</span></h2>
+<div class="sv">
+<div><div class="ic">📱</div><h3>Cambio de pantalla</h3><small>iPhone, Samsung, Xiaomi, Motorola</small><div class="p">desde $120.000</div></div>
+<div><div class="ic">🔋</div><h3>Batería nueva</h3><small>Con prueba de salud antes y después</small><div class="p">desde $80.000</div></div>
+<div><div class="ic">🔌</div><h3>Puerto de carga</h3><small>Si ya no carga o hay que mover el cable</small><div class="p">desde $60.000</div></div>
+<div><div class="ic">💧</div><h3>Daño por agua</h3><small>Limpieza y diagnóstico el mismo día</small><div class="p">desde $70.000</div></div>
+</div></section>
+<section style="padding-top:0"><h2 class="s">Así de <span>fácil</span></h2>
+<div class="steps"><div><h3>Nos escribes</h3><p>Mandas modelo y falla por WhatsApp. Te damos precio en minutos.</p></div><div><h3>Lo arreglamos frente a ti</h3><p>En el local o donde estés, sin dejar el celular días.</p></div><div><h3>Pagas al final</h3><p>Pruebas todo y pagas cuando quedas contento.</p></div></div></section>
+<section style="padding-top:0"><h2 class="s">Dicen los <span>clientes</span></h2>
+<div class="rev" tabindex="0"><div>★★★★★<p>Me cambiaron la pantalla en 25 minutos mientras me tomaba un tinto.</p><b>Laura · Cabecera</b></div><div>★★★★★<p>Pensé que el celular no tenía arreglo después de caerse al agua.</p><b>Andrés · Piedecuesta</b></div><div>★★★★★<p>Buen precio y me explicaron todo lo que hicieron.</p><b>Sofía · Floridablanca</b></div></div></section>
+<div class="wa" id="wa"><h2 class="s">¿Se te cayó?<br>Tranqui</h2><a href="#wa">Cotiza por WhatsApp ›</a></div>
+<footer><span>patch · servicio técnico</span><span>Ejemplo de estilo · AKTHLON</span></footer>
+<script>
+const st=document.getElementById('stage'),box=document.getElementById('box'),mas=document.getElementById('mas'),hl=document.getElementById('hl'),ct=document.getElementById('ct');
+let mx=.5,my=.5,k=0;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight});
+function onS(){const r=st.getBoundingClientRect();k=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
+ const ease=k*k*(3-2*k),ins=ease*Math.min(innerWidth*.08,90);
+ box.style.inset=`${62+ins}px ${ins}px ${ins}px ${ins}px`;box.style.borderRadius=(ease*34)+'px';box.style.borderWidth=(ease*3)+'px';box.style.background=ease>.05?'#0b0c18':'#050505';
+ hl.style.opacity=1-ease*1.4;hl.style.transform=`scale(${1-ease*.2})`;ct.style.opacity=Math.max(0,ease*1.6-.6)}
+addEventListener('scroll',onS,{passive:true});onS();
+function f(){const e=k*k*(3-2*k);const look=(mx-.7)*30,tilt=(my-.5)*-12;
+ const tx=-e*(innerWidth*.22),ty=-e*(innerHeight*.08);
+ mas.style.transform=`translate(${tx}px,${ty}px) perspective(700px) rotateY(${look}deg) rotateX(${tilt}deg) rotate(${(mx-.5)*6}deg) scale(${1+e*.25})`;
+ requestAnimationFrame(f)}
+requestAnimationFrame(f);
+</script></body></html>
