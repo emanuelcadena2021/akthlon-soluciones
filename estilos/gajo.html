@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Estilo Pomo · jugos naturales</title>
+<title>Estilo Gajo · jugos naturales</title>
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fbf3e6;--ink:#1f2a1d;--hill:#1f4a2c;--org:#f26a1b;--mut:#6f6a5c}
@@ -57,7 +57,7 @@ footer{padding:22px 4vw;color:var(--mut);font-size:12px;display:flex;justify-con
 :focus-visible{outline:2px solid var(--org);outline-offset:3px}
 @media (max-width:820px){nav .chip:nth-child(2){display:none}.pd{grid-template-columns:1fr;align-content:center}.pd .ph img{height:42vh}.pd .tx{padding:0 6vw}.huerto,.steps,.plans{grid-template-columns:1fr}.cnt{display:none}}
 </style></head><body>
-<nav><a class="chip" href="#sabores">SABORES</a><a class="chip" href="#huerto">EL HUERTO</a><a class="logo" href="#"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="12" r="8" fill="#f26a1b"/><path d="M10 4c1-3 4-4 6-3-1 3-4 4-6 3z" fill="#2f7d3b"/></svg>POMO<small>jugos del árbol</small></a><div class="r"><a class="chip" href="#planes">MENÚ</a><span class="dot" aria-hidden="true">✿</span></div></nav>
+<nav><a class="chip" href="#sabores">SABORES</a><a class="chip" href="#huerto">EL HUERTO</a><a class="logo" href="#"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="12" r="8" fill="#f26a1b"/><path d="M10 4c1-3 4-4 6-3-1 3-4 4-6 3z" fill="#2f7d3b"/></svg>GAJO<small>jugos del árbol</small></a><div class="r"><a class="chip" href="#planes">MENÚ</a><span class="dot" aria-hidden="true">✿</span></div></nav>
 <div class="wrap" id="sabores"><div class="st">
  <div class="hill" id="hill"><svg viewBox="0 0 1000 1000" aria-hidden="true"><defs><path id="arc" d="M500 500m-440 0a440 440 0 1 1 880 0a440 440 0 1 1-880 0"/></defs><text font-family="Young Serif" font-size="56" fill="#f26a1b" letter-spacing="6"><textPath href="#arc">EL MISMO DÍA · DEL ÁRBOL A LA BOTELLA · SIN AZÚCAR · EL MISMO DÍA · DEL ÁRBOL A LA BOTELLA · SIN AZÚCAR · </textPath></text></svg></div>
  <div class="wheel" id="wheel"></div>
@@ -67,9 +67,9 @@ footer{padding:22px 4vw;color:var(--mut);font-size:12px;display:flex;justify-con
 </div></div>
 <section class="huerto" id="huerto"><div><p class="kick">EL HUERTO</p><h2 class="s">De la finca a su nevera en 24 horas</h2><p>Recogemos la fruta en la mañana, la prensamos en la tarde y la entregamos al día siguiente. Por eso dura 5 días y no seis meses.</p></div>
  <div class="steps"><div><b>6 a. m.</b><p>Cosecha en la finca</p></div><div><b>2 p. m.</b><p>Prensado en frío</p></div><div><b>8 a. m.</b><p>Entrega en su casa</p></div></div></section>
-<section id="planes"><p class="kick">PLANES</p><h2 class="s">Su semana con Pomo</h2>
+<section id="planes"><p class="kick">PLANES</p><h2 class="s">Su semana con Gajo</h2>
  <div class="plans"><article><h3>Prueba</h3><b>$42.000</b><p>6 botellas surtidas, una sola vez.</p><button class="btn">Pedir</button></article><article><h3>Semanal</h3><b>$38.000</b><p>6 botellas cada lunes. Pausa cuando quiera.</p><button class="btn">Suscribirme</button></article><article><h3>Oficina</h3><b>$140.000</b><p>24 botellas para el equipo, cada semana.</p><button class="btn">Cotizar</button></article></div></section>
-<footer><span>Pomo · Jugos del árbol</span><span>Ejemplo de estilo · AKTHLON</span></footer>
+<footer><span>Gajo · Jugos del árbol</span><span>Ejemplo de estilo · AKTHLON</span></footer>
 <div class="pd" id="pd" role="dialog" aria-modal="true" aria-labelledby="pdn"><button class="x" id="x" aria-label="Cerrar">×</button><div class="ph"><img id="pdi" alt=""></div><div class="tx"><p class="kick" style="color:#1f2a1d">JUGO NATURAL · 300 ML</p><h2 id="pdn"></h2><p id="pdd"></p><ul id="pdl"></ul><div class="buy"><b id="pdp"></b><button class="btn">Agregar al pedido</button></div></div></div>
 <script>
 const R=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -79,7 +79,7 @@ const S=[{k:'sandia',n:'Sandía',c:'#ffd9d4',d:'Sandía con un toque de hierbabu
 {k:'uva',n:'Uva',c:'#ead9f4',d:'Uva Isabella del Valle, prensada con cáscara para más sabor.',t:['Sin azúcar','Con cáscara'],p:'$8.500'},
 {k:'maracuya',n:'Maracuyá',c:'#fff0b8',d:'Maracuyá con mango. Ácido, dulce y muy tropical.',t:['Vitamina A','Sin azúcar','Mango'],p:'$7.500'}];
 const wheel=document.getElementById('wheel'),hill=document.getElementById('hill'),nm=document.getElementById('nm');
-const N=S.length,step=26;const B=S.map((s,i)=>{const b=document.createElement('button');b.className='btl';b.setAttribute('aria-label','Ver el jugo de '+s.n);b.innerHTML=`<img src="img/pomo-${s.k}.webp" alt=""><span class="lbl"><small>POMO</small>${s.n}</span>`;b.onclick=()=>open(i,b);wheel.appendChild(b);return b});
+const N=S.length,step=26;const B=S.map((s,i)=>{const b=document.createElement('button');b.className='btl';b.setAttribute('aria-label','Ver el jugo de '+s.n);b.innerHTML=`<img src="img/gajo-${s.k}.webp" alt=""><span class="lbl"><small>GAJO</small>${s.n}</span>`;b.onclick=()=>open(i,b);wheel.appendChild(b);return b});
 let cur=0,tgt=0;const wrap=document.querySelector('.wrap');
 function upd(){const r=wrap.getBoundingClientRect();const p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));tgt=p*(N-1)}
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();tgt=cur=2;
@@ -88,7 +88,7 @@ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd
   const bw=b.offsetWidth,bhh=b.offsetHeight;b.style.transform=`translate(${Math.sin(rad)*Rr - bw/2}px,${-Math.cos(rad)*Rr*.985 - bhh}px) rotate(${a}deg) scale(${sc})`;b.style.zIndex=Math.round(near*10);b.style.opacity=Math.abs(i-cur)>2.6?0:1});
  hill.style.transform=`rotate(${-cur*step*.6}deg)`;nm.textContent=S[Math.round(Math.min(N-1,Math.max(0,cur)))].n;requestAnimationFrame(f)})();
 const pd=document.getElementById('pd');let last=null;
-function open(i,b){const s=S[i];last=b;document.getElementById('pdi').src=`img/pomo-${s.k}.webp`;document.getElementById('pdi').alt='Botella de jugo de '+s.n;document.getElementById('pdn').textContent=s.n;document.getElementById('pdd').textContent=s.d;document.getElementById('pdl').innerHTML=s.t.map(t=>`<li>${t}</li>`).join('');document.getElementById('pdp').textContent=s.p;pd.style.setProperty('--c',s.c);
+function open(i,b){const s=S[i];last=b;document.getElementById('pdi').src=`img/gajo-${s.k}.webp`;document.getElementById('pdi').alt='Botella de jugo de '+s.n;document.getElementById('pdn').textContent=s.n;document.getElementById('pdd').textContent=s.d;document.getElementById('pdl').innerHTML=s.t.map(t=>`<li>${t}</li>`).join('');document.getElementById('pdp').textContent=s.p;pd.style.setProperty('--c',s.c);
  const im=b.querySelector('img'),r=im.getBoundingClientRect();const fl=im.cloneNode();fl.className='fly';fl.style.cssText+=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;document.body.appendChild(fl);
  requestAnimationFrame(()=>{pd.classList.add('on');const t=document.getElementById('pdi').getBoundingClientRect();const h=innerHeight*(innerWidth<820?.42:.72),w=h*r.width/r.height;const tx=innerWidth<820?innerWidth/2-w/2:innerWidth/4-w/2,ty=innerWidth<820?innerHeight*.1:innerHeight*.14;
   fl.style.left=tx+'px';fl.style.top=ty+'px';fl.style.width=w+'px';fl.style.height=h+'px'});

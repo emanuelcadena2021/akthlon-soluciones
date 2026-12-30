@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Estilo Saltmere · agencia de carga</title>
+<title>Estilo Altamar · agencia de carga</title>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,500;112..125,800;112..125,900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{--sea:#071a1d;--deep:#0c2a2e;--foam:#e9f1ee;--mut:#8fa6a3;--org:#ff7a3d;--line:rgba(233,241,238,.14)}
@@ -13,7 +13,7 @@ nav b{font:900 18px Archivo;font-stretch:125%;letter-spacing:.02em}
 nav .lk{margin-left:auto;display:flex;gap:26px}nav .lk a{text-decoration:none;opacity:.8}
 .cta{background:var(--org);color:#1a0b04;text-decoration:none;font:700 13px "IBM Plex Sans";letter-spacing:0;padding:12px 20px;border-radius:4px;display:inline-flex;align-items:center;min-height:44px}
 .hero{position:relative;height:100vh;min-height:640px;overflow:hidden}
-.sea{position:absolute;inset:-4%;background:url(img/saltmere-mar.jpg) center/cover;filter:url(#live) brightness(.9);animation:drift 40s ease-in-out infinite alternate}
+.sea{position:absolute;inset:-4%;background:url(img/altamar-mar.jpg) center/cover;filter:url(#live) brightness(.9);animation:drift 40s ease-in-out infinite alternate}
 @keyframes drift{to{transform:scale(1.08) translate(-2%,1%)}}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,26,29,.45),rgba(7,26,29,0) 30%,rgba(7,26,29,0) 60%,rgba(7,26,29,.9))}
 #foam{position:absolute;inset:0;width:100%;height:100%;z-index:2}
@@ -54,10 +54,10 @@ footer{padding:24px 4vw;color:var(--mut);font-size:12px;display:flex;justify-con
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="live"><feTurbulence id="tb" type="fractalNoise" baseFrequency=".008 .02" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="16"/></filter>
 <symbol id="pl" viewBox="0 0 600 600"><path d="M300 20c14 0 24 24 24 60v150l250 120v42L324 330v150l66 50v32l-90-22-90 22v-32l66-50V330L26 392v-42l250-120V80c0-36 10-60 24-60z" fill="#f3f5f4"/><path d="M300 20c14 0 24 24 24 60v150l250 120v42L324 330" fill="none" stroke="#b9c3c1" stroke-width="3"/><path d="M296 60h8v12h-8z" fill="#20363a"/><ellipse cx="190" cy="300" rx="16" ry="34" fill="#c9d0ce"/><ellipse cx="410" cy="300" rx="16" ry="34" fill="#c9d0ce"/></symbol></svg>
-<nav id="nav"><b>SALTMERE</b><div class="lk"><a href="#servicios">SERVICIOS</a><a href="#cotizar">COTIZAR</a><a href="#rastreo">RASTREO</a><a href="#nosotros">NOSOTROS</a></div><a class="cta" href="#cotizar">Cotizar un envío</a></nav>
+<nav id="nav"><b>ALTAMAR</b><div class="lk"><a href="#servicios">SERVICIOS</a><a href="#cotizar">COTIZAR</a><a href="#rastreo">RASTREO</a><a href="#nosotros">NOSOTROS</a></div><a class="cta" href="#cotizar">Cotizar un envío</a></nav>
 <header class="hero" id="hero">
  <div class="sea" aria-hidden="true"></div>
- <canvas id="foam" aria-label="Saltmere escrito en espuma sobre el mar" role="img"></canvas>
+ <canvas id="foam" aria-label="Altamar escrito en espuma sobre el mar" role="img"></canvas>
  <svg class="shadow" id="sh" aria-hidden="true"><use href="#pl" fill="#000"/></svg>
  <svg class="plane" id="pl1" viewBox="0 0 600 600" aria-hidden="true"><use href="#pl"/></svg>
  <div class="meta"><p>CARGA MARÍTIMA, AÉREA Y TERRESTRE.<br>PUERTA A PUERTA DESDE ASIA, EE. UU. Y EUROPA.</p><p class="hint">PASE EL CURSOR POR EL NOMBRE ↗</p><p>DEL PUERTO DE ORIGEN A LA PUERTA DEL CLIENTE,<br>CON UNA SOLA PERSONA A CARGO.</p></div>
@@ -78,7 +78,7 @@ footer{padding:24px 4vw;color:var(--mut);font-size:12px;display:flex;justify-con
  <div class="route" id="r"><ol><li class="ok">Recogido en origen</li><li class="ok">Zarpó del puerto</li><li class="ok">En tránsito por el Pacífico</li><li>Llegada a Buenaventura</li><li>Entrega en bodega</li></ol></div></section>
 <section id="nosotros"><p class="kick">NOSOTROS</p><h2>Doce años moviendo carga de pequeñas y medianas empresas.</h2><div class="nums"><div><b>12</b><span>años en logística</span></div><div><b>3.400</b><span>contenedores entregados</span></div><div><b>48 h</b><span>respuesta a cada cotización</span></div></div></section>
 <section class="end" id="fin"><h2>Su próxima importación empieza con una llamada.</h2><a class="cta" href="#fin">Hablar con un asesor</a></section>
-<footer><span>Saltmere · Agencia de carga</span><span>Ejemplo de estilo · AKTHLON</span></footer>
+<footer><span>Altamar · Agencia de carga</span><span>Ejemplo de estilo · AKTHLON</span></footer>
 <script>
 const R=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>innerHeight*.8),{passive:true});
@@ -87,8 +87,8 @@ const tb=document.getElementById('tb');let tt=0,fc=0;
 // espuma
 const cv=document.getElementById('foam'),cx=cv.getContext('2d');let P=[],W,H,dpr,mouse={x:-999,y:-999},reveal=R?1:0,t0=performance.now();
 function build(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
- const o=document.createElement('canvas'),oc=o.getContext('2d');o.width=W;o.height=H;let fs=Math.min(W*.19,H*.42);oc.font=`900 expanded ${fs}px Archivo`;const mw=oc.measureText('SALTMERE').width;if(mw>W*.9){fs*=W*.9/mw;oc.font=`900 expanded ${fs}px Archivo`}
- oc.textAlign='center';oc.textBaseline='middle';oc.fillStyle='#fff';oc.fillText('SALTMERE',W/2,H*.48);
+ const o=document.createElement('canvas'),oc=o.getContext('2d');o.width=W;o.height=H;let fs=Math.min(W*.19,H*.42);oc.font=`900 expanded ${fs}px Archivo`;const mw=oc.measureText('ALTAMAR').width;if(mw>W*.9){fs*=W*.9/mw;oc.font=`900 expanded ${fs}px Archivo`}
+ oc.textAlign='center';oc.textBaseline='middle';oc.fillStyle='#fff';oc.fillText('ALTAMAR',W/2,H*.48);
  const d=oc.getImageData(0,0,W,H).data;P=[];const step=W<700?4:5;
  for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step){if(d[(y*W+x)*4+3]>128){const jx=x+(Math.random()-.5)*3,jy=y+(Math.random()-.5)*3;P.push({hx:jx,hy:jy,x:jx,y:jy,vx:0,vy:0,r:Math.random()*1.4+.7,a:Math.random()*.55+.35})}}}
 function frame(now){tt+=.004;if(!R&&(fc++%3===0)){tb.setAttribute('baseFrequency',`${.008+Math.sin(tt)*.002} ${.02+Math.cos(tt*.8)*.004}`)}

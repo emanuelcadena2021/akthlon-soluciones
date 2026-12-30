@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Estilo Solua · lanzamiento inmobiliario</title>
+<title>Estilo Albor · lanzamiento inmobiliario</title>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Pinyon+Script&family=Oswald:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--deep:#0d2b22;--sand:#efe6d6;--sea:#3ec1c9;--ink:#13211c}
@@ -12,7 +12,7 @@ body{background:var(--deep);color:#fff;font:15px/1.6 Inter,system-ui,sans-serif;
 @keyframes up{to{transform:translateY(0)}}
 .hero{position:relative;height:100vh;min-height:600px;overflow:hidden;clip-path:circle(0% at 50% 50%);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1)}
 .hero.open{clip-path:circle(150% at 50% 50%)}
-.ph{position:absolute;inset:-4%;background:url(img/solua.jpg) center 60%/cover;transform:scale(1.08);transition:transform 6s ease-out,filter 1.2s}
+.ph{position:absolute;inset:-4%;background:url(img/albor.jpg) center 60%/cover;transform:scale(1.08);transition:transform 6s ease-out,filter 1.2s}
 .hero.open .ph{transform:scale(1)}
 body.night .ph{filter:brightness(.55) saturate(.6) contrast(1.12)}
 .nightblue{position:absolute;inset:0;background:linear-gradient(180deg,#0b1a4a,#18306e 55%,#0d1d40);mix-blend-mode:multiply;opacity:0;transition:opacity 1.2s;pointer-events:none}body.night .nightblue{opacity:.85}
@@ -67,15 +67,15 @@ footer{padding:22px 6vw;font-size:12px;color:#8fa79d;display:flex;justify-conten
 <div class="intro" id="intro"><div class="o"></div></div>
 <header class="hero" id="hero">
 <div class="ph"></div><div class="nightblue"></div><div class="stars"></div><div class="moon"></div><div class="nightfx"></div><div class="shade"></div>
-<nav><div class="badge">Solua</div><div class="menu"><a href="#res">Elegir una residencia</a><a href="#vis">Agendar visita</a><a href="#vis">Contacto</a></div></nav>
-<div class="tit" id="tit"><h1 data-split>Solua<br>Residencial</h1><span class="sc" data-split>Frente al mar</span></div>
+<nav><div class="badge">Albor</div><div class="menu"><a href="#res">Elegir una residencia</a><a href="#vis">Agendar visita</a><a href="#vis">Contacto</a></div></nav>
+<div class="tit" id="tit"><h1 data-split>Albor<br>Residencial</h1><span class="sc" data-split>Frente al mar</span></div>
 <div class="dn"><span>Sol en la terraza</span><button class="sw" id="sw" aria-label="Cambiar entre día y noche"><span class="d">De día</span><i></i><span class="n">De noche</span></button><span>Luna en la piscina</span></div>
 <div class="side"><span>01</span><i></i><span>Desliza</span></div>
 <button class="hot" style="left:24%;top:72%" data-t="Pérgolas en madera|Cada casa tiene terraza cubierta con buganvilias." aria-label="Ver pérgolas"></button>
 <button class="hot" style="left:46%;top:86%" data-t="Piscina de 40 m|Infinita hacia el mar, con zona para niños." aria-label="Ver piscina"></button>
 <button class="hot" style="left:74%;top:60%" data-t="Casas de 2 pisos|Piedra coralina y ventanales de piso a techo." aria-label="Ver casas"></button>
 <div class="pop" id="pop"></div>
-<div class="foot">Solua Residencial<br>24 residencias frente al mar</div>
+<div class="foot">Albor Residencial<br>24 residencias frente al mar</div>
 </header>
 <section id="res"><div class="kick">Residencias</div><h2>Tres maneras de <em>quedarse</em></h2>
 <div class="ty">
@@ -87,7 +87,7 @@ footer{padding:22px 6vw;font-size:12px;color:#8fa79d;display:flex;justify-conten
 <ul><li><span>Playa</span><b>2 min a pie</b></li><li><span>Aeropuerto</span><b>25 min</b></li><li><span>Centro histórico</span><b>35 min</b></li><li><span>Entrega</span><b>Diciembre 2027</b></li></ul></section>
 <div class="vis" id="vis"><div class="kick" style="color:#1b7d83">Agendar visita</div><h2>Véala <em>en persona</em></h2>
 <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Le escribimos pronto'"><input placeholder="Nombre" aria-label="Nombre" required><input placeholder="WhatsApp" aria-label="WhatsApp" inputmode="tel" required><button>Agendar</button></form></div>
-<footer><span>Solua Residencial</span><span>Ejemplo de estilo · AKTHLON</span></footer>
+<footer><span>Albor Residencial</span><span>Ejemplo de estilo · AKTHLON</span></footer>
 <script>
 const R=matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.querySelectorAll('[data-split]').forEach(el=>{el.setAttribute('aria-label',el.textContent);const parts=el.innerHTML.split(/(<br>)/);el.innerHTML=parts.map(p=>p==='<br>'?p:[...p].map(c=>c===' '?' ':`<span class="ch" aria-hidden="true">${c}</span>`).join('')).join('')});

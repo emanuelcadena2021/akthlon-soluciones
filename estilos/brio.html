@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Estilo ding · agente de WhatsApp</title>
+<title>Estilo brio · agente de WhatsApp</title>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--lime:#c9f31d;--ink:#f4f6ee;--mut:#8b8f84;--line:rgba(255,255,255,.1)}
@@ -55,7 +55,7 @@ footer h3{font-size:clamp(90px,26vw,340px);line-height:.8;font-weight:700;letter
 footer p{color:#555;font-size:12px;margin-top:16px}
 @media(max-width:760px){nav .l{display:none}section,.feat{grid-template-columns:1fr}}
 </style></head><body>
-<nav><b>ding</b><div class="l"><span>Producto</span><span>Soluciones</span><span>Precios</span><span>Clientes</span></div><div class="r"><span>Ingresar</span><span class="w">Hablar con ventas</span></div></nav>
+<nav><b>brio</b><div class="l"><span>Producto</span><span>Soluciones</span><span>Precios</span><span>Clientes</span></div><div class="r"><span>Ingresar</span><span class="w">Hablar con ventas</span></div></nav>
 <header class="hero">
 <svg class="ribbon" viewBox="0 0 1200 600" preserveAspectRatio="none"><defs><filter id="bl"><feGaussianBlur stdDeviation="10"/></filter><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#c9f31d" stop-opacity="0"/><stop offset=".6" stop-color="#d7ff3a"/><stop offset="1" stop-color="#9bd000"/></linearGradient></defs>
 <g stroke="url(#lg)"><path d="M100 520 C420 480 620 360 760 220 S1050 20 1250 -40" stroke-width="90" filter="url(#bl)" opacity=".55"/><path d="M80 540 C430 500 640 380 780 240 S1060 40 1260 -20" stroke-width="2" opacity=".9"/><path d="M60 560 C440 520 660 400 800 260 S1070 60 1270 0" stroke-width="1" opacity=".7"/><path d="M120 500 C410 470 600 340 740 200 S1040 0 1240 -60" stroke-width="1" opacity=".6"/></g></svg>
@@ -63,15 +63,15 @@ footer p{color:#555;font-size:12px;margin-top:16px}
 <h1>Tu mejor vendedor no duerme</h1>
 <p>Agentes de IA que atienden, venden y agendan por WhatsApp, a cualquier hora.</p>
 <div class="cta"><a class="g">Crear mi agente</a><a class="o">Ver demostración</a></div>
-<div class="app"><img class="ph" src="img/ding-hero.jpg" alt=""><h6>Agente de IA</h6><div class="prompt">Crea un agente que agende citas por WhatsApp para mi barbería<div><i></i></div></div></div>
+<div class="app"><img class="ph" src="img/brio-hero.jpg" alt=""><h6>Agente de IA</h6><div class="prompt">Crea un agente que agende citas por WhatsApp para mi barbería<div><i></i></div></div></div>
 </header>
 <section><div class="glow"></div><div><h2>Se encarga de toda la conversación</h2>
 <div class="chips" id="ch"><button aria-pressed="false" data-d="Saluda, responde dudas y explica precios y horarios sin hacer esperar al cliente.">Atiende</button><button aria-pressed="true" data-d="Muestra el producto, revisa el inventario y manda el link de pago.">Vende</button><button aria-pressed="false" data-d="Busca un hueco libre en tu calendario, confirma la cita y la recuerda el día antes.">Agenda</button><button aria-pressed="false" data-d="Escucha las notas de voz y contesta como si las hubiera leído.">Responde audios</button></div>
 <p id="desc">Muestra el producto, revisa el inventario y manda el link de pago.</p></div>
 <div class="phone"><div class="hd"><i>V</i><div>Vera<small>en línea</small></div></div><div class="m u">¿Tienen la chaqueta verde en talla M?</div><div class="m a">Sí, queda la última en M. ¿Te la aparto?</div><div class="m u">¡La quiero! ¿Cómo pago?</div><div class="m p">Pedido apartado<b>Pagar ahora</b></div></div></section>
 <div class="feat"><div><b>24/7</b><p>Responde de noche, en festivos y mientras atiendes en el local.</p></div><div><b>3 s</b><p>Tiempo de respuesta a cada mensaje nuevo.</p></div><div><b>1 clic</b><p>Pasa la conversación a una persona cuando hace falta.</p></div></div>
-<footer><h3 id="fn" aria-label="ding">&nbsp;</h3><p>Marca, textos y cifras de ejemplo · foto creada con IA · recreación de estilo AKTHLON</p></footer>
+<footer><h3 id="fn" aria-label="brio">&nbsp;</h3><p>Marca, textos y cifras de ejemplo · foto creada con IA · recreación de estilo AKTHLON</p></footer>
 <script>{const b=[...document.querySelectorAll('#ch button')],d=document.getElementById('desc');b.forEach(x=>x.onclick=()=>{b.forEach(y=>y.setAttribute('aria-pressed',y===x));d.textContent=x.dataset.d});const fs=[...document.querySelectorAll('.feat div')];const io=new IntersectionObserver(e=>e.forEach(v=>v.target.classList.toggle('on',v.isIntersecting)),{threshold:.7});fs.forEach(f=>io.observe(f));
-let done=0;const io2=new IntersectionObserver(e=>{if(e[0].isIntersecting&&!done){done=1;let i=0;const t='ding',iv=setInterval(()=>{fn.textContent=t.slice(0,++i)+(i<t.length?'|':'');if(i>=t.length)clearInterval(iv)},180)}},{threshold:.4});io2.observe(fn);}
+let done=0;const io2=new IntersectionObserver(e=>{if(e[0].isIntersecting&&!done){done=1;let i=0;const t='brio',iv=setInterval(()=>{fn.textContent=t.slice(0,++i)+(i<t.length?'|':'');if(i>=t.length)clearInterval(iv)},180)}},{threshold:.4});io2.observe(fn);}
 </script>
 </body></html>

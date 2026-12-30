@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Estilo Magma · portafolio de diseñador web</title>
+<title>Estilo Brasa · portafolio de diseñador web</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{--lava:#ff5a14;--hot:#ffb347;--bg:#140904;--ink:#f6ece4;--mut:#bca99b}
@@ -42,7 +42,7 @@ footer{padding:20px 5vw;color:#7d6658;font-size:12px;display:flex;justify-conten
 :focus-visible{outline:2px solid var(--hot);outline-offset:3px}
 @media(max-width:720px){.side{display:none}}
 </style></head><body>
-<nav><b>magma</b><a class="a" href="#hab">Hablemos</a><a class="b" href="#pro">Menú</a></nav>
+<nav><b>brasa</b><a class="a" href="#hab">Hablemos</a><a class="b" href="#pro">Menú</a></nav>
 <div class="stage" id="stage"><div class="stick">
 <div class="scene"><div class="well" id="well"></div></div>
 <div class="glow"></div>
@@ -57,10 +57,10 @@ footer{padding:20px 5vw;color:#7d6658;font-size:12px;display:flex;justify-conten
 <section style="padding-top:0"><div class="kick">Cómo trabajo</div><h2 class="t">Tres <em>temperaturas</em></h2>
 <div class="how"><div><b>Escuchar</b><p>Una llamada de 30 minutos para entender su negocio y a quién le vende.</p></div><div><b>Diseñar</b><p>Una propuesta visual en 5 días, con dos rondas de ajustes.</p></div><div><b>Lanzar</b><p>El sitio publicado, rápido en el celular y listo para medir.</p></div></div></section>
 <div class="talk" id="hab"><h2 class="t">¿Tiene un proyecto <em>al rojo vivo</em>?</h2><a href="#hab">Escríbame</a></div>
-<footer><span>magma · portafolio</span><span>Ejemplo de estilo · AKTHLON</span></footer>
+<footer><span>brasa · portafolio</span><span>Ejemplo de estilo · AKTHLON</span></footer>
 <script>
 const R=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const P=[['capturas/folio.jpg','Folio','Consultoría'],['capturas/ding.jpg','ding','App de chat'],['capturas/laurel.jpg','Laurel','Carpintería'],['capturas/chill.jpg','Chill','Bar con vinilos'],['capturas/nook.jpg','Nook','Arquitectura'],['capturas/arbo.jpg','Arbo','Inmobiliaria'],['capturas/nix.jpg','Nix','Tienda de ropa'],['capturas/ping.jpg','Ping','Rastreo GPS'],['img/solua.jpg','Solua','Residencias'],['img/clap-jardin.jpg','clap','Curso online'],['img/malu-retrato.jpg','Malu Maré','Artista'],['img/voca-2.jpg','Voca','Universidad']];
+const P=[['capturas/plana.jpg','Plana','Consultoría'],['capturas/brio.jpg','brio','App de chat'],['capturas/madero.jpg','Madero','Carpintería'],['capturas/brisa.jpg','Brisa','Bar con vinilos'],['capturas/lote.jpg','Lote','Arquitectura'],['capturas/vela.jpg','Vela','Inmobiliaria'],['capturas/kio.jpg','Kio','Tienda de ropa'],['capturas/zuma.jpg','Zuma','Rastreo GPS'],['img/albor.jpg','Albor','Residencias'],['img/brote-jardin.jpg','brote','Curso online'],['img/liasol-retrato.jpg','Lía Sol','Artista'],['img/aula-2.jpg','Aula','Universidad']];
 grid.innerHTML=P.slice(0,9).map(p=>`<a class="pj" href="#pro"><div class="im" style="background-image:url(${p[0]})"></div><div><b>${p[1]}</b><br><small>${p[2]}</small></div></a>`).join('');
 const well=document.getElementById('well');let RAD,CW,CH,RINGS=6,PER=14,DEP;
 function build(){well.innerHTML='';const m=Math.min(innerWidth,innerHeight);RAD=m*.44;CW=2*Math.PI*RAD/PER*.94;CH=CW*.62;DEP=CH*1.06;

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Estilo Folio · contabilidad</title>
+<title>Estilo Plana · contabilidad</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#04050b;--ink:#e9edff;--mut:#8a91ad;--blue:#3d6bff;--line:rgba(150,170,255,.14)}
@@ -57,7 +57,7 @@ footer h3{font-size:clamp(60px,14vw,180px);font-weight:300;color:transparent;-we
 @media(max-width:760px){nav .l{display:none}.stats,.steps,.plans{grid-template-columns:1fr}.stats div{border-right:0;border-bottom:1px solid var(--line)}.glass{right:5%}}
 @media(prefers-reduced-motion:reduce){canvas{display:none}}
 </style></head><body>
-<nav><b><i></i>Folio</b><div class="l"><a>Servicios</a><a>Cómo funciona</a><a>Planes</a><a>Preguntas</a></div><div class="r"><a class="btn">Área de clientes</a><a class="btn w">Hablar con un contador <span></span></a></div></nav>
+<nav><b><i></i>Plana</b><div class="l"><a>Servicios</a><a>Cómo funciona</a><a>Planes</a><a>Preguntas</a></div><div class="r"><a class="btn">Área de clientes</a><a class="btn w">Hablar con un contador <span></span></a></div></nav>
 <div class="flip"><header class="hero" id="hr"><canvas id="c"></canvas><i class="orb"></i><i class="orb b"></i>
 <span class="float" style="left:9%;top:30%">1.240 × 360</span><span class="float" style="right:12%;top:26%">31</span><span class="float" style="left:14%;bottom:28%">20</span><span class="float" style="right:9%;bottom:34%">4.800 × 6%</span>
 <div class="in"><h1>Contabilidad sin papeleo.<br><em>Tu empresa siempre al día.</em></h1><p>Llevamos impuestos, nómina y facturación electrónica de negocios en Santander, con un contador que conoce tu empresa por su nombre.</p><a class="btn w">Hablar con un contador <span></span></a> <a class="btn">Ver planes</a></div></header></div>
@@ -71,6 +71,6 @@ footer h3{font-size:clamp(60px,14vw,180px);font-weight:300;color:transparent;-we
 <div class="steps"><div class="on"><h5>Elige el plan</h5><p>Cuéntanos qué hace tu empresa y cuánto factura; ves el precio cerrado en minutos.</p></div><div class="on" style="--w:.5"><h5>Envía los documentos</h5><p>Desde el celular mandas la cámara de comercio, la firma y las facturas.</p></div><div><h5>Nos encargamos del resto</h5><p>Impuestos, nómina y balance a tiempo, con tu contador a un mensaje.</p></div></div></section>
 <section><h2>Planes</h2><p class="sub">Precio fijo al mes, sin letra chica.</p>
 <div class="plans"><div class="plan"><small>Emprendedor</small><b>$290.000</b><ul><li>Hasta 30 facturas</li><li>Declaraciones de IVA</li><li>Soporte por WhatsApp</li></ul></div><div class="plan f"><small>Empresa</small><b>$590.000</b><ul><li>Hasta 150 facturas</li><li>Nómina electrónica</li><li>Contador asignado</li></ul></div><div class="plan"><small>Industria</small><b>A medida</b><ul><li>Facturas ilimitadas</li><li>Costos e inventarios</li><li>Revisoría fiscal</li></ul></div></div></section>
-<footer><h3>Folio</h3><p>Texto, cifras y marca de ejemplo · recreación de estilo AKTHLON</p></footer>
+<footer><h3>Plana</h3><p>Texto, cifras y marca de ejemplo · recreación de estilo AKTHLON</p></footer>
 <script>{const c=document.getElementById('c'),x=c.getContext('2d');let w,h,p=[];function rs(){w=c.width=c.offsetWidth;h=c.height=c.offsetHeight;p=Array.from({length:110},()=>({x:w/2+(Math.random()-.5)*w*.5,y:Math.random()*h,s:Math.random()*1.6+.3,v:Math.random()*.3+.05}))}const ro=new ResizeObserver(rs);ro.observe(c);function f(){x.clearRect(0,0,w,h);for(const d of p){d.y-=d.v;if(d.y<0)d.y=h;x.fillStyle='rgba(170,190,255,'+(d.s/2)+')';x.beginPath();x.arc(d.x,d.y,d.s,0,7);x.fill()}requestAnimationFrame(f)}if(!matchMedia('(prefers-reduced-motion: reduce)').matches){f();addEventListener('scroll',()=>{const p=Math.min(1,scrollY/innerHeight);hr.style.transform=`rotateX(${p*80}deg)`;hr.style.opacity=1-p*.9},{passive:true})}}</script>
 </body></html>

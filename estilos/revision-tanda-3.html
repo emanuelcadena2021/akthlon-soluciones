@@ -29,16 +29,16 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw) 40px;color:var(--m
 <footer>Las marcas, precios y fotos de cada ejemplo son de muestra. AKTHLON.</footer>
 <script>{
 const E=[
-['tona','Tona','Una palabra gigante entra detrás de la modelo y un vidrio esmerilado escurre sobre la foto al bajar.',['#efe7dd','#2b2320','#c9a98c','#ffffff'],'Clínicas estéticas, spas, dermatología'],
-['nobrega','Nóbrega','Estatua de la justicia en niebla y grano; el abogado sale de ella entre dos palabras enormes.',['#0a0a0a','#f2efe8','#8a8a8a','#ffffff'],'Abogados, notarías, consultores'],
-['capia','Capiá','Hamburguesa con ingredientes flotando, sello que gira y un menú en papel rasgado que se apila.',['#1c1410','#f5ecdc','#f4b324','#e2412b'],'Hamburgueserías, comidas rápidas, food trucks'],
-['saltmere','Saltmere','Mar vivo con olas que se mueven; el nombre está hecho de espuma que se dispersa con el cursor.',['#0b2a2c','#f2efe8','#ff7a3d','#c79b5b'],'Agencias de carga, logística, transporte'],
-['hook','Hook Studios','Una sala en 3D por la que la cámara avanza al bajar, con proyectos en las paredes.',['#0d0d0d','#f4f1ea','#ffd23f','#3d5afe'],'Agencias de marketing, productoras, estudios'],
-['kairo','Kairo','Un enjambre de cursores de colores arma la página delante de usted, con retrato en luz roja.',['#0a0707','#e3161b','#f4f1ea','#7a0d0f'],'Portafolios de ingenieros, freelancers, tecnología'],
-['uvra','Uvra','Galería con un cuadro dorado; al bajar la cámara entra a la pintura y recorre sus escenas.',['#0b0807','#c9a050','#f6c6d6','#6b3c22'],'Viñedos, licoreras, restaurantes de autor'],
-['pomo','Pomo','Cinco botellas giran sobre una colina al bajar; al tocar una, vuela a su ficha.',['#fbf3e6','#1f4a2c','#f2701d','#2b2b2b'],'Jugos, bebidas, productos naturales'],
-['taveira-sodre','Taveira & Sodré','Fachada con menú de vidrio, carrusel de áreas y secciones que se apilan como hojas.',['#1b1e22','#f4f2ee','#9aa3ad','#c7b08a'],'Firmas de abogados, contadores, inmobiliarias'],
-['kromo','Kromo','Un diafragma de cámara abre la página entre fotos y deja al fotógrafo con su firma roja.',['#ece6db','#141414','#e1261c','#ffffff'],'Fotógrafos, estudios de foto, videógrafos']];
+['nara','Nara','Una palabra gigante entra detrás de la modelo y un vidrio esmerilado escurre sobre la foto al bajar.',['#efe7dd','#2b2320','#c9a98c','#ffffff'],'Clínicas estéticas, spas, dermatología'],
+['arango','Arango','Estatua de la justicia en niebla y grano; el abogado sale de ella entre dos palabras enormes.',['#0a0a0a','#f2efe8','#8a8a8a','#ffffff'],'Abogados, notarías, consultores'],
+['chigui','Chigüi','Hamburguesa con ingredientes flotando, sello que gira y un menú en papel rasgado que se apila.',['#1c1410','#f5ecdc','#f4b324','#e2412b'],'Hamburgueserías, comidas rápidas, food trucks'],
+['altamar','Altamar','Mar vivo con olas que se mueven; el nombre está hecho de espuma que se dispersa con el cursor.',['#0b2a2c','#f2efe8','#ff7a3d','#c79b5b'],'Agencias de carga, logística, transporte'],
+['faro','Faro Studio','Una sala en 3D por la que la cámara avanza al bajar, con proyectos en las paredes.',['#0d0d0d','#f4f1ea','#ffd23f','#3d5afe'],'Agencias de marketing, productoras, estudios'],
+['mateo','Mateo','Un enjambre de cursores de colores arma la página delante de usted, con retrato en luz roja.',['#0a0707','#e3161b','#f4f1ea','#7a0d0f'],'Portafolios de ingenieros, freelancers, tecnología'],
+['lagar','Lagar','Galería con un cuadro dorado; al bajar la cámara entra a la pintura y recorre sus escenas.',['#0b0807','#c9a050','#f6c6d6','#6b3c22'],'Viñedos, licoreras, restaurantes de autor'],
+['gajo','Gajo','Cinco botellas giran sobre una colina al bajar; al tocar una, vuela a su ficha.',['#fbf3e6','#1f4a2c','#f2701d','#2b2b2b'],'Jugos, bebidas, productos naturales'],
+['ocampo-ruiz','Ocampo & Ruiz','Fachada con menú de vidrio, carrusel de áreas y secciones que se apilan como hojas.',['#1b1e22','#f4f2ee','#9aa3ad','#c7b08a'],'Firmas de abogados, contadores, inmobiliarias'],
+['iris','Iris','Un diafragma de cámara abre la página entre fotos y deja al fotógrafo con su firma roja.',['#ece6db','#141414','#e1261c','#ffffff'],'Fotógrafos, estudios de foto, videógrafos']];
 const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 m.innerHTML=E.map(([f,n,d,p,u])=>`<article><a class="thumb" href="${f}.html" target="_blank" rel="noopener" aria-label="Abrir ${esc(n)}"><img src="capturas/${f}.jpg" alt="Vista del estilo ${esc(n)}" loading="lazy" onerror="this.outerHTML='<iframe src=&quot;${f}.html&quot; title=&quot;${esc(n)}&quot; loading=&quot;lazy&quot; tabindex=&quot;-1&quot;></iframe>';fit()"></a><div class="info"><h2>${esc(n)}</h2><p>${esc(d)}</p><div class="sw">${p.map(c=>`<i style="background:${c}"></i>`).join('')}</div><p>Ideal para: ${esc(u)}</p><a class="go" href="${f}.html" target="_blank" rel="noopener">Ver estilo ${esc(n)}</a></div></article>`).join('');
 window.fit=()=>document.querySelectorAll('.thumb').forEach(d=>{const f=d.querySelector('iframe');if(f)f.style.transform='scale('+d.clientWidth/1440+')'});

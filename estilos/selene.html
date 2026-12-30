@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Estilo Luneta · observatorio</title>
+<title>Estilo Selene · observatorio</title>
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#f3f1ec;--ink:#0b0b0b}
@@ -48,7 +48,7 @@ footer{background:#000;color:#9a9a9a;padding:24px 6vw;font-size:11px;display:fle
 @media(max-width:640px){nav .l a:not(.r){display:none}.ev div{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<nav><b>Luneta</b><div class="l"><a href="#ses">Sesiones</a><a href="#cur">Cursos</a><a href="#eve">Eventos</a><a href="#res" class="r">Reservar</a></div></nav>
+<nav><b>Selene</b><div class="l"><a href="#ses">Sesiones</a><a href="#cur">Cursos</a><a href="#eve">Eventos</a><a href="#res" class="r">Reservar</a></div></nav>
 <header class="hero" id="hero"><canvas id="sky" aria-hidden="true"></canvas>
 <div class="t"><div class="big">Bajo las<br>estrellas</div><p>Sesiones de observación con telescopio cada viernes y sábado, desde las 7:00 p. m.</p><a href="#ses">Ver la agenda ›</a></div>
 <div class="hint">Mueva el mouse: la tinta abre la noche</div></header>
@@ -80,12 +80,12 @@ footer{background:#000;color:#9a9a9a;padding:24px 6vw;font-size:11px;display:fle
 
 <div class="res" id="res"><h2>Reserve su<br>noche</h2><p style="margin-top:18px;color:#bbb">Le confirmamos por WhatsApp. Si llueve, cambiamos la fecha sin costo.</p>
 <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Reserva enviada ✓'"><label class="sr" hidden for="n">Nombre</label><input id="n" placeholder="Su nombre" required><label hidden for="s">Sesión</label><select id="s"><option>Luna y planetas</option><option>Cielo profundo</option><option>Sol seguro</option></select><button>Reservar</button></form></div>
-<footer><span>Luneta · Observatorio de montaña</span><span>Ejemplo de estilo · AKTHLON</span></footer>
+<footer><span>Selene · Observatorio de montaña</span><span>Ejemplo de estilo · AKTHLON</span></footer>
 
 <script>
 const R=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cv=document.getElementById('sky'),x=cv.getContext('2d'),hero=document.getElementById('hero');
-const img=new Image();img.src='img/luneta.jpg';
+const img=new Image();img.src='img/selene.jpg';
 let W,H,dpr,inv,fit,blobs=[],trail=[],mx=-999,my=-999;
 function rs(){dpr=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
  if(img.complete&&img.naturalWidth)prep();
