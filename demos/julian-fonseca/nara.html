@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Demo AKTHLON · Julián Fonseca al Concejo · diseño Nara</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,800;1,6..96,900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hero3d.css">
+<style>
+:root{--bg:#f5f7f1;--ink:#16201a;--mut:#5f6b63;--g:#128a3e;--gd:#0b5a28;--r:#d62839;--sand:#dfe7dc;--card:#fff}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:30px;padding:18px 4vw;transition:background .3s}
+nav.solid{background:rgba(245,247,241,.9);backdrop-filter:blur(10px)}
+nav b{font:900 italic 24px "Bodoni Moda",serif;color:var(--g)}nav b i{color:var(--r);font-style:inherit}
+nav .lk{margin:0 auto;display:flex;gap:28px;font-size:14px;font-weight:500}nav .lk a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--g);color:#fff;text-decoration:none;border-radius:99px;padding:8px 8px 8px 20px;font-weight:600;font-size:14px;min-height:44px;border:0;cursor:pointer;font-family:inherit}
+.btn i{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--g);display:grid;place-items:center;font-style:normal}
+.btn.r{background:var(--r)}.btn.r i{color:var(--r)}
+.btn.w{background:#fff;color:var(--ink)}.btn.w i{background:var(--r);color:#fff}
+/* inicio */
+.hero{height:100vh;min-height:660px;background:radial-gradient(120% 80% at 50% 100%,#e7f2e3,var(--bg) 60%)}
+.hero{--h-font:900 italic 1em "Bodoni Moda",serif;--h-tt:none;--h-size:25vw;--h-top:15vh;--h-c:var(--g);--h-shine:#8ff0b0;--h-sc:var(--r);--h-sw:1.5px;--h-c2:var(--r);--h-size2:12vw;--h-bot:7vh;--h-ph:86%;--h-g1:rgba(18,138,62,.38);--h-g2:rgba(214,40,57,.32);--h-sh:rgba(30,50,35,.28);--h-ls:-.02em;--h-size-m:31vw;--h-size2-m:17vw;--h-ph-m:70%}
+.hero .h3d-rb{--rt:58%;--rr:-4deg;--rbg:var(--g);--h-rbfont:600 17px "Hanken Grotesk",sans-serif}
+.tag{position:absolute;z-index:8;left:4vw;top:92px;font-size:clamp(16px,1.5vw,21px);line-height:1.3;max-width:330px;color:#2c3a30;font-weight:500}
+.tag .ch{display:inline-block;background:var(--r);color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:99px;margin-bottom:12px}
+.side{position:absolute;left:4vw;bottom:9vh;z-index:8;max-width:290px}
+.side p{color:var(--mut);font-size:14px;margin:10px 0 18px}
+.side .sec{display:block;margin:14px 0 0;font-weight:600;font-size:14px}
+.tcard{position:absolute;right:3vw;bottom:9vh;z-index:8;background:var(--card);border-radius:18px;padding:12px;display:flex;gap:14px;align-items:center;width:min(330px,36vw);box-shadow:0 20px 50px rgba(30,50,35,.16)}
+.tcard .ph{width:68px;height:68px;border-radius:12px;background:url(img/vereda-fiesta.jpg) 30% 50%/cover;flex:none}
+.tcard small{display:block;color:var(--mut);font-size:12px}.tcard h3{font-size:16px;line-height:1.2;font-weight:600}
+.tcard .dot{width:10px;height:10px;border-radius:50%;background:var(--r);display:inline-block;margin-right:6px;animation:bl 1.4s infinite}@keyframes bl{50%{opacity:.25}}
+section{padding:110px 4vw}
+.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:44px;flex-wrap:wrap}
+.head h2{font-weight:500;font-size:clamp(34px,4.6vw,64px);letter-spacing:-.03em;line-height:1}
+.head h2 em{font:900 italic 1.05em "Bodoni Moda",serif;color:var(--g)}
+.head h2 em.r{color:var(--r)}
+.head p{max-width:420px;color:var(--mut)}
+.band{margin:0 4vw;border-radius:24px;min-height:420px;position:relative;overflow:hidden;color:#fff;display:flex;align-items:center;padding:60px 5vw;background:linear-gradient(110deg,var(--gd),var(--g) 55%,#1fb257)}
+.band:after{content:"";position:absolute;right:-6%;top:-20%;width:46%;aspect-ratio:1;border-radius:50%;background:radial-gradient(var(--r),transparent 68%);opacity:.55}
+.band .fl{position:absolute;right:5vw;top:50%;transform:translateY(-50%) rotate(-8deg);width:min(300px,30vw);aspect-ratio:2/1;border-radius:10px;background:linear-gradient(var(--g) 0 33.3%,#fff 33.3% 66.6%,var(--r) 66.6%);box-shadow:0 30px 60px rgba(0,0,0,.3);z-index:1}
+.band>div{position:relative;max-width:540px;z-index:2}
+.band h2{font-weight:600;font-size:clamp(28px,3.4vw,46px);line-height:1.08;letter-spacing:-.02em;margin-bottom:16px}
+.band p{opacity:.92;margin-bottom:26px}
+.trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.ph3{aspect-ratio:4/5;border-radius:18px;position:relative;overflow:hidden;background:var(--im) center/cover}
+.ph3.cand{background:radial-gradient(70% 60% at 50% 70%,#ff6b78,var(--r) 70%)}
+.ph3.cand img{position:absolute;left:50%;bottom:0;height:96%;transform:translateX(-50%)}
+.glass{position:absolute;inset:-2px;backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);background:rgba(255,255,255,.28);
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60V20c20 0 22 28 34 28S48 14 70 14s20 38 36 38 14-30 32-30 18 22 34 22 16-36 40-36 18 40 34 40 14-26 30-26 22 30 38 30 16-24 30-24 20 18 36 18V60z' fill='%23000'/%3E%3C/svg%3E") top/100% 60px no-repeat,linear-gradient(#000,#000) 0 58px/100% 100% no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60V20c20 0 22 28 34 28S48 14 70 14s20 38 36 38 14-30 32-30 18 22 34 22 16-36 40-36 18 40 34 40 14-26 30-26 22 30 38 30 16-24 30-24 20 18 36 18V60z' fill='%23000'/%3E%3C/svg%3E") top/100% 60px no-repeat,linear-gradient(#000,#000) 0 58px/100% 100% no-repeat;
+ transform:translateY(-60px);transition:transform 2.2s cubic-bezier(.55,.05,.3,1)}
+.in .glass{transform:translateY(102%)}
+.cc h3{font-size:22px;font-weight:600;margin:16px 0 4px}.cc .n{font:900 italic 30px "Bodoni Moda",serif;color:var(--r)}.cc p{color:var(--mut);font-size:15px}
+.quote{text-align:center;padding:120px 6vw;background:#fff}
+.quote blockquote{font:900 italic clamp(34px,5vw,74px)/1.05 "Bodoni Moda",serif;color:var(--g);max-width:1000px;margin:18px auto}
+.quote blockquote:before{content:"“";color:var(--r)}.quote blockquote:after{content:"”";color:var(--r)}
+.quote small{color:var(--mut)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.eje{background:#fff;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--sand);transition:transform .35s,box-shadow .35s}
+.eje:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(18,138,62,.15)}
+.eje .n{font:900 italic 46px/1 "Bodoni Moda",serif;color:var(--g)}.eje:nth-child(even) .n{color:var(--r)}
+.eje h3{font-size:21px;font-weight:600}.eje p{font-size:14.5px;color:var(--mut)}
+.eje details{margin-top:auto;border-top:1px solid var(--sand);padding-top:10px}.eje summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--g)}
+.tk{background:var(--r);color:#fff;overflow:hidden;white-space:nowrap;padding:16px 0;font:900 italic 30px "Bodoni Moda",serif}
+.tk div{display:inline-flex;gap:28px;animation:h3dTk 34s linear infinite}.tk b{font-weight:inherit;color:#ffd3d7}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.team ul{list-style:none;padding:0;margin-top:26px}.team li{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-top:1px solid var(--sand)}
+.team li span{color:var(--mut);text-align:right}
+details.q{border-top:1px solid var(--sand);padding:20px 0}details.q summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between}details.q summary:after{content:"+";font-weight:400;color:var(--r)}
+details.q[open] summary:after{content:"–"}details.q p{color:var(--mut);margin-top:10px;max-width:640px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:#fff;border-radius:22px;padding:30px;border:1px solid var(--sand)}
+form label{font-size:13px;font-weight:600;display:grid;gap:6px}
+form input,form select{font:15px "Hanken Grotesk";padding:12px 14px;border:1.5px solid var(--sand);border-radius:12px;width:100%;min-height:44px;background:var(--bg)}
+form input:focus,form select:focus{outline:2px solid var(--g);border-color:var(--g)}
+.full{grid-column:1/-1}.ck{display:flex!important;gap:10px;align-items:flex-start;font-weight:400!important;color:var(--mut)}.ck input{width:18px;height:18px;min-height:0;flex:none;margin-top:2px}
+.end{text-align:center;padding:130px 4vw 90px;position:relative;overflow:hidden}
+.end h2{font:900 italic clamp(64px,13vw,200px)/.9 "Bodoni Moda",serif;color:var(--g);margin-bottom:30px}.end h2 span{color:var(--r)}
+footer{padding:26px 4vw 30px;color:var(--mut);font-size:12.5px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .fi{display:flex;gap:14px;align-items:center;color:var(--g)}
+:focus-visible{outline:2px solid var(--r);outline-offset:3px}
+@media (max-width:820px){nav .lk{display:none}.tcard{display:none}.trio,.grid3,.team,form{grid-template-columns:1fr}.side{bottom:5vh;max-width:none;right:4vw}.side p{display:none}.band .fl{display:none}.tag{max-width:250px;top:80px}.hero .h3d-rb{--rt:50%}}
+</style></head><body>
+<nav id="nav"><b>Julián <i>Fonseca</i></b><div class="lk"><a href="#historia">Conóceme</a><a href="#plan">Propuestas</a><a href="#agenda">Agenda</a><a href="#dudas">Dudas</a></div><a class="btn r" href="#sumate">Súmate <i>↗</i></a></nav>
+<header class="hero h3d">
+ <div class="h3d-st">
+  <div class="h3d-l h3d-glow" data-d="-200"></div>
+  <div class="h3d-l h3d-w back" data-d="-110" aria-hidden="true"><span>Julián</span></div>
+  <div class="h3d-l" data-d="-60"><div class="h3d-rb" data-tick="✦"></div></div>
+  <div class="h3d-l h3d-floor" data-d="-10"></div>
+  <div class="h3d-l h3d-p" data-d="0"><img data-cand src="img/candidato-1.webp" alt="Persona de muestra creada con IA en el lugar del candidato"></div>
+  <div class="h3d-l h3d-w out" data-d="70" aria-hidden="true"><span>Julián</span></div>
+  <div class="h3d-l h3d-w2" data-d="140" aria-hidden="true"><span>Fonseca</span></div>
+ </div>
+ <p class="tag"><span class="ch">Candidato al Concejo de Piedecuesta</span><br>Una voz de la gente en el Concejo. <span class="bd">Texto de muestra</span></p>
+ <div class="side"><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Julián Fonseca, candidato al Concejo de Piedecuesta</h1><p>Aquí va una presentación corta de Julián, en dos líneas, escrita por él.</p><a class="btn" href="#sumate">Súmate a la campaña <i>↗</i></a><a class="sec" href="#plan">Conoce las propuestas →</a></div>
+ <div class="tcard"><div class="ph" role="img" aria-label="Comunidad reunida"></div><div><small><span class="dot"></span>Próximo encuentro</small><h3>Encuentro en tu barrio</h3><small>Fecha y lugar por definir</small></div></div>
+ <span class="h3d-badge">Foto de muestra creada con IA</span>
+</header>
+<div class="band"><div class="fl" aria-hidden="true"></div><div><h2>Verde, blanco y rojo.<br>Los colores de Piedecuesta.</h2><p>${concejo}</p><a class="btn w" href="#plan">Ver las propuestas <i>↗</i></a></div></div>
+<section id="historia">
+ <div class="head"><h2>De Piedecuesta, <em>para Piedecuesta.</em></h2><p>Historia, municipio y promesa. <span class="bd">Textos de muestra</span></p></div>
+ <div class="trio" id="cards"></div>
+</section>
+<div class="tk" data-tick="✦"></div>
+<section class="quote"><span class="bd">Frase de muestra</span><blockquote id="frase"></blockquote><small>Julián Fonseca</small></section>
+<section id="plan" style="background:#eaf2e6">
+ <div class="head"><h2>Plan de trabajo <em class="r">en el Concejo</em></h2><p>Seis ejes. Cada uno lo llena la campaña con su propuesta real. <span class="bd">Borrador</span></p></div>
+ <div class="grid3" id="ejes"></div>
+</section>
+<section id="agenda"><div class="team"><div class="ph3" style="--im:url(img/vereda-campo.jpg);aspect-ratio:4/3"></div><div><div class="head" style="margin:0"><h2>Agenda <em>de campaña.</em></h2></div><p style="color:var(--mut);margin-top:14px">Recorridos por barrios y veredas. <span class="bd">Ejemplo</span></p><ul id="ag"></ul></div></div></section>
+<section id="dudas" style="max-width:900px;margin:0 auto"><div class="head"><h2>Dudas</h2></div>
+ <details class="q"><summary>¿Qué hace un concejal?</summary><p id="cj"></p></details>
+ <details class="q"><summary>¿Cómo me sumo a la campaña?</summary><p>Llena el formulario de abajo y el equipo te escribe. También puedes escribir por DM en las redes de la campaña.</p></details>
+ <details class="q"><summary>¿Dónde voto?</summary><p>Tu puesto de votación lo consultas con tu cédula en la página oficial de la Registraduría.</p></details>
+</section>
+<section id="sumate"><div class="head"><h2>Súmate <em>a la campaña.</em></h2><p>Déjanos tus datos y te contamos cómo ayudar en tu barrio.</p></div>
+<form data-demo><label>Nombre completo<input required autocomplete="name"></label><label>Celular<input required type="tel" autocomplete="tel"></label>
+<label>Barrio o vereda<input required></label><label>¿Cómo quieres ayudar?<select><option>Voluntariado en mi barrio</option><option>Reunión en mi casa</option><option>Redes sociales</option><option>Testigo electoral</option></select></label>
+<label class="ck full"><input type="checkbox" required>Autorizo el tratamiento de mis datos personales según la Ley 1581 de 2012, para recibir información de la campaña.</label>
+<button class="btn full" style="justify-self:start">Quiero sumarme <i>↗</i></button></form></section>
+<div class="end"><h2>Julián <span>Fonseca</span></h2><a class="btn r" href="#sumate">Súmate a la campaña <i>↗</i></a></div>
+<div class="flag"></div>
+<footer><span class="fi"><span class="escudo">Espacio para el escudo</span>Julián Fonseca · Concejo de Piedecuesta</span><span>Demo de propuesta AKTHLON · textos de muestra · la foto es de una persona creada con IA</span></footer>
+<script src="comun.js"></script>
+<script>
+document.querySelector('.band p').textContent=JF.concejo;
+cj.textContent=JF.concejo;
+frase.textContent=JF.frase;
+const im=['url(img/vereda-campo.jpg)','url(img/vereda-fiesta.jpg)',''];
+cards.innerHTML=JF.cards.map(([t,d],i)=>`<div class="cc"><div class="ph3 rv${i==2?' cand':''}" style="--im:${im[i]}">${i==2?'<img data-cand src="img/candidato-1.webp" alt="">':''}<div class="glass"></div></div><div class="n">0${i+1}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
+ejes.innerHTML=JF.ejes.map(([k,t],i)=>`<article class="eje rv"><div class="n">0${i+1}</div><h3>${t}</h3><p>${JF.ejeTxt(k)}</p><details><summary>Ver detalle</summary><p>${JF.ejeDet}</p></details></article>`).join('');
+ag.innerHTML=JF.agenda.map(([a,b,c])=>`<li><b>${a}</b><span>${b}<br>${c}</span></li>`).join('');
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
+document.querySelectorAll('.ph3.rv').forEach((el,i)=>el.querySelector('.glass').style.transitionDelay=(i%3)*.18+'s');
+</script></body></html>

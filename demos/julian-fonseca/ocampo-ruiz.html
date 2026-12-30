@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Demo AKTHLON · Julián Fonseca al Concejo · diseño Ocampo &amp; Ruiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hero3d.css">
+<style>
+:root{--k:#07150c;--ink:#f2f6f0;--mut:#a9b8ad;--stone:#f1f5ee;--g:#1fae53;--gd:#0d3b1f;--r:#ea3546;--card:rgba(12,32,19,.74)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--k);color:var(--ink);font:16px/1.6 Urbanist,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.mono{font:500 11px "DM Mono",monospace;letter-spacing:.18em;text-transform:uppercase}
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;padding:16px 3vw;gap:20px}
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none}.brand i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:800 14px Urbanist;font-style:normal;color:#fff;background:conic-gradient(var(--g) 0 33%,#fff 0 66%,var(--r) 0);box-shadow:inset 0 0 0 9px var(--k)}
+.brand b{font:700 14px Urbanist;letter-spacing:.14em;line-height:1.1}.brand small{display:block;font:500 9px "DM Mono";letter-spacing:.3em;color:var(--mut)}
+.pill{margin:0 auto;display:flex;gap:4px;background:rgba(12,32,19,.55);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);border-radius:99px;padding:4px}
+.pill a{text-decoration:none;font-size:13px;padding:6px 14px;border-radius:99px;color:#d7e2da}.pill a.on{background:rgba(255,255,255,.16);color:#fff}
+.talk{background:var(--r);color:#fff;text-decoration:none;font-weight:700;font-size:13px;border-radius:99px;padding:10px 18px;display:inline-flex;gap:8px;min-height:44px;align-items:center}
+.hero{height:100vh;min-height:700px;background:radial-gradient(80% 70% at 50% 60%,#14482a,var(--k) 70%)}
+.hero{--h-font:900 1em Urbanist,sans-serif;--h-size:23vw;--h-top:15vh;--h-c:#1fae53;--h-shine:#c9ffd9;--h-sc:rgba(255,255,255,.85);--h-sw:1.5px;--h-c2:#fff;--h-size2:11vw;--h-bot:6vh;--h-ph:84%;--h-g1:rgba(31,174,83,.75);--h-g2:rgba(234,53,70,.7);--h-go:.8;--h-sh:rgba(0,0,0,.6);--h-ls:-.04em;--h-size-m:27vw;--h-size2-m:15vw;--h-ph-m:66%}
+.hero .h3d-rb{--rt:56%;--rr:-6deg;--rbg:var(--r);--h-rbfont:700 16px Urbanist,sans-serif}
+.hero:after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(90deg,rgba(7,21,12,.75),rgba(7,21,12,0) 34%,rgba(7,21,12,0) 66%,rgba(7,21,12,.6)),linear-gradient(transparent 70%,rgba(7,21,12,.85))}
+.hc{position:absolute;z-index:8;left:4vw;top:22vh;max-width:330px}
+.hc .mono{color:#cfe0d4;margin-bottom:14px}
+.hc h1{font:800 clamp(30px,3vw,46px)/1 Urbanist;letter-spacing:-.02em;text-transform:uppercase}
+.hc h1 span{color:var(--g)}
+.hc p{color:#d0dcd3;font-size:15px;margin:14px 0 20px}
+.btns{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.b1,.b2{text-decoration:none;font-weight:700;font-size:14px;border-radius:99px;padding:12px 20px;min-height:44px;display:inline-flex;align-items:center}
+.b1{background:var(--g);color:#fff}.b2{border:1px solid rgba(255,255,255,.5)}
+.area{position:absolute;z-index:8;right:4vw;top:24vh;width:min(300px,28vw)}
+.area h3{font-size:22px;font-weight:700;margin:6px 0}
+.area p{font-size:14.5px;color:#e3ece5;min-height:92px;transition:opacity .4s}
+.ctl{display:flex;align-items:center;gap:12px;margin-top:12px;font:500 12px "DM Mono"}
+.ctl button{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.3)}
+.ctl .tr{flex:1;height:2px;background:rgba(255,255,255,.2);position:relative}.ctl .tr i{position:absolute;left:0;top:0;bottom:0;background:var(--r);width:0;transition:width .4s}
+.chips{position:absolute;z-index:8;left:4vw;bottom:7vh;display:flex;flex-wrap:wrap;gap:8px;max-width:520px}
+.chips button{all:unset;cursor:pointer;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:7px 14px;font-size:13px;transition:background .3s,color .3s;background:rgba(7,21,12,.4)}
+.chips button[aria-pressed=true]{background:#fff;color:var(--k);border-color:#fff}
+.partner{position:absolute;z-index:8;right:4vw;bottom:7vh;display:flex;gap:14px;align-items:center;background:var(--card);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px;width:min(300px,30vw)}
+.partner b{font-weight:700;font-size:15px}.partner .mono{display:block;color:var(--mut);font-size:9px;margin-top:3px}
+.stack{position:relative}
+.sheet{position:sticky;top:0;min-height:100vh;padding:120px 4vw 80px;border-radius:28px 28px 0 0;box-shadow:0 -30px 60px rgba(0,0,0,.35)}
+.sheet.l{background:var(--stone);color:var(--k)}.sheet.d{background:#0c2214}.sheet.g{background:linear-gradient(135deg,var(--g),#0f7a37);color:#fff}.sheet.rr{background:var(--r);color:#fff}
+.sheet .mono{color:#6f8476;margin-bottom:16px}.sheet.d .mono,.sheet.g .mono,.sheet.rr .mono{color:rgba(255,255,255,.7)}
+.sheet h2{font:800 clamp(36px,4.6vw,72px)/1 Urbanist;letter-spacing:-.02em;max-width:950px}
+.sheet h2 span{color:#7d9183}.sheet.l h2 span{color:var(--g)}.sheet.d h2 span{color:var(--r)}.sheet.g h2 span,.sheet.rr h2 span{color:rgba(255,255,255,.7)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+.cards article{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(7,21,12,.08)}
+.cards .im{aspect-ratio:4/3;background:var(--im) center/cover;position:relative}
+.cards .im.cand{background:radial-gradient(70% 70% at 50% 75%,#3cd174,var(--g) 70%)}.cards .im.cand img{position:absolute;left:50%;bottom:0;height:100%;transform:translateX(-50%)}
+.cards .t{padding:20px}.cards b{font:500 12px "DM Mono";color:var(--r)}.cards h3{font-size:24px;font-weight:800;margin:4px 0}.cards p{color:#4a5a4f;font-size:15px}
+.ag{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#24432f;margin-top:46px;border:1px solid #24432f}
+.ag article{background:#0c2214;padding:28px 24px;min-height:220px;display:flex;flex-direction:column;transition:background .35s}
+.ag article:hover{background:#123520}
+.ag b{font:500 12px "DM Mono";color:var(--g)}.ag h3{font-size:24px;font-weight:800;margin:auto 0 6px}.ag p{color:var(--mut);font-size:14px}
+.ag details{margin-top:10px}.ag summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--r)}
+blockquote{font:800 clamp(34px,5vw,80px)/1 Urbanist;letter-spacing:-.03em;max-width:1100px;margin-top:20px}
+blockquote:before{content:"“";color:#fff;opacity:.5}
+.how{list-style:none;padding:0;margin-top:40px;counter-reset:s}
+.how li{display:grid;grid-template-columns:90px 1fr 1fr;gap:30px;padding:24px 0;border-top:1px solid #cbd7cd;counter-increment:s;align-items:baseline}
+.how li:before{content:"0" counter(s);font:500 13px "DM Mono";color:var(--r)}
+.how h3{font-size:22px;font-weight:800}.how p{color:#4a5a4f}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:6vw;margin-top:40px}
+form{display:grid;gap:12px}
+input,select{font:16px Urbanist;padding:14px;border:1px solid #cbd7cd;border-radius:10px;background:#fff;color:var(--k);min-height:44px;width:100%}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#4a5a4f}.ck input{width:18px;height:18px;min-height:0;flex:none;margin-top:2px}
+.send{background:var(--r);color:#fff;border:0;border-radius:99px;padding:14px 24px;font:700 15px Urbanist;cursor:pointer;justify-self:start;min-height:44px}
+footer{padding:22px 4vw;color:#5d7064;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:var(--stone);position:relative;z-index:2}
+footer .fi{display:flex;gap:12px;align-items:center;color:var(--gd)}
+:focus-visible{outline:2px solid var(--r);outline-offset:3px}
+@media (max-width:900px){.pill{display:none}.area,.partner{display:none}.cards,.ag,.contact{grid-template-columns:1fr}.how li{grid-template-columns:50px 1fr}.how li p{grid-column:2}
+.hc{top:auto;bottom:5vh;max-width:none;right:4vw}.hc p{display:none}.hc h1{font-size:28px}.btns{flex-direction:row;flex-wrap:wrap}.chips{display:none}.hero .h3d-rb{--rt:46%}}
+</style></head><body>
+<nav><a class="brand" href="#"><i>JF</i><b>JULIÁN FONSECA<small>CONCEJO · PIEDECUESTA</small></b></a><div class="pill"><a class="on" href="#">Inicio</a><a href="#conoce">Conóceme</a><a href="#plan">Propuestas</a><a href="#agenda">Agenda</a><a href="#sumate">Súmate</a></div><a class="talk" href="#sumate">Súmate →</a></nav>
+<header class="hero h3d">
+ <div class="h3d-st">
+  <div class="h3d-l h3d-glow" data-d="-200"></div>
+  <div class="h3d-l h3d-w back" data-d="-110" aria-hidden="true"><span>Julián</span></div>
+  <div class="h3d-l" data-d="-55"><div class="h3d-rb" data-tick="●"></div></div>
+  <div class="h3d-l h3d-floor" data-d="-10"></div>
+  <div class="h3d-l h3d-p" data-d="0"><img data-cand src="img/candidato-1.webp" alt="Persona de muestra creada con IA en el lugar del candidato"></div>
+  <div class="h3d-l h3d-w out" data-d="70" aria-hidden="true"><span>Julián</span></div>
+  <div class="h3d-l h3d-w2" data-d="140" aria-hidden="true"><span>Fonseca</span></div>
+ </div>
+ <div class="hc"><p class="mono">Candidato al Concejo de Piedecuesta</p><h1>Piedecuesta con <span>voz en el Concejo.</span></h1><p>Aquí va una presentación corta de Julián, en dos líneas. <span class="bd">Muestra</span></p>
+ <div class="btns"><a class="b1" href="#sumate">Súmate a la campaña</a><a class="b2" href="#plan">Conoce las propuestas</a></div></div>
+ <div class="area" aria-live="polite"><p class="mono" style="color:var(--g)">Propuesta por tema</p><h3 id="at"></h3><p id="ad"></p><div class="ctl"><button id="pv" aria-label="Tema anterior">‹</button><span id="an">01</span><span class="tr"><i id="ab"></i></span><span>06</span><button id="nx" aria-label="Tema siguiente">›</button></div></div>
+ <div class="chips" id="chips"></div>
+ <div class="partner"><span class="escudo" style="--es:46px;color:#fff">Escudo</span><div><b>Concejo de Piedecuesta</b><span class="mono">Verde · blanco · rojo</span></div></div>
+ <span class="h3d-badge" style="z-index:9">Foto de muestra creada con IA</span>
+</header>
+<div class="stack">
+ <section class="sheet l" id="conoce"><p class="mono">Conóceme <span class="bd">Textos de muestra</span></p><h2>Historia, municipio <span>y promesa.</span></h2>
+  <div class="cards" id="cards"></div></section>
+ <section class="sheet g"><p class="mono">En sus palabras <span class="bd">Frase de muestra</span></p><blockquote id="frase"></blockquote><p style="margin-top:20px;font-weight:600">Julián Fonseca</p></section>
+ <section class="sheet d" id="plan"><p class="mono">Plan de trabajo en el Concejo <span class="bd">Borrador</span></p><h2>Seis ejes, <span>una sola voz.</span></h2>
+  <div class="ag" id="ag"></div></section>
+ <section class="sheet l" id="agenda"><p class="mono">Agenda <span class="bd">Ejemplo</span></p><h2>Barrio por barrio, <span>vereda por vereda.</span></h2>
+  <ol class="how" id="how"></ol>
+  <p style="margin-top:30px;color:#4a5a4f;max-width:640px"><b>¿Qué hace un concejal?</b> <span id="cj"></span></p></section>
+ <section class="sheet rr" id="sumate"><p class="mono">Súmate</p><h2>Esto se hace entre todos. <span>Te escribimos hoy.</span></h2>
+  <div class="contact"><div><p style="font-size:18px;opacity:.92">Voluntariado, reuniones en tu casa, redes sociales o testigo electoral. Escoge cómo quieres ayudar.</p></div>
+   <form data-demo><input placeholder="Nombre completo" aria-label="Nombre completo" required><input placeholder="Celular" aria-label="Celular" type="tel" required><input placeholder="Barrio o vereda" aria-label="Barrio o vereda" required><select aria-label="Cómo quieres ayudar"><option>Voluntariado en mi barrio</option><option>Reunión en mi casa</option><option>Redes sociales</option><option>Testigo electoral</option></select>
+   <label class="ck" style="color:#fff"><input type="checkbox" required>Autorizo el tratamiento de mis datos personales según la Ley 1581 de 2012, para recibir información de la campaña.</label><button class="send" style="background:#fff;color:var(--r)">Quiero sumarme</button></form></div></section>
+</div>
+<div class="flag" style="position:relative;z-index:2"></div>
+<footer><span class="fi"><span class="escudo" style="--es:40px">Escudo</span>Julián Fonseca · Concejo de Piedecuesta</span><span>Demo de propuesta AKTHLON · textos de muestra · la foto es de una persona creada con IA</span></footer>
+<script src="comun.js"></script>
+<script>
+frase.textContent=JF.frase;cj.textContent=JF.concejo;
+const im=['url(img/vereda-campo.jpg)','url(img/vereda-fiesta.jpg)',''];
+cards.innerHTML=JF.cards.map(([t,d],i)=>`<article class="rv"><div class="im${i==2?' cand':''}" style="--im:${im[i]}">${i==2?'<img data-cand src="img/candidato-1.webp" alt="">':''}</div><div class="t"><b>0${i+1}</b><h3>${t}</h3><p>${d}</p></div></article>`).join('');
+ag.innerHTML=JF.ejes.map(([k,t],i)=>`<article><b>0${i+1}</b><h3>${t}</h3><p>${JF.ejeTxt(k)}</p><details><summary>Ver detalle</summary><p>${JF.ejeDet}</p></details></article>`).join('');
+how.innerHTML=JF.agenda.map(([a,b,c])=>`<li><h3>${a}</h3><p>${b} · ${c}</p></li>`).join('');
+const A=JF.ejes;let i=0,timer;
+A.forEach(([k],n)=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>go(n);chips.appendChild(b)});
+function go(n){i=(n+A.length)%A.length;ad.style.opacity=0;setTimeout(()=>{at.textContent=A[i][1];ad.textContent=JF.ejeTxt(A[i][0]);ad.style.opacity=1},200);an.textContent='0'+(i+1);ab.style.width=((i+1)/A.length*100)+'%';
+ chips.querySelectorAll('button').forEach((b,m)=>b.setAttribute('aria-pressed',m===i));clearTimeout(timer);timer=setTimeout(()=>go(i+1),6000)}
+pv.onclick=()=>go(i-1);nx.onclick=()=>go(i+1);go(0);
+const pills=[...document.querySelectorAll('.pill a')];addEventListener('scroll',()=>{const y=scrollY+innerHeight/2;let on=0;pills.forEach((a,n)=>{const h=a.getAttribute('href');if(h.length>1){const s=document.querySelector(h);if(s&&s.offsetTop<y)on=n}});pills.forEach((a,n)=>a.classList.toggle('on',n===on))},{passive:true});
+</script></body></html>
