@@ -22,7 +22,7 @@ window.JF={
  window.JF.tick=(el,list,sep)=>{let h='';for(let k=0;k<2;k++)list.forEach(t=>h+=`<span>${t}</span><b>${sep||'✦'}</b>`);el.innerHTML='<div>'+h+'</div>'};
  document.addEventListener('DOMContentLoaded',()=>{
   const bar=document.createElement('div');bar.className='demo-bar';bar.setAttribute('role','note');
-  bar.innerHTML=`<span><b>Demo de propuesta AKTHLON</b> · no es la página oficial del candidato · textos de muestra · foto creada con IA</span>
+  bar.innerHTML=`<span class="lg"><b>Demo de propuesta AKTHLON</b> · no es la página oficial del candidato · textos de muestra · foto creada con IA</span><span class="sh"><b>Demo AKTHLON</b> · no es la página oficial</span>
   <span class="sw" aria-label="Foto de muestra"><button data-f="1">Foto 1</button><button data-f="2">Foto 2</button></span>
   <span>${PAGES.map(([f,n])=>`<a href="${f}"${f===here?' aria-current="page"':''}>${n}</a>`).join(' · ')}</span>`;
   document.body.appendChild(bar);
