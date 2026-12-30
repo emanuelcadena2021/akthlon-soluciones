@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estilo Celeste · plataforma de IA</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1b3d;--blue:#2f5bea;--w:#fff;--mut:#4d5a7a}
+*{box-sizing:border-box;margin:0}
+body{background:#0f1b3d;color:var(--ink);font:15px/1.5 "IBM Plex Sans",sans-serif;overflow-x:clip}
+.hero{position:relative;height:100vh;min-height:620px;overflow:hidden;display:grid;place-items:center}
+canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+nav{position:absolute;top:18px;left:3vw;right:3vw;display:flex;align-items:center;z-index:3}
+nav .lg{background:#fff;padding:8px 14px;font:400 22px "Instrument Serif";display:flex;gap:6px;align-items:center}
+nav .lg:before{content:"";width:16px;height:12px;background:var(--blue);clip-path:polygon(0 100%,0 30%,25% 60%,50% 0,75% 60%,100% 30%,100% 100%)}
+nav .l{margin-left:auto;display:flex;background:#fff;font-size:13px;font-weight:500}
+nav .l a{padding:10px 14px}nav .l a.in{border-left:1px solid #dde3f2;font-weight:600}nav .l a.go{background:var(--blue);color:#fff}
+.c{position:relative;z-index:2;text-align:center;padding:0 4vw;width:min(760px,100%)}
+h1{font:400 clamp(56px,8vw,112px)/1 "Instrument Serif";color:var(--ink);letter-spacing:-.01em;text-shadow:0 2px 30px rgba(255,255,255,.6)}
+.c p{max-width:520px;margin:16px auto 26px;color:var(--ink);font-weight:500;text-shadow:0 1px 10px #fff}
+.box{background:#fff;text-align:left;box-shadow:0 20px 60px rgba(15,27,61,.25)}
+.box .in{padding:16px 18px;min-height:76px;color:#7a86a5}.box .in span{color:var(--ink)}
+.box .in i{display:inline-block;width:2px;height:18px;background:var(--blue);vertical-align:-3px;animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.box .bar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid #eef1f8;font-size:12px;color:var(--mut)}
+.box .bar .w{border:1px solid #dde3f2;padding:4px 10px}.box .bar .m{margin-left:auto}
+.box .bar .s{width:30px;height:30px;background:#eef1f8;display:grid;place-items:center}
+.sug{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.sug button{background:#fff;border:0;padding:8px 12px;font:500 12px "IBM Plex Sans";color:var(--ink);cursor:pointer;box-shadow:0 2px 0 #c5cfea}
+.sug button:hover{background:var(--blue);color:#fff}
+.feat{background:#f4f6fc;padding:100px 5vw;display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.feat div{background:#fff;padding:30px}.feat h3{font:400 32px "Instrument Serif";margin-bottom:8px}.feat p{color:var(--mut)}
+.feat small{color:var(--blue);font-weight:600}
+.big{background:#fff;padding:100px 5vw;text-align:center}
+.big h2{font:400 clamp(44px,6vw,86px)/1 "Instrument Serif";max-width:900px;margin:0 auto}
+.big a{display:inline-block;margin-top:30px;background:var(--blue);color:#fff;padding:14px 24px;text-decoration:none;font-weight:600}
+footer{background:var(--ink);color:#a7b3d6;padding:40px 5vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;font-size:13px}
+@media(max-width:760px){nav .l a:not(.go){display:none}.feat{grid-template-columns:1fr}}
+</style></head><body>
+<section class="hero"><canvas id="cv" aria-hidden="true"></canvas>
+<nav><span class="lg">celeste</span><span class="l"><a>Producto</a><a>Seguridad</a><a>Precios</a><a class="in">Ingresar</a><a class="go">Prueba gratis</a></span></nav>
+<div class="c"><h1>Pregunta sin miedo.</h1><p>Celeste redacta, resume y analiza tus documentos, correos y hojas de cálculo. Solo escribe lo que necesitas.</p>
+<div class="box"><div class="in"><span id="ty"></span><i></i></div><div class="bar"><span>＋</span><span class="w">Buscar en la web</span><span class="m">Celeste 3 · Rápido ⌄</span><span class="s">↑</span></div></div>
+<div class="sug" id="sg"></div></div></section>
+<section class="feat"><div><small>Documentos</small><h3>Lee por ti</h3><p>Sube un contrato o un informe y pregunta lo que necesites saber.</p></div><div><small>Correo</small><h3>Responde rápido</h3><p>Borradores en tu tono, listos para revisar y enviar.</p></div><div><small>Datos</small><h3>Saca cuentas</h3><p>Totales, tendencias y gráficos a partir de tus hojas.</p></div></section>
+<section class="big"><h2>Tu equipo trabaja igual, solo que con más tiempo libre.</h2><a href="#">Empieza gratis</a></section>
+<footer><span>celeste · ejemplo de plataforma</span><span>Escríbenos por DM</span></footer>
+<script>
+const P=['Resume el acta de la reunión de ayer','Escribe un correo para cobrar una factura','Compara estas dos cotizaciones','Planea mi semana con estos pendientes'];
+sg.innerHTML=P.map(p=>`<button>${p.split(' ').slice(0,3).join(' ')}</button>`).join('');
+let pi=0,ci=0,del=false;(function type(){const s=P[pi];ty.textContent=s.slice(0,ci);if(!del&&ci<s.length)ci++;else if(!del){del=true;return setTimeout(type,1600)}else if(ci>0)ci--;else{del=false;pi=(pi+1)%P.length}setTimeout(type,del?25:55)})();
+sg.onclick=e=>{const b=e.target.closest('button');if(b){pi=[...sg.children].indexOf(b);ci=0;del=false}};
+// pixel art: muestrea la foto, dithering ordenado y paleta azul
+const img=new Image();img.src='img/celeste-lago.jpg';const ctx=cv.getContext('2d'),off=document.createElement('canvas'),oc=off.getContext('2d',{willReadFrequently:true});
+const pal=[[14,26,64],[30,52,120],[47,91,234],[94,138,240],[154,186,248],[208,224,252],[248,250,255]];
+const B=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];let px=4,t=0;
+function size(){const W=innerWidth,H=cv.parentElement.offsetHeight;px=W<700?3:4;cv.width=Math.ceil(W/px);cv.height=Math.ceil(H/px);off.width=cv.width;off.height=cv.height}
+function frame(){if(!img.complete)return requestAnimationFrame(frame);t+=.0006;const w=off.width,h=off.height,ir=img.width/img.height,cr=w/h,z=1.12+Math.sin(t*3)*.03;
+let dw=w*z,dh=dw/ir;if(dh<h*z){dh=h*z;dw=dh*ir}oc.drawImage(img,(w-dw)/2+Math.sin(t*5)*w*.02,(h-dh)/2,dw,dh);
+const d=oc.getImageData(0,0,w,h),a=d.data;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4,l=(a[i]*.3+a[i+1]*.55+a[i+2]*.15)/255,th=(B[y&3][x&3]/16-.5)*.18;
+let k=Math.round(Math.min(1,Math.max(0,l+th))*(pal.length-1));const c=pal[k];a[i]=c[0];a[i+1]=c[1];a[i+2]=c[2]}ctx.putImageData(d,0,0);requestAnimationFrame(frame)}
+addEventListener('resize',size);size();img.onload=frame;if(img.complete)frame();
+</script></body></html>

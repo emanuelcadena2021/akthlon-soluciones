@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estilo Andamio · casa de software</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d1117;--mut:#5d6672;--line:#d9dee5;--acc:#ff5a1f;--soft:#f3f5f8}
+*{box-sizing:border-box;margin:0}
+body{background:#fff;color:var(--ink);font:16px/1.55 Manrope,sans-serif;overflow-x:clip}
+nav{display:flex;align-items:center;gap:26px;padding:18px 4vw;font-size:14px;font-weight:500}
+nav b{font-weight:800;font-size:20px;display:flex;gap:8px;align-items:center}
+nav b:before{content:"";width:18px;height:18px;border:3px solid var(--acc);transform:rotate(45deg)}
+nav .r{margin-left:auto;background:var(--ink);color:#fff;padding:9px 16px;border-radius:99px}
+.top{text-align:center;padding:50px 4vw 30px}
+.top small{color:var(--acc);font-weight:700}
+h1{font-size:clamp(40px,6.4vw,88px);line-height:1;letter-spacing:-.035em;font-weight:800;max-width:1000px;margin:14px auto}
+.top p{color:var(--mut);max-width:520px;margin:0 auto}
+.pin{height:300vh}
+.stage{position:sticky;top:0;height:100vh;display:grid;place-items:center;perspective:1600px;overflow:hidden}
+.sc{position:relative;width:min(88vw,1200px);height:min(70vh,640px);transform-style:preserve-3d;will-change:transform}
+.pl{position:absolute;inset:0;border-radius:28px;transform-style:preserve-3d}
+.pl.ln{border:2px solid var(--ink);background:rgba(255,255,255,.6);opacity:0}
+.pl.ln:after{content:"";position:absolute;inset:14px;border:1px dashed #9aa4b1;border-radius:18px}
+.pl.mid{overflow:hidden;background:#ddd}
+.pl.mid img{width:100%;height:100%;object-fit:cover;display:block}
+.lab{position:absolute;font-size:13px;font-weight:700;background:#fff;border:1.5px solid var(--ink);border-radius:99px;padding:6px 12px;opacity:0;white-space:nowrap}
+.cap{position:absolute;bottom:6vh;left:50%;transform:translateX(-50%);font-weight:700;font-size:15px;color:var(--mut);opacity:0}
+.svc{padding:100px 4vw;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.s{border:1px solid var(--line);border-radius:22px;padding:28px;background:var(--soft)}
+.s h3{font-size:24px;letter-spacing:-.02em;margin:40px 0 8px}.s p{color:var(--mut);font-size:15px}
+.s i{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#fff;border:1px solid var(--line);font-style:normal;font-weight:800;color:var(--acc)}
+.nums{display:flex;justify-content:space-around;padding:30px 4vw 100px;text-align:center;flex-wrap:wrap;gap:20px}
+.nums b{display:block;font-size:clamp(48px,6vw,80px);font-weight:800;letter-spacing:-.04em}.nums small{color:var(--mut)}
+.cta{margin:0 4vw 60px;background:var(--ink);color:#fff;border-radius:28px;padding:70px 6vw;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.cta h2{font-size:clamp(32px,4vw,56px);letter-spacing:-.03em;line-height:1;max-width:600px}
+.cta a{background:var(--acc);color:#fff;padding:16px 26px;border-radius:99px;text-decoration:none;font-weight:700}
+@media(max-width:760px){.svc{grid-template-columns:1fr}nav a{display:none}}
+</style></head><body>
+<nav><b>Andamio</b><a>Servicios</a><a>Casos</a><a>Equipo</a><a class="r">Agenda una llamada</a></nav>
+<header class="top"><small>Software a la medida para operaciones reales</small><h1>Construimos el sistema que sostiene tu negocio</h1><p>Inventarios, despachos, cobros y reportes en una sola herramienta, hecha para la forma en que ya trabajas.</p></header>
+<section class="pin" id="pin"><div class="stage"><div class="sc" id="sc">
+<div class="pl ln" id="a"></div><div class="pl mid" id="m"><img src="img/andamio-bodega.jpg" alt="Operario de bodega con tableta"></div><div class="pl ln" id="b"></div>
+<span class="lab" id="l1" style="right:-20px;top:-30px">Interfaz</span><span class="lab" id="l2" style="left:-20px;top:45%">Tu operación</span><span class="lab" id="l3" style="right:10%;bottom:-40px">Datos y servidores</span>
+</div><p class="cap" id="cap">Tres capas, un mismo sistema</p></div></section>
+<section class="svc"><div class="s"><i>1</i><h3>Diagnóstico</h3><p>Pasamos una semana en tu bodega o tu oficina para ver cómo se trabaja de verdad.</p></div>
+<div class="s"><i>2</i><h3>Construcción</h3><p>Entregas cada dos semanas que tu equipo prueba desde el primer mes.</p></div>
+<div class="s"><i>3</i><h3>Soporte</h3><p>Acompañamiento y mejoras con un equipo que ya conoce tu sistema.</p></div></section>
+<div class="nums"><div><b>42</b><small>sistemas en producción</small></div><div><b>9</b><small>años construyendo</small></div><div><b>99,9 %</b><small>tiempo en línea</small></div></div>
+<section class="cta"><h2>Cuéntanos qué te hace perder tiempo hoy</h2><a href="#">Agenda una llamada</a></section>
+<script>
+const ease=t=>1-Math.pow(1-t,3),cl=v=>Math.min(1,Math.max(0,v));
+function run(){const r=pin.getBoundingClientRect(),pr=cl(-r.top/(pin.offsetHeight-innerHeight));
+const t1=ease(cl(pr/.45)),t2=ease(cl((pr-.4)/.4));
+const s=1-.45*t1;sc.style.transform=`scale(${s}) rotateX(${58*t1}deg) rotateZ(${-38*t1}deg)`;
+m.style.borderRadius=(28+20*t1)+'px';
+const gap=150*t2;a.style.transform=`translateZ(${gap}px)`;b.style.transform=`translateZ(${-gap}px)`;
+a.style.opacity=b.style.opacity=t2;['l1','l2','l3'].forEach((id,i)=>{const e=document.getElementById(id);e.style.opacity=cl((pr-.6-i*.06)/.1);e.style.transform=`translateZ(${(1-i)*gap}px)`});
+cap.style.opacity=cl((pr-.75)/.1)}
+addEventListener('scroll',run,{passive:true});run();
+</script></body></html>

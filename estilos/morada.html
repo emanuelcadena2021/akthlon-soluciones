@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estilo Morada · bar de açaí</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#7b2cf5;--pd:#3a0f7a;--lime:#d8ff4a;--w:#fff;--pink:#ff5fa2}
+*{box-sizing:border-box;margin:0}
+body{background:var(--p);color:var(--w);font:16px/1.5 Archivo,sans-serif;overflow-x:clip}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:14px;padding:12px 3vw;background:var(--p)}
+nav b{font:400 22px "Archivo Black";display:flex;gap:8px;align-items:center}
+nav b:before{content:"";width:28px;height:28px;border-radius:50%;background:var(--w);box-shadow:inset 0 0 0 7px var(--pd)}
+nav .m{margin-left:auto;background:var(--w);color:var(--pd);font-weight:800;padding:8px 14px;border-radius:10px;box-shadow:3px 3px 0 var(--pd)}
+nav .bg{width:38px;height:38px;border-radius:50%;background:var(--lime);border:3px solid var(--pd)}
+.tk{position:fixed;top:62px;left:0;right:0;z-index:19;background:var(--pd);white-space:nowrap;overflow:hidden;padding:7px 0;font:800 13px Archivo;text-transform:uppercase}
+.tk div{display:inline-flex;gap:24px;animation:tk 24s linear infinite}@keyframes tk{to{transform:translateX(-50%)}}
+.hero{height:200vh;position:relative}
+.st{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;padding-top:80px}
+.big{font:400 clamp(110px,24vw,420px)/.8 "Archivo Black";letter-spacing:-.03em;background:url(img/morada-acai.jpg) center/cover;-webkit-background-clip:text;background-clip:text;color:transparent;position:relative;text-transform:uppercase}
+.big:after{content:"Morada";position:absolute;inset:0;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.35);pointer-events:none}
+.cup{position:absolute;left:50%;bottom:-10vh;width:min(34vw,360px);transform:translateX(-50%);will-change:transform}
+.cup .tp{transition:transform .6s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:center}
+.side{position:absolute;bottom:10vh;font:800 clamp(22px,2.6vw,38px)/1 Archivo;text-transform:uppercase;max-width:340px}
+.side.l{left:4vw}.side.r{right:4vw;text-align:right}
+.side .bt{display:flex;gap:10px;margin-top:16px}.side.r .bt{justify-content:flex-end}
+.side a{font-size:13px;background:var(--w);color:var(--pd);padding:10px 16px;border-radius:10px;text-decoration:none;box-shadow:3px 3px 0 var(--pd)}
+.side small{display:block;font:600 12px Archivo;opacity:.8;margin-top:8px}
+.grow{height:220vh;position:relative}
+.grow .st{padding:0}
+.sym{width:120px;height:120px;border-radius:50%;background:var(--w);box-shadow:inset 0 0 0 30px var(--pd);will-change:transform}
+.menu{background:var(--pd);padding:100px 4vw;position:relative;z-index:2}
+.menu h2{font:400 clamp(50px,8vw,120px)/.9 "Archivo Black";text-transform:uppercase;color:var(--lime)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.cd{background:var(--p);border-radius:24px;padding:24px;border:3px solid var(--w)}
+.cd .pi{height:150px;border-radius:16px;background:url(img/morada-acai.jpg) center/cover}
+.cd h3{font:400 28px "Archivo Black";margin-top:16px;text-transform:uppercase}
+.cd p{opacity:.85}.cd b{display:inline-block;margin-top:12px;background:var(--lime);color:var(--pd);padding:6px 12px;border-radius:8px}
+footer{background:var(--lime);color:var(--pd);padding:60px 4vw;font-weight:800;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
+footer b{font:400 54px "Archivo Black";text-transform:uppercase}
+@media(max-width:760px){.cards{grid-template-columns:1fr}.side{display:none}.cup{width:60vw}}
+@media(prefers-reduced-motion:reduce){.tk div{animation:none}}
+</style></head><body>
+<nav><b>MORADA</b><span class="m">Menú</span><span class="bg"></span></nav>
+<div class="tk"><div id="tk"></div></div>
+<section class="hero" id="hero"><div class="st"><div class="big">Morada</div>
+<svg class="cup" id="cup" viewBox="0 0 200 260" aria-hidden="true">
+<g class="tp" id="t1"><circle cx="70" cy="44" r="18" fill="#e8344e"/><path d="M62 30q8-12 16 0" fill="#2c8a3a"/></g>
+<g class="tp" id="t2"><ellipse cx="128" cy="40" rx="22" ry="14" fill="#f7e28a" stroke="#d9b852" stroke-width="3"/></g>
+<g class="tp" id="t3"><circle cx="100" cy="30" r="10" fill="#3b3d9a"/><circle cx="114" cy="56" r="8" fill="#3b3d9a"/></g>
+<g class="tp" id="t4"><circle cx="146" cy="70" r="14" fill="#7cc04b" stroke="#4c7a2c" stroke-width="3"/></g>
+<path d="M40 76h120l-16 170H56z" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="4"/>
+<path d="M46 96h108l-12 140H58z" fill="#4a1a8c"/><path d="M36 70h128v12H36z" fill="#fff"/></svg>
+<div class="side l">Açaí espeso,<br>recién batido<div class="bt"><a href="#menu">Pedir ahora</a><a href="#menu">Ver menú</a></div></div>
+<div class="side r">A tu manera,<br>hasta tu puerta<small>Todos los días de 11 a. m. a 11 p. m. · Tienda y domicilio</small></div></div></section>
+<section class="grow" id="gr"><div class="st"><div class="sym" id="sym"></div></div></section>
+<section class="menu" id="menu"><h2>Arma tu vaso</h2><div class="cards">
+<div class="cd"><div class="pi"></div><h3>Clásico</h3><p>Açaí, banano, granola y miel.</p><b>$14.000</b></div>
+<div class="cd"><div class="pi" style="background-position:20% 30%"></div><h3>Tropical</h3><p>Açaí, mango, kiwi y coco.</p><b>$16.000</b></div>
+<div class="cd"><div class="pi" style="background-position:80% 70%"></div><h3>Fresa total</h3><p>Açaí, fresa, arándanos y leche condensada.</p><b>$17.000</b></div></div></section>
+<footer><b>Morada</b><span>Escríbenos por DM para domicilios</span></footer>
+<script>
+let t='';for(let k=0;k<2;k++)['Açaí espeso de verdad','Recién batido','Ármalo a tu gusto','Llega bien frío','Todos los días hasta las 11 p. m.'].forEach(x=>t+=`<span>● ${x}</span>`);tk.innerHTML=t;
+const cl=v=>Math.min(1,Math.max(0,v)),ease=t=>1-Math.pow(1-t,3);
+const T=[t1,t2,t3,t4];
+function run(){const H=innerHeight,r=hero.getBoundingClientRect(),p=cl(-r.top/(hero.offsetHeight-H));
+cup.style.transform=`translateX(-50%) translateY(${(1-ease(cl(p*1.6)))*40}vh) scale(${.8+.45*ease(cl(p*1.6))})`;
+T.forEach((e,i)=>e.style.transform=p>.35+i*.1?`translateY(${-20-i*4}px) scale(1.1)`:'translateY(60px) scale(0)');
+const g=gr.getBoundingClientRect(),q=cl(-g.top/(gr.offsetHeight-H)),D=Math.hypot(innerWidth,H)/120*1.1;
+sym.style.transform=`scale(${1+ease(q)*D}) rotate(${q*90}deg)`;sym.style.boxShadow=`inset 0 0 0 ${30*(1-q)}px #3a0f7a`;sym.style.background=q>.9?'#3a0f7a':'#fff'}
+addEventListener('scroll',run,{passive:true});run();
+</script></body></html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estilo Cirro · estudio de software</title>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffbea;--b:#2443f0;--o:#ff8a5c;--ink:#14163a;--mut:#5b5f80;--y:#ffe86b}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,sans-serif;overflow-x:clip}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:14px;background:#fff;border:2px solid #e8e6f2;border-radius:99px;padding:6px 6px 6px 10px;box-shadow:0 6px 24px rgba(20,22,58,.08)}
+nav b{font:400 20px "Lilita One";display:flex;gap:6px;align-items:center;color:var(--ink)}nav b:before{content:"";width:22px;height:22px;border-radius:50%;background:var(--b);box-shadow:inset -6px -4px 0 #6b84ff}
+nav .c{background:var(--o);color:#fff;font-weight:800;font-size:13px;padding:8px 16px;border-radius:99px}
+nav .mn{width:34px;height:34px;border-radius:50%;border:2px solid #e8e6f2;display:grid;place-items:center;font-size:14px}
+.pin{height:300vh;position:relative}
+.st{position:sticky;top:0;height:100vh;overflow:hidden}
+.ghost{position:absolute;left:6vw;top:16vh;font:400 clamp(60px,10vw,160px)/.86 "Lilita One";text-transform:uppercase;color:#eceaf5;z-index:0}
+.ghost .ey{position:absolute;left:-2vw;top:-7vh;width:110px;height:110px;border-radius:50%;background:var(--y);display:grid;place-items:center;font-size:30px;color:var(--o);transform:rotate(-12deg)}
+.sub{position:absolute;left:6vw;bottom:14vh;font:800 clamp(16px,1.6vw,22px)/1.3 Nunito;color:var(--o);text-transform:uppercase;max-width:340px;z-index:1}
+svg.bub{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.ttl{position:absolute;inset:0;display:grid;place-items:center;z-index:3;pointer-events:none;text-align:center}
+.ttl h1{font:400 clamp(50px,8.6vw,140px)/.86 "Lilita One";text-transform:uppercase;color:var(--b)}
+.ttl h1 span{display:block}.ttl h1 .b{font-size:1.6em}
+.svc{padding:110px 6vw;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc h2{grid-column:1/-1;font:400 clamp(40px,5vw,72px)/.95 "Lilita One";color:var(--b);text-transform:uppercase;margin-bottom:20px}
+.cd{background:#fff;border-radius:28px;padding:30px;border:2px solid #ece9f6}
+.cd i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--y);font-style:normal;font:400 24px "Lilita One";color:var(--o)}
+.cd h3{font:400 28px "Lilita One";margin:24px 0 8px}.cd p{color:var(--mut)}
+.cta{margin:0 6vw 60px;background:var(--b);color:#fff;border-radius:36px;padding:70px 6vw;text-align:center}
+.cta h2{font:400 clamp(40px,6vw,90px)/.9 "Lilita One";text-transform:uppercase}
+.cta a{display:inline-block;margin-top:24px;background:var(--o);color:#fff;padding:16px 28px;border-radius:99px;font-weight:800;text-decoration:none}
+footer{padding:0 6vw 40px;color:var(--mut);display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
+@media(max-width:760px){.svc{grid-template-columns:1fr}.ghost{display:none}}
+</style></head><body>
+<nav><b>cirro</b><span class="c">Cotiza tu proyecto</span><span class="mn">☰</span></nav>
+<section class="pin" id="pin"><div class="st">
+<div class="ghost" aria-hidden="true"><span class="ey">¡ey!</span>Tu idea<br>en el<br>aire</div>
+<p class="sub">Sitios, sistemas y apps a la medida, del boceto al producto en línea.</p>
+<svg class="bub" id="sv" preserveAspectRatio="xMidYMid slice" viewBox="0 0 160 100" aria-hidden="true">
+<defs><clipPath id="cp"><g id="cg"><circle cx="80" cy="50" r="20"/><circle cx="62" cy="54" r="14"/><circle cx="98" cy="54" r="14"/><circle cx="70" cy="38" r="13"/><circle cx="92" cy="38" r="12"/><circle cx="80" cy="62" r="13"/><circle cx="57" cy="72" r="3.2"/><circle cx="52" cy="79" r="2"/></g></clipPath></defs>
+<g clip-path="url(#cp)"><image href="img/cirro-cielo.jpg" x="0" y="0" width="160" height="100" preserveAspectRatio="xMidYMid slice"/>
+<g id="pl"><path d="M0 0l14 4-14 4 3-4z" fill="#fff" stroke="#c9cfe8" stroke-width=".4"/><path d="M3 4l11 0" stroke="#c9cfe8" stroke-width=".3"/></g></g></svg>
+<div class="ttl"><h1><span>Llevamos</span><span class="b">tu idea</span><span>al aire</span></h1></div>
+</div></section>
+<section class="svc"><h2>Lo que hacemos</h2><div class="cd"><i>1</i><h3>Sitios web</h3><p>Rápidos, fáciles de editar y listos para vender.</p></div><div class="cd"><i>2</i><h3>Sistemas</h3><p>Inventarios, reservas y cobros conectados entre sí.</p></div><div class="cd"><i>3</i><h3>Apps</h3><p>Para Android y iPhone, con el mismo equipo de principio a fin.</p></div></section>
+<section class="cta"><h2>¿Despegamos?</h2><a href="#">Cotiza tu proyecto</a></section>
+<footer><span>cirro · estudio de software</span><span>Escríbenos por DM</span></footer>
+<script>
+const cl=v=>Math.min(1,Math.max(0,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;let t0=performance.now();
+function run(){const r=pin.getBoundingClientRect(),p=cl(-r.top/(pin.offsetHeight-innerHeight)),s=1+ease(cl(p/.8))*5.5;
+cg.setAttribute('transform',`translate(80 50) scale(${s}) translate(-80 -50)`);
+const tt=((performance.now()-t0)/9000)%1,x=-20+tt*200,y=60-Math.sin(tt*Math.PI)*28;pl.setAttribute('transform',`translate(${x} ${y}) rotate(${-14+tt*20})`);requestAnimationFrame(run)}
+run();
+</script></body></html>

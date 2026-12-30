@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estilo Trazo · estudio de diseño</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ece7dc;--ink:#151310;--blue:#1d3cff;--mut:#6e675b}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,sans-serif;overflow-x:clip}
+nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;padding:18px 4vw;gap:24px;font-size:14px;mix-blend-mode:difference;color:#fff}
+nav b{font:800 22px Fraunces}nav span{margin-left:auto}
+.hero{min-height:100vh;display:grid;place-items:center;position:relative;padding:90px 4vw 40px;overflow:hidden}
+.stack{position:relative;text-align:center;font:800 clamp(56px,11vw,170px)/.86 Fraunces;letter-spacing:-.03em;text-transform:uppercase}
+.stack .l{display:block}
+.stack .sh{position:absolute;inset:0;color:transparent;-webkit-text-stroke:1.5px var(--blue);transform:translate(10px,10px);z-index:-1}
+.stack .l:nth-child(2){font-style:italic;font-weight:400;color:var(--blue)}
+.mas{position:absolute;right:9vw;top:20vh;width:150px;animation:bob 3s ease-in-out infinite;cursor:grab}
+@keyframes bob{50%{transform:translateY(-12px) rotate(6deg)}}
+.hero p{position:absolute;left:4vw;bottom:36px;max-width:300px;color:var(--mut);font-size:15px}
+.hero .sc{position:absolute;right:4vw;bottom:36px;font-size:13px}
+.pin{height:320vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+.word{font:800 clamp(60px,15vw,240px)/1 Fraunces;text-transform:uppercase;letter-spacing:-.04em;display:flex}
+.word span.o{color:transparent}
+.post{position:absolute;overflow:hidden;background:var(--blue);will-change:left,top,width,height}
+.post img{width:100%;height:100%;object-fit:cover;mix-blend-mode:screen;filter:grayscale(1) contrast(1.4)}
+.post .cap{position:absolute;left:4vw;bottom:5vh;color:#fff;font:800 clamp(40px,7vw,110px)/.9 Fraunces;transition:opacity .2s}
+.post .cap small{display:block;font:500 14px Inter;letter-spacing:.04em;margin-top:12px}
+.list{padding:100px 4vw;display:grid;gap:0}
+.it{display:grid;grid-template-columns:80px 1fr auto;align-items:baseline;border-top:1.5px solid var(--ink);padding:26px 0;font:400 clamp(30px,4vw,56px)/1 Fraunces;transition:color .25s,padding .3s}
+.it small{font:500 14px Inter;color:var(--mut)}
+.it:hover{color:var(--blue);padding-left:16px}
+.end{background:var(--ink);color:var(--bg);padding:120px 4vw;text-align:center}
+.end h2{font:800 clamp(48px,9vw,140px)/.9 Fraunces;letter-spacing:-.03em}
+.end a{display:inline-block;margin-top:30px;background:var(--blue);color:#fff;padding:16px 28px;border-radius:99px;text-decoration:none;font-weight:600}
+@media(max-width:700px){.mas{width:90px;top:14vh}.it{grid-template-columns:50px 1fr}.it small:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){.mas{animation:none}}
+</style></head><body>
+<nav><b>Trazo</b><a>Trabajos</a><a>Estudio</a><span>Escríbenos</span></nav>
+<section class="hero">
+<div class="stack"><span class="l">Un estudio</span><span class="l">de diseño</span><span class="l">de autor</span><span class="sh" aria-hidden="true">Un estudio<br>de diseño<br>de autor</span></div>
+<svg class="mas" viewBox="0 0 120 130" aria-label="Mascota del estudio"><path d="M60 6c28 0 52 18 52 52 0 38-22 64-52 64S8 96 8 58C8 24 32 6 60 6z" fill="#1d3cff" stroke="#fff" stroke-width="6"/><circle cx="44" cy="54" r="9" fill="#fff"/><circle cx="78" cy="54" r="9" fill="#fff"/><circle cx="46" cy="56" r="4"/><circle cx="80" cy="56" r="4"/><path d="M44 84q16 14 34 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M60 6l-8-6M60 6l10-5" stroke="#1d3cff" stroke-width="5" stroke-linecap="round"/></svg>
+<p>Marcas, empaques y sitios web para negocios con algo que decir. Bucaramanga y remoto.</p><span class="sc">Baja ↓</span></section>
+<section class="pin" id="pin"><div class="stage"><div class="word" id="w">Tr<span>a</span>baj<span class="o" id="o">o</span>s</div>
+<div class="post" id="p"><img src="img/trazo-poster.jpg" alt="Proyecto Enter, afiche"><div class="cap" id="cap">Enter<small>Identidad para una escuela de programación · 2026</small></div></div></div></section>
+<section class="list" id="l"></section>
+<section class="end"><h2>¿Hacemos algo juntos?</h2><a href="#">Cuéntanos tu proyecto</a></section>
+<script>
+const P=[['Enter','Escuela de programación','Identidad'],['Mirla','Café de especialidad','Empaques'],['Orilla','Hotel boutique','Sitio web'],['Pleno','Festival de música','Afiches'],['Ruda','Tienda de plantas','Marca']];
+l.innerHTML=P.map((x,i)=>`<div class="it"><small>0${i+1}</small><span>${x[0]}</span><small>${x[1]} · ${x[2]}</small></div>`).join('');
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,lerp=(a,b,t)=>a+(b-a)*t;
+function run(){const r=pin.getBoundingClientRect(),tot=pin.offsetHeight-innerHeight,pr=Math.min(1,Math.max(0,-r.top/tot));
+const W=innerWidth,H=innerHeight,o=document.getElementById('o').getBoundingClientRect(),st=p.parentElement.getBoundingClientRect();
+let x,y,w,h;
+if(pr<.35){const t=ease(pr/.35);w=W;h=H;x=lerp(W,0,t);y=0;cap.style.opacity=1}
+else if(pr<.55){x=0;y=0;w=W;h=H;cap.style.opacity=1}
+else{const t=ease(Math.min(1,(pr-.55)/.35));x=lerp(0,o.left-st.left,t);y=lerp(0,o.top-st.top+o.height*.12,t);w=lerp(W,o.width,t);h=lerp(H,o.height*.78,t);cap.style.opacity=1-t*3}
+Object.assign(p.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px',borderRadius:(pr>.55?Math.min(1,(pr-.55)/.35)*40:0)+'px'})}
+addEventListener('scroll',run,{passive:true});addEventListener('resize',run);run();
+</script></body></html>
