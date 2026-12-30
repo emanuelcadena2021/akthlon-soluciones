@@ -9,19 +9,19 @@ body{background:var(--w);color:var(--ink);font:16px/1.55 Inter,sans-serif;overfl
 nav{display:flex;align-items:center;gap:24px;padding:18px 5vw;font-weight:500;font-size:14px}
 nav b{font:900 30px "Big Shoulders Display";color:var(--b);letter-spacing:-.01em}
 nav .r{margin-left:auto;background:var(--b);color:#fff;padding:10px 18px;border-radius:99px}
-.hero{padding:10px 5vw 0;position:relative}
-h1{font:900 clamp(70px,13vw,210px)/.82 "Big Shoulders Display";text-transform:uppercase;color:var(--b);letter-spacing:-.02em}
+.hero{padding:10px 5vw 0;position:relative;display:grid;grid-template-columns:1.25fr .75fr;align-items:end;gap:20px}
+.hero .ppl{width:100%;height:auto;max-width:420px;justify-self:center}
+h1{font:900 clamp(64px,11vw,180px)/.88 "Big Shoulders Display";text-transform:uppercase;color:var(--b);letter-spacing:-.02em}
 h1 span{display:block}
-.chp{position:absolute;background:var(--ink);color:#fff;font:600 14px Inter;padding:8px 14px;border-radius:99px;white-space:nowrap}
-.c1{left:52vw;top:4vw;transform:rotate(-8deg)}.c2{left:34vw;top:20vw;transform:rotate(6deg)}.c3{right:6vw;top:30vw;transform:rotate(-4deg);background:var(--b)}
-.scene{position:relative;height:300px;margin-top:-30px;border-bottom:3px solid var(--ink);overflow:hidden}
+.chp{position:absolute;z-index:2;background:var(--ink);color:#fff;font:600 14px Inter;padding:8px 14px;border-radius:99px;white-space:nowrap}
+.c1{left:44vw;top:2vw;transform:rotate(-8deg)}.c2{left:30vw;top:17vw;transform:rotate(6deg)}.c3{left:8vw;bottom:-2vw;transform:rotate(-4deg);background:var(--b)}
+.scene{position:relative;height:130px;border-bottom:3px solid var(--ink);overflow:hidden}
 .scene svg{position:absolute;bottom:0}
 .walker{animation:walk 16s linear infinite}
 .walker2{animation:walk 20s linear infinite;animation-delay:-8s}
 @keyframes walk{from{transform:translateX(-200px)}to{transform:translateX(105vw)}}
 .leg{animation:leg .4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:top}
 .leg.b{animation-delay:-.2s}@keyframes leg{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
-.ppl{left:50%;transform:translateX(-50%)}
 .intro{display:grid;grid-template-columns:1fr 1fr;gap:50px;padding:70px 5vw;align-items:center}
 .intro p{font-size:20px;color:var(--mut)}
 .intro a{display:inline-block;margin-top:20px;background:var(--b);color:#fff;padding:14px 24px;border-radius:99px;text-decoration:none;font-weight:600}
@@ -37,16 +37,16 @@ h1 span{display:block}
 .card .pr{position:absolute;top:-16px;right:20px;background:var(--ink);color:#fff;border-radius:99px;padding:6px 12px;font-weight:600;font-size:13px;transform:rotate(5deg)}
 footer{background:var(--b);color:#fff;padding:60px 5vw;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:end}
 footer b{font:900 clamp(50px,8vw,120px)/.85 "Big Shoulders Display";text-transform:uppercase}
-@media(max-width:760px){.row,.intro{grid-template-columns:1fr}.row:nth-child(odd) .card{grid-column:1}.chp{display:none}nav a{display:none}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.row,.intro{grid-template-columns:1fr}.row:nth-child(odd) .card{grid-column:1}.chp{display:none}nav a{display:none}}
 @media(prefers-reduced-motion:reduce){.walker,.walker2,.leg{animation:none}}
 </style></head><body>
 <nav><b>huella</b><a>Servicios</a><a>Urgencias</a><a>Peluquería</a><a class="r">Pedir cita</a></nav>
-<section class="hero"><h1><span>Salud que</span><span>mueve</span><span>la cola</span></h1>
-<span class="chp c1">Urgencias 24 h</span><span class="chp c2">Vacunas al día</span><span class="chp c3">Domicilio sin costo extra</span></section>
+<section class="hero"><h1 style="grid-column:1"><span>Salud que</span><span>mueve</span><span>la cola</span></h1>
+<span class="chp c1">Urgencias 24 h</span><span class="chp c2">Vacunas al día</span><span class="chp c3">Domicilio sin costo extra</span><svg class="ppl" aria-hidden="true" width="420" height="270" viewBox="0 0 420 270"><g stroke="#0b0b0f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="110" cy="50" r="30" fill="#fff"/><path d="M88 44q22-30 46 0" fill="#0b0b0f"/><path d="M80 100q30-22 60 0l10 120H70z" fill="#1f3fd6"/><path d="M90 110l20 40 20-40" fill="#fff"/><path d="M70 220v46M150 220v46"/><path d="M140 110l20 22"/><rect x="150" y="128" width="42" height="30" rx="5" fill="#fff"/><text x="157" y="150" font-family="Big Shoulders Display" font-weight="900" font-size="18" fill="#1f3fd6" stroke="none">VET</text>
+<circle cx="300" cy="56" r="28" fill="#fff"/><path d="M276 50q24-20 48 0" fill="none"/><path d="M270 100q30-20 60 0l6 120h-72z" fill="#fff"/><path d="M270 220v46M336 220v46"/><path d="M270 112l-14 20"/><rect x="212" y="130" width="46" height="28" rx="5" fill="#0b0b0f"/><text x="218" y="150" font-family="Big Shoulders Display" font-weight="900" font-size="16" fill="#fff" stroke="none">HOLA</text></g></svg></section>
 <div class="scene" aria-hidden="true">
-<svg class="ppl" width="420" height="270" viewBox="0 0 420 270"><g stroke="#0b0b0f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-<circle cx="110" cy="50" r="30" fill="#fff"/><path d="M88 44q22-30 46 0" fill="#0b0b0f"/><path d="M80 100q30-22 60 0l10 120H70z" fill="#1f3fd6"/><path d="M90 110l20 40 20-40" fill="#fff"/><path d="M70 220v46M150 220v46"/><path d="M140 110l40 30" /><rect x="168" y="128" width="40" height="30" rx="5" fill="#fff"/><text x="174" y="150" font-family="Big Shoulders Display" font-weight="900" font-size="18" fill="#1f3fd6" stroke="none">VET</text>
-<circle cx="300" cy="56" r="28" fill="#fff"/><path d="M276 50q24-20 48 0" fill="none"/><path d="M270 100q30-20 60 0l6 120h-72z" fill="#fff"/><path d="M270 220v46M336 220v46"/><path d="M270 112l-40 24"/><rect x="200" y="130" width="40" height="28" rx="5" fill="#0b0b0f"/><text x="206" y="150" font-family="Big Shoulders Display" font-weight="900" font-size="16" fill="#fff" stroke="none">HOLA</text></g></svg>
+
 <svg class="walker" width="170" height="110" viewBox="0 0 170 110" style="bottom:4px"><g stroke="#0b0b0f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
 <path class="leg" d="M50 70v34"/><path class="leg b" d="M64 70v34"/><path class="leg b" d="M110 70v34"/><path class="leg" d="M124 70v34"/>
 <path d="M40 40q50-14 94 0q8 30-10 34H50q-16-4-10-34z" fill="#1f3fd6"/><path d="M134 40q8-28 26-22l6 22q-8 14-26 10" fill="#fff"/><circle cx="152" cy="30" r="3" fill="#0b0b0f"/><path d="M148 18l-4-14 12 8"/><path d="M40 44q-22-16-30-30"/></g></svg>

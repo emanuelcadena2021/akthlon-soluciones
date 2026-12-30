@@ -9,9 +9,9 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,sans-serif;overf
 nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;padding:18px 4vw;gap:24px;font-size:14px;mix-blend-mode:difference;color:#fff}
 nav b{font:800 22px Fraunces}nav span{margin-left:auto}
 .hero{min-height:100vh;display:grid;place-items:center;position:relative;padding:90px 4vw 40px;overflow:hidden}
-.stack{position:relative;text-align:center;font:800 clamp(56px,11vw,170px)/.86 Fraunces;letter-spacing:-.03em;text-transform:uppercase}
-.stack .l{display:block}
-.stack .sh{position:absolute;inset:0;color:transparent;-webkit-text-stroke:1.5px var(--blue);transform:translate(10px,10px);z-index:-1}
+.stack{position:relative;z-index:0;isolation:isolate;text-align:center;font:800 clamp(56px,11vw,170px)/.86 Fraunces;letter-spacing:-.03em;text-transform:uppercase}
+.stack .l{display:block;position:relative;word-spacing:.12em}
+.stack .l:after{content:attr(data-t);position:absolute;left:0;right:0;top:0;color:transparent;-webkit-text-stroke:1.5px var(--blue);transform:translate(12px,10px);z-index:-1}
 .stack .l:nth-child(2){font-style:italic;font-weight:400;color:var(--blue)}
 .mas{position:absolute;right:9vw;top:20vh;width:150px;animation:bob 3s ease-in-out infinite;cursor:grab}
 @keyframes bob{50%{transform:translateY(-12px) rotate(6deg)}}
@@ -37,7 +37,7 @@ nav b{font:800 22px Fraunces}nav span{margin-left:auto}
 </style></head><body>
 <nav><b>Trazo</b><a>Trabajos</a><a>Estudio</a><span>Escríbenos</span></nav>
 <section class="hero">
-<div class="stack"><span class="l">Un estudio</span><span class="l">de diseño</span><span class="l">de autor</span><span class="sh" aria-hidden="true">Un estudio<br>de diseño<br>de autor</span></div>
+<div class="stack"><span class="l" data-t="Un estudio">Un estudio</span><span class="l" data-t="de diseño">de diseño</span><span class="l" data-t="de autor">de autor</span></div>
 <svg class="mas" viewBox="0 0 120 130" aria-label="Mascota del estudio"><path d="M60 6c28 0 52 18 52 52 0 38-22 64-52 64S8 96 8 58C8 24 32 6 60 6z" fill="#1d3cff" stroke="#fff" stroke-width="6"/><circle cx="44" cy="54" r="9" fill="#fff"/><circle cx="78" cy="54" r="9" fill="#fff"/><circle cx="46" cy="56" r="4"/><circle cx="80" cy="56" r="4"/><path d="M44 84q16 14 34 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M60 6l-8-6M60 6l10-5" stroke="#1d3cff" stroke-width="5" stroke-linecap="round"/></svg>
 <p>Marcas, empaques y sitios web para negocios con algo que decir. Bucaramanga y remoto.</p><span class="sc">Baja ↓</span></section>
 <section class="pin" id="pin"><div class="stage"><div class="word" id="w">Tr<span>a</span>baj<span class="o" id="o">o</span>s</div>
