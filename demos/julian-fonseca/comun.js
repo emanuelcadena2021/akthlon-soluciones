@@ -47,7 +47,7 @@ window.JF={
    const r=h.getBoundingClientRect(),sy=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height)));
    if(r.bottom>0&&r.top<innerHeight){
     st.style.transform=`rotateY(${x*5}deg) rotateX(${-y*3.5}deg)`;
-    ls.forEach(l=>{const d=+l.dataset.d;l.style.transform=`translate3d(${x*d*.35}px,${y*d*.22+sy*d*-1.6}px,${d}px) scale(${1+(d<0?0:sy*d/1600)})`});
+    ls.forEach(l=>{const d=+l.dataset.d*(innerWidth<820?.35:1);l.style.transform=`translate3d(${x*d*.35}px,${y*d*.22+sy*d*-1.6}px,${d}px) scale(${1+(d<0?0:sy*d/1600)})`});
    }
    requestAnimationFrame(f)})(t0);
  }
