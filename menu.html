@@ -58,6 +58,15 @@ section>p{margin:0 0 4px;color:var(--mut);font-size:13px}
 .qty{display:flex;align-items:center;gap:6px}.qty button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-weight:800}
 .qty b{min-width:16px;text-align:center}
 .see3d{margin-top:5px;border:0;background:#111;color:#fff;border-radius:99px;padding:5px 11px;font-size:12px;font-weight:800}
+.fil{display:flex;gap:8px;overflow-x:auto;padding:4px 18px 10px;scrollbar-width:none;align-items:center}
+.fil .lab{flex:none;font-size:13px;font-weight:700;color:var(--mut)}
+.fil button{flex:none;display:inline-flex;gap:5px;align-items:center;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:7px 12px;font-weight:700;font-size:14px;min-height:38px;white-space:nowrap}
+.fil button.on{background:var(--red);border-color:var(--red);color:#fff}
+.rs{margin:22px 18px 0;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:18px;text-align:center}
+.rs .est{color:#f5b301;font-size:24px;letter-spacing:3px}
+.rs h2{font:700 21px Fraunces,serif;margin:4px 0}
+.rs p{margin:0;color:var(--mut);font-size:14px}
+.rs button{margin-top:12px;width:100%;min-height:48px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-weight:800;font-size:15px}
 .empty{color:var(--mut);text-align:center;padding:24px 0}
 .foot{color:var(--mut);font-size:12px;text-align:center;padding:22px 18px}
 .bar{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);display:none;z-index:9}
@@ -91,14 +100,17 @@ model-viewer{display:block;--poster-color:transparent;width:100%;height:340px;ba
   </div>
  </div>
  <div class="sbar"><div class="mini" id="mini"></div><label><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9a8770" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar" autocomplete="off"></label></div>
+ <div class="fil" id="fil" hidden></div>
  <nav><div id="nav"></div></nav>
  <main id="menu"></main>
+ <section class="rs" id="rs"><div class="est" aria-hidden="true">★★★★★</div><h2 id="rst">¿Le gustó?</h2><p>Déjenos su reseña en Google. Tarda un minuto y nos ayuda mucho.</p><button data-resena>Escribir reseña en Google</button></section>
  <p class="foot">Menú de ejemplo con platos y precios inventados.</p>
 </div>
 <div class="bar" id="bar"><button id="pedir"><span id="cnt">Ver pedido</span><span id="tot"></span></button></div>
 <dialog id="dlg"><div class="dl" id="dlc"></div></dialog>
 <div class="toast" id="toast"></div>
 <script src="datos.js"></script>
+<script src="menu-editable/datos.js"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -201,10 +213,19 @@ $('#pat').textContent = menu.flatMap(c => c.items.map(i => i.ico)).join(' ').rep
 
 const cart = {};
 const todos = menu.flatMap(c => c.items);
-let filtro = '';
+let filtro = '', chip = '';
+// Filtros que salen solos de la carta (los mismos del menú editable)
+const MD = window.MenuDatos;
+const cartaMD = { categorias: menu.map((c,i) => ({ id:'c'+i, nombre:c.nom, platos:c.items.map(it => ({ id:it.id, nombre:it.nombre, descripcion:it.d })) })) };
+const FILTROS = esComida && MD ? MD.generarFiltros(cartaMD).filter(f => MD.cuantos(f, cartaMD) > 0) : [];
+const TAGS = {}; cartaMD.categorias.forEach(c => c.platos.forEach(p => TAGS[p.id] = MD ? MD.etiquetas(p, c, FILTROS) : []));
+function pintaChips(){
+  $('#fil').hidden = !FILTROS.length;
+  $('#fil').innerHTML = '<span class="lab">Filtrar:</span>' + FILTROS.map(f => `<button class="${f.id===chip?'on':''}" data-fil="${esc(f.id)}">${esc(f.emoji)} ${esc(f.nombre)}</button>`).join('');
+}
 function pinta(){
   const t = filtro.toLowerCase();
-  const cats = menu.map((c,i) => ({c, i, items: c.items.filter(it => !t || (it.nombre + ' ' + it.d).toLowerCase().includes(t))})).filter(z => z.items.length);
+  const cats = menu.map((c,i) => ({c, i, items: c.items.filter(it => (!t || (it.nombre + ' ' + it.d).toLowerCase().includes(t)) && (!chip || (TAGS[it.id]||[]).includes(chip)))})).filter(z => z.items.length);
   $('#nav').innerHTML = menu.map((c,i) => `<a href="#c${i}">${esc(c.nom)}</a>`).join('');
   $('#menu').innerHTML = cats.length ? cats.map(({c,i,items}) => `<section id="c${i}"><h2>${esc(c.nom)}</h2>${c.nota?`<p>${esc(c.nota)}</p>`:''}
     ${items.map(it => {
@@ -225,6 +246,8 @@ document.addEventListener('click', e => {
   if (msg) toast(msg.dataset.msg);
   if (e.target.closest('[data-3d]')) ver3d();
   if (e.target.closest('[data-close]')) $('#dlg').close();
+  const fb = e.target.closest('[data-fil]'); if (fb) { chip = chip === fb.dataset.fil ? '' : fb.dataset.fil; pintaChips(); pinta(); }
+  if (e.target.closest('[data-resena]')) resena();
 });
 let modo = 'Domicilio';
 function pedido(){
@@ -247,6 +270,15 @@ function ver3d(){
   if (!mvCargado) { import('./3d/model-viewer.min.js'); mvCargado = true; }
   $('#dlg').showModal();
 }
+function resena(){
+  $('#dlc').innerHTML = `<button class="x" data-close aria-label="Cerrar">×</button><h2>Reseñas en Google</h2>
+    <p style="margin:0 0 8px">En el menú real, este botón abre la ventana de Google Maps para calificar a ${esc(nombre)}. El cliente pone sus estrellas y la reseña queda publicada directo en su perfil de Google.</p>
+    <p style="font-size:14px;color:var(--mut);margin:0">Más reseñas = más arriba en Google Maps cuando alguien busca dónde comer.</p>
+    <button class="ok" data-close>Entendido</button>`;
+  $('#dlg').showModal();
+}
+$('#rst').textContent = '¿Le gustó ' + nombre + '?';
+pintaChips();
 pinta();
 </script>
 </body></html>

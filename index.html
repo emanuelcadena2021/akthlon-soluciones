@@ -121,12 +121,12 @@ const NOMBRE = {menu:'Menú QR', web:'Página web', agenda:'Agenda por WhatsApp'
 
 // ===== Precios (cambia aquí) =====
 const PLANES_MENU = [
-  {p:1, nombre:'Plan 1 · Solo ver el menú', precio:100000, incluye:['Carta completa con fotos y precios','Su logo y sus colores','Aviso de abierto o cerrado','Botón de cómo llegar en Google Maps','QR listo para imprimir']},
+  {p:1, nombre:'Plan 1 · Solo ver el menú', precio:100000, incluye:['Carta completa con fotos y precios','Su logo y sus colores','Filtros para ver solo lo que le gusta (pollo, queso, sin carne…), armados con su carta','Botón para que sus clientes le dejen reseña en Google Maps','Aviso de abierto o cerrado','Botón de cómo llegar en Google Maps','QR listo para imprimir']},
   {p:2, nombre:'Plan 2 · Pedido por WhatsApp', precio:150000, incluye:['Todo lo del Plan 1','El cliente arma su pedido en el menú','Le llega a su WhatsApp con el total','Para llevar o a domicilio']},
   {p:3, nombre:'Plan 3 · Platos en 3D', precio:210000, desde:true, incluye:['Todo lo del Plan 2','3 platos en 3D que el cliente gira y acerca','"Ver en su mesa" con la cámara del celular','Más platos en 3D se cotizan aparte']}
 ];
 const COBRO_MENU = [
-  {nombre:'Autoeditable', precio:'$250.000', mes:'Pago único, sin mensualidad', txt:'El dueño cambia platos y precios en su hoja de Google y el menú se actualiza solo.', para:'Para el que cambia precios seguido.'},
+  {nombre:'Autoeditable', precio:'$250.000', mes:'Pago único, sin mensualidad', txt:'El dueño entra a su panel con PIN desde el celular: cambia precios, marca platos agotados, agrega o quita platos y ajusta los filtros. El menú se actualiza solo.', para:'Para el que cambia precios seguido.'},
   {nombre:'Administrado', precio:'$100.000', mes:'+ $30.000 al mes, cambios incluidos', txt:'Nosotros hacemos todos los cambios que pida.', para:'Para el que no quiere tocar nada.'},
   {nombre:'Por cambio', precio:'$100.000', mes:'Sin mensualidad · $15.000 por cambio', txt:'Instalación única; cada cambio de platos o precios se cobra aparte.', para:'Para el que casi nunca cambia la carta.'}
 ];
@@ -254,7 +254,7 @@ function secMenu(x, P){
       <a class="btn pri" href="menu.html?n=${x.n}&p=${p.p}" target="_blank" rel="noopener">Ver el menú de ${esc(x.nombre.split(' (')[0])} ›</a>
     </div>`).join('');
   h += `<div class="sect">Cómo se cobran los cambios a la carta</div><div class="ways">` + COBRO_MENU.map((w,i) => `
-    <div class="way"><b>${i+1}. ${esc(w.nombre)}</b><div class="pr">${esc(w.precio)}</div><p><b>${esc(w.mes)}</b></p><p>${esc(w.txt)}</p><p>${esc(w.para)}</p></div>`).join('') + `</div>`;
+    <div class="way"><b>${i+1}. ${esc(w.nombre)}</b><div class="pr">${esc(w.precio)}</div><p><b>${esc(w.mes)}</b></p><p>${esc(w.txt)}</p><p>${esc(w.para)}</p>${i===0?'<a class="btn sec" style="margin-top:8px;min-height:44px;font-size:14px" href="menu-editable/panel.html" target="_blank" rel="noopener">Ver el panel del dueño ›</a>':''}</div>`).join('') + `</div>`;
   if (P.kit) h += P.kit === 'fin'
     ? `<div class="kit"><b>Kit Fin de Año</b><div class="pr">$220.000</div><p>Video animado de Año Nuevo para sus estados y redes + menú QR con pedido a su WhatsApp.</p></div>`
     : `<div class="kit"><b>Kit Plus</b><div class="pr">$450.000</div><p>Video animado de Año Nuevo + menú QR con pedido + página web. Hasta el 31 de diciembre.</p></div>`;

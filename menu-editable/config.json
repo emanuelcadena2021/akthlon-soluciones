@@ -1,0 +1,23 @@
+{
+  "nombre": "La Esquina",
+  "subtitulo": "Comidas rápidas · Piedecuesta",
+  "logo": "",
+  "colorEncabezado": "#F7B500",
+  "colorDetalles": "#C8211B",
+  "whatsapp": "",
+  "plan": "pedido",
+  "horario": {
+    "abre": "16:00",
+    "cierra": "23:00",
+    "texto": "4:00 p. m. a 11:00 p. m."
+  },
+  "comoLlegar": "https://www.google.com/maps/search/?api=1&query=Piedecuesta%20Santander",
+  "resenasGoogle": "",
+  "placeIdGoogle": "",
+  "enlaceResenaGoogle": "",
+  "notaPrecios": "Negocio y precios de ejemplo. Los precios de este menú son los mismos de la carta impresa.",
+  "fuente": "local",
+  "apiUrl": "",
+  "pinDemo": "1234",
+  "demo": true
+}

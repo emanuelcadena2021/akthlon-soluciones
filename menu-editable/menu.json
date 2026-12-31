@@ -1,0 +1,59 @@
+{
+  "categorias": [
+    {
+      "id": "ham", "nombre": "Hamburguesas", "nota": "Pan artesanal y carne 150 g hecha aquí.",
+      "platos": [
+        { "id": "h1", "nombre": "Hamburguesa con papas", "descripcion": "Carne, queso, lechuga, tomate y papas a la francesa.", "precio": 17000, "foto": "fotos/hamburguesa.png", "disponible": true },
+        { "id": "h2", "nombre": "Hamburguesa doble queso", "descripcion": "Doble carne y doble queso cheddar.", "precio": 22000, "foto": "icono:burger", "disponible": true },
+        { "id": "h3", "nombre": "La de la casa", "descripcion": "Carne, tocineta, huevo, maduro y queso.", "precio": 24000, "foto": "icono:burger", "disponible": true },
+        { "id": "h4", "nombre": "Hamburguesa de pollo", "descripcion": "Pechuga apanada, queso, lechuga y salsa de la casa.", "precio": 18000, "foto": "icono:burger", "disponible": true }
+      ]
+    },
+    {
+      "id": "per", "nombre": "Perros", "nota": "Con papa ripio y salsas de la casa.",
+      "platos": [
+        { "id": "p1", "nombre": "Perro sencillo", "descripcion": "Salchicha, queso y papa ripio.", "precio": 9000, "foto": "icono:dog", "disponible": true },
+        { "id": "p2", "nombre": "Perro americano", "descripcion": "Salchicha americana, tocineta y queso gratinado.", "precio": 13000, "foto": "icono:dog", "disponible": true },
+        { "id": "p3", "nombre": "Perro suizo", "descripcion": "Salchicha suiza, maíz, queso y cebolla crispy.", "precio": 15000, "foto": "icono:dog", "disponible": false }
+      ]
+    },
+    {
+      "id": "sal", "nombre": "Salchipapas", "nota": "Papa a la francesa recién frita.",
+      "platos": [
+        { "id": "s1", "nombre": "Salchipapa personal", "descripcion": "Papa, salchicha y queso.", "precio": 12000, "foto": "icono:fries", "disponible": true },
+        { "id": "s2", "nombre": "Salchipapa especial", "descripcion": "Con pollo, tocineta y maíz.", "precio": 18000, "foto": "icono:fries", "disponible": true },
+        { "id": "s3", "nombre": "Papas con queso", "descripcion": "Papa a la francesa, queso gratinado y maíz tierno.", "precio": 10000, "foto": "icono:fries", "disponible": true }
+      ]
+    },
+    {
+      "id": "pic", "nombre": "Picadas", "nota": "Para compartir en la mesa.",
+      "platos": [
+        { "id": "k1", "nombre": "Picada para 2", "descripcion": "Carne, chorizo, pollo, papa y arepa.", "precio": 32000, "foto": "icono:board", "disponible": true },
+        { "id": "k2", "nombre": "Picada para 4", "descripcion": "Carne, chorizo, pollo, chicharrón, papa criolla y arepa.", "precio": 58000, "foto": "icono:board", "disponible": true },
+        { "id": "k3", "nombre": "Alitas picantes", "descripcion": "8 alitas de pollo en salsa buffalo con papas.", "precio": 21000, "foto": "icono:board", "disponible": true }
+      ]
+    },
+    {
+      "id": "are", "nombre": "Arepas", "nota": "Arepa de maíz asada en parrilla de carbón.",
+      "platos": [
+        { "id": "a1", "nombre": "Arepa de queso", "descripcion": "Arepa rellena de queso y mantequilla.", "precio": 7000, "foto": "icono:board", "disponible": true },
+        { "id": "a2", "nombre": "Arepa con huevo y queso", "descripcion": "Huevo frito, queso y hogao.", "precio": 9000, "foto": "icono:board", "disponible": true }
+      ]
+    },
+    {
+      "id": "com", "nombre": "Combos para compartir", "nota": "Para la familia y los amigos.", "destacada": true,
+      "platos": [
+        { "id": "n1", "nombre": "Combo amigos", "descripcion": "4 perros sencillos y 4 gaseosas personales.", "precio": 44000, "foto": "icono:gift", "disponible": true },
+        { "id": "n2", "nombre": "Combo familia", "descripcion": "2 hamburguesas, 2 perros, 1 salchipapa y gaseosa 1,5 L.", "precio": 62000, "foto": "icono:gift", "disponible": true }
+      ]
+    },
+    {
+      "id": "beb", "nombre": "Bebidas", "nota": "",
+      "platos": [
+        { "id": "b1", "nombre": "Gaseosa personal", "descripcion": "", "precio": 3500, "foto": "icono:drink", "disponible": true },
+        { "id": "b2", "nombre": "Jugo natural en agua", "descripcion": "Mora, maracuyá o lulo.", "precio": 6000, "foto": "icono:drink", "disponible": true },
+        { "id": "b3", "nombre": "Gaseosa 1,5 L", "descripcion": "", "precio": 7500, "foto": "icono:drink", "disponible": true }
+      ]
+    }
+  ]
+}

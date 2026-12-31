@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel del negocio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--acc:#C8211B;--bg:light-dark(#f6f3ee,#121110);--card:light-dark(#fff,#1d1b19);--ink:light-dark(#1c1a17,#f4efe6);--mut:light-dark(#625b50,#b3aa9b);--line:light-dark(#e6dfd2,#2e2b27);--ok:#1f9d55;--bad:#c62828}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;padding-bottom:110px}
+h1,h2,h3{font-family:Archivo,sans-serif;margin:0;line-height:1.1}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:640px;margin:0 auto;padding:0 14px}
+header.top{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:6}
+header.top .wrap{display:flex;align-items:center;gap:10px;padding-top:12px;padding-bottom:10px}
+header.top h1{font-size:20px;flex:1}
+header.top small{display:block;font:600 13px Figtree;color:var(--mut)}
+.lnk{color:var(--ink);font-weight:700;text-decoration:none;border:1.5px solid var(--line);border-radius:99px;padding:7px 12px;font-size:14px;white-space:nowrap;background:none}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-bottom:10px}
+.tabs button{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px;font-weight:800;min-height:46px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.demo{background:light-dark(#fff4d6,#3a2f12);border:1px solid light-dark(#f1d27a,#5c4a1c);border-radius:12px;padding:10px 12px;font-size:14px;margin:12px 0 0}
+.login{max-width:380px;margin:60px auto;padding:24px 18px;background:var(--card);border-radius:20px;border:1px solid var(--line)}
+.login h1{font-size:26px;margin-bottom:6px}
+.login p{color:var(--mut);margin:0 0 14px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input,select,textarea{width:100%;font-size:16px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
+.pin{font-size:28px;letter-spacing:.4em;text-align:center}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:14px;font-weight:800;font-size:17px;min-height:52px;background:var(--ink);color:var(--bg);margin-top:16px}
+.btn.acc{background:var(--acc);color:#fff}
+.btn.sec{background:none;color:var(--ink);border:1.5px solid var(--line)}
+.btn.del{background:none;color:var(--bad);border:1.5px solid currentColor}
+.err{color:var(--bad);font-weight:700;margin:10px 0 0}
+.tools{display:flex;gap:8px;margin:14px 0 4px}
+.tools input{flex:1}
+.tools .btn{width:auto;margin:0;padding:0 16px;white-space:nowrap}
+.cat{margin-top:20px}
+.cat h2{font-size:19px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cat h2 button{font:700 14px Figtree;background:none;border:0;color:var(--acc);padding:8px 0;min-height:40px}
+.plato{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;margin-top:8px}
+.plato.off{opacity:.7}
+.th{width:56px;height:56px;border-radius:12px;background:light-dark(#f3ead6,#2a251e);display:grid;place-items:center;overflow:hidden}
+.th svg{width:44px;height:44px}.th img{width:100%;height:100%;object-fit:cover}
+.plato h3{font:700 16px Figtree;margin:0}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.precio{font-weight:800;background:none;border:1.5px dashed var(--line);border-radius:10px;padding:4px 10px;min-height:36px}
+.agot{font-size:13px;font-weight:700;color:var(--bad)}
+.acts{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.sw{position:relative;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--mut);background:none;border:0;padding:0;min-height:36px}
+.sw i{width:44px;height:26px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:background .15s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:transform .15s}
+.sw[aria-checked=true] i{background:var(--ok)}
+.sw[aria-checked=true] i::after{transform:translateX(18px)}
+.ed{background:none;border:1.5px solid var(--line);border-radius:99px;padding:6px 12px;font-weight:700;font-size:14px;min-height:36px}
+.sheet{position:fixed;inset:0;background:#0009;display:none;z-index:20;align-items:flex-end;justify-content:center}
+.sheet.show{display:flex}
+.box{background:var(--card);width:100%;max-width:560px;max-height:94vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px calc(22px + env(safe-area-inset-bottom))}
+.box h2{font-size:22px;margin-right:44px}
+.x{float:right;background:none;border:0;font-size:28px;width:44px;height:44px;margin:-8px -8px 0 0}
+.sm{font-size:13px;color:var(--mut);margin:6px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;gap:6px;align-items:center;padding:7px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;font-size:14px;min-height:38px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip em{font-style:normal;font-size:11px;font-weight:700;opacity:.8}
+.fotos{display:flex;gap:10px;align-items:center}
+.fotos .th{width:72px;height:72px}
+.fotos .grow{flex:1;display:flex;flex-direction:column;gap:6px}
+.fotos label.up{margin:0;display:flex;justify-content:center;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:10px;font-weight:700;min-height:44px}
+.iconos{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.iconos button{width:48px;height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:4px}
+.iconos button svg{width:100%;height:100%}
+.iconos button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.fil{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:8px}
+.fil h3{font:700 16px Figtree}
+.fil .acts{flex-direction:row;align-items:center}
+.lista{border:1px solid var(--line);border-radius:14px;margin-top:8px;max-height:46vh;overflow:auto}
+.lista label{display:flex;gap:10px;align-items:center;font-weight:600;margin:0;padding:10px 12px;border-bottom:1px solid var(--line)}
+.lista label:last-child{border-bottom:0}
+.lista input{width:22px;height:22px;flex:none;accent-color:var(--acc)}
+.lista small{color:var(--mut);font-weight:600;margin-left:auto;white-space:nowrap}
+.lista .gr{font:800 13px Figtree;color:var(--mut);padding:8px 12px 4px;background:var(--bg)}
+.guardar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:9;transform:translateY(110%);transition:transform .2s}
+.guardar.show{transform:none}
+.guardar .wrap{display:flex;gap:10px;align-items:center;padding:0}
+.guardar p{margin:0;flex:1;font-weight:700;font-size:14px}
+.guardar .btn{width:auto;margin:0;padding:0 18px}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-weight:700;z-index:30;max-width:92vw;box-shadow:0 6px 20px #0004}
+.vacio{color:var(--mut);text-align:center;padding:24px 0}
+.ayuda{color:var(--mut);margin:14px 0 0;font-size:15px}
+@media (prefers-reduced-motion:reduce){.guardar,.sw i,.sw i::after{transition:none}}
+</style></head><body>
+
+<section id="vLogin" class="login" hidden>
+ <h1 id="lgT">Panel del negocio</h1>
+ <p>Escribe tu PIN para cambiar platos, precios y filtros de tu menú.</p>
+ <form id="fLogin">
+  <label for="pin">PIN</label>
+  <input id="pin" class="pin" inputmode="numeric" autocomplete="current-password" type="password" maxlength="8" required>
+  <p class="err" id="lgE" role="alert" hidden></p>
+  <button class="btn acc" id="lgB">Entrar</button>
+ </form>
+ <p class="sm" id="lgDemo" hidden>En este ejemplo el PIN es 1234.</p>
+ <p class="sm" style="margin-top:16px"><a href="index.html" class="lnk" style="display:inline-block">← Volver al menú</a></p>
+</section>
+
+<div id="vPanel" hidden>
+ <header class="top">
+  <div class="wrap"><h1><span id="pT">Panel</span><small>Cambia tu menú desde aquí</small></h1><a class="lnk" href="index.html" id="verMenu">Ver mi menú</a></div>
+  <div class="wrap"><div class="tabs" role="tablist">
+   <button role="tab" id="tP" aria-selected="true" aria-controls="sPlatos">Platos</button>
+   <button role="tab" id="tF" aria-selected="false" aria-controls="sFiltros">Filtros</button>
+  </div></div>
+ </header>
+ <main class="wrap">
+  <p class="demo" id="demoN" hidden>Este es un ejemplo: los cambios se guardan solo en este celular. <button class="lnk" id="reset" style="margin-top:6px">Volver al menú de ejemplo</button></p>
+  <section id="sPlatos" role="tabpanel" aria-labelledby="tP">
+   <div class="tools"><input id="q" type="search" placeholder="Buscar plato" aria-label="Buscar plato"><button class="btn acc" id="nuevo">+ Plato</button></div>
+   <div id="lista"></div>
+  </section>
+  <section id="sFiltros" role="tabpanel" aria-labelledby="tF" hidden>
+   <p class="ayuda">Los filtros salen solos de tu carta: el menú busca palabras como «pollo» o «queso» en cada plato. Tus clientes los usan para ver solo lo que les gusta. Puedes cambiarles el nombre, apagarlos o crear los tuyos.</p>
+   <div class="tools"><button class="btn sec" id="regen" style="flex:1">Volver a buscar en la carta</button><button class="btn acc" id="nuevoF">+ Filtro</button></div>
+   <div id="listaF"></div>
+  </section>
+ </main>
+</div>
+
+<div class="guardar" id="bar"><div class="wrap"><p id="barT">Tienes cambios sin guardar</p><button class="btn acc" id="save">Guardar cambios</button></div></div>
+
+<div class="sheet" id="shP" role="dialog" aria-modal="true" aria-labelledby="shPT"><div class="box">
+ <button class="x" data-close aria-label="Cerrar">×</button><h2 id="shPT">Editar plato</h2>
+ <form id="fP">
+  <label for="pN">Nombre del plato</label><input id="pN" required maxlength="80">
+  <label for="pD">Qué lleva</label><textarea id="pD" rows="2" maxlength="240" placeholder="Carne, queso, lechuga…"></textarea>
+  <p class="sm">Los filtros se arman con lo que escribas aquí.</p>
+  <label for="pV">Precio</label><input id="pV" inputmode="numeric" required placeholder="17.000">
+  <p class="sm">Debe ser el mismo precio de la carta impresa.</p>
+  <label for="pC">Categoría</label><select id="pC"></select>
+  <div id="pCN" hidden><label for="pCNi">Nombre de la nueva categoría</label><input id="pCNi" maxlength="40"></div>
+  <label>Foto</label>
+  <div class="fotos"><div class="th" id="pFv"></div><div class="grow"><label class="up" for="pFi">Subir una foto</label><input id="pFi" type="file" accept="image/*" hidden><span class="sm" id="pFm"></span></div></div>
+  <p class="sm">O usa un dibujo:</p><div class="iconos" id="pIc"></div>
+  <label style="display:flex;justify-content:space-between;align-items:center">¿Hay hoy?<button type="button" class="sw" id="pOk" role="switch" aria-checked="true"><span id="pOkT">Sí hay</span><i></i></button></label>
+  <label>Filtros de este plato</label>
+  <div class="chips" id="pTags"></div>
+  <p class="sm">Los que dicen «auto» los puso el menú solo. Toca para poner o quitar.</p>
+  <button class="btn acc" type="submit">Listo</button>
+  <button class="btn del" type="button" id="pDel">Eliminar plato</button>
+ </form>
+</div></div>
+
+<div class="sheet" id="shF" role="dialog" aria-modal="true" aria-labelledby="shFT"><div class="box">
+ <button class="x" data-close aria-label="Cerrar">×</button><h2 id="shFT">Editar filtro</h2>
+ <form id="fF">
+  <label for="fN">Nombre del filtro</label><input id="fN" required maxlength="30" placeholder="Ej.: Vegetariano">
+  <label for="fE">Emoji (opcional)</label><input id="fE" maxlength="4" placeholder="🥗">
+  <div id="fWw"><label for="fW">Palabras que lo activan</label><input id="fW" placeholder="pollo, pechuga, alitas"><p class="sm">Separadas por coma. Si un plato tiene una de estas palabras en su nombre o en lo que lleva, entra en el filtro.</p></div>
+  <p class="sm" id="fRegla" hidden>Este filtro entra solo en los platos que no dicen carne, pollo, cerdo, salchicha ni pescado. Revisa la lista de abajo.</p>
+  <label>Platos que entran en este filtro</label>
+  <div class="lista" id="fL"></div>
+  <button class="btn acc" type="submit">Listo</button>
+  <button class="btn del" type="button" id="fDel">Eliminar filtro</button>
+ </form>
+</div></div>
+
+<div class="sheet" id="shC" role="alertdialog" aria-modal="true" aria-labelledby="shCT"><div class="box">
+ <h2 id="shCT">¿Eliminar?</h2><p id="shCD" class="ayuda"></p>
+ <button class="btn del" id="cSi">Sí, eliminar</button><button class="btn sec" data-close>Cancelar</button>
+</div></div>
+
+<script src="datos.js" defer></script>
+<script src="iconos.js" defer></script>
+<script src="panel.js" defer></script>
+</body></html>

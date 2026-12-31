@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menú</title>
+<meta name="description" content="Menú digital: mira la carta, filtra por lo que te gusta y pide por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--y:#F7B500;--bg:light-dark(#fff,#16130f);--ink:light-dark(#1c1a17,#f6efe2);--mut:light-dark(#5d564b,#b9ae9b);--line:light-dark(#ece4d3,#2f2a22);--card:light-dark(#fff,#211d17);--red:#C8211B;--acc:var(--red)}
+body.ver .item{grid-template-columns:104px minmax(0,1fr)}
+body.ver .item>div:last-child{display:none}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:90px}
+h1,h2,h3{font-family:Archivo,sans-serif;margin:0;line-height:1.05}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{background:var(--y);color:var(--hink);padding:22px 18px 0;position:relative}
+.awn{height:18px;background:repeating-linear-gradient(90deg,var(--acc) 0 26px,#fff 26px 52px);border-radius:0 0 14px 14px;margin:0 -18px}
+.brand{display:flex;gap:14px;align-items:center;max-width:720px;margin:0 auto}
+.logo{width:64px;height:64px;border-radius:50%;background:var(--hink);color:var(--y);display:grid;place-items:center;font:900 26px Archivo;flex:none;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:cover;background:#fff}
+.top h1{font-size:clamp(34px,9vw,48px);font-weight:900;letter-spacing:-.02em}
+.top p{margin:2px 0 0;font-weight:600}
+.facts{display:flex;flex-wrap:wrap;gap:8px;max-width:720px;margin:14px auto 16px}
+.pill{background:var(--hink);color:var(--y);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:600;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.pill.open::before{content:"";width:8px;height:8px;border-radius:50%;background:#3ad16b}
+.pill.closed::before{content:"";width:8px;height:8px;border-radius:50%;background:#ff6b5e}
+.pill.lt{background:#fff;color:#1c1a17}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;max-width:720px;margin:0 auto;scrollbar-width:none}
+nav a{flex:none;padding:9px 14px;border-radius:99px;border:1.5px solid var(--line);text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;min-height:40px}
+nav a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{max-width:720px;margin:0 auto;padding:0 16px}
+section{padding-top:22px;scroll-margin-top:64px}
+section h2{font-size:26px;font-weight:900;margin-bottom:4px}
+section>p{color:var(--mut);margin:0 0 10px}
+.xmas{background:var(--acc);color:#fff;border-radius:18px;padding:18px;margin-top:22px}
+.xmas h2{font-size:28px}.xmas>p{color:#ffe7e3}
+.xmas .item{border-color:#ffffff33}.xmas .d,.xmas .pr{color:#fff}
+.item{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.pic{width:104px;height:104px;border-radius:18px;background:var(--y);display:grid;place-items:center}
+.xmas .pic{background:#fff}
+.pic svg{width:78px;height:78px}
+@media (max-width:360px){.item{grid-template-columns:88px minmax(0,1fr) auto;gap:10px}body.ver .item{grid-template-columns:88px minmax(0,1fr)}.pic{width:88px;height:88px}.pic svg{width:66px;height:66px}}
+.item h3{font-size:17px;font-weight:700;font-family:Figtree}
+.d{font-size:14px;color:var(--mut);margin:2px 0 4px}
+.pr{font-weight:800}
+.add{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:24px;font-weight:700;line-height:1}
+.xmas .add{background:#fff;color:var(--acc)}
+.qty{display:flex;align-items:center;gap:6px}
+.qty b{min-width:18px;text-align:center}
+.qty button{width:36px;height:36px;border-radius:50%;border:1.5px solid currentColor;background:none;font-size:20px;line-height:1}
+.note{font-size:13px;color:var(--mut);margin:18px 0}
+footer{max-width:720px;margin:20px auto 0;padding:18px 16px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+footer button{background:none;border:1.5px solid var(--line);border-radius:99px;padding:10px 14px;min-height:44px;font-weight:700}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .2s;z-index:9}
+.bar.show{transform:none}
+.bar button{width:100%;max-width:688px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;background:#1fa855;color:#fff;border:0;border-radius:14px;padding:14px 18px;font-weight:800;font-size:17px;min-height:54px}
+.sheet{position:fixed;inset:0;background:#0008;display:none;z-index:20;align-items:flex-end;justify-content:center}
+.sheet.show{display:flex}
+.box{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+.box h2{font-size:24px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.tot{font-weight:800;font-size:18px;border:0}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input,select,textarea{width:100%;font-size:16px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg button{padding:10px 4px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:700;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.go{display:block;text-align:center;background:#1fa855;color:#fff;text-decoration:none;border-radius:14px;padding:15px;font-weight:800;margin-top:16px;font-size:17px}
+.x{float:right;background:none;border:0;font-size:28px;width:44px;height:44px;margin:-8px -8px 0 0}
+.sm{font-size:13px;color:var(--mut);margin-top:8px}
+@media (prefers-reduced-motion:reduce){.bar{transition:none}}
+
+body.ver .add,body.ver .qty,body.ver .bar,body.ver [data-pedido]{display:none!important}
+.pic{position:relative;border:0;padding:0;color:inherit;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:contain}
+button.pic{cursor:pointer}
+.b3d{position:absolute;left:6px;top:6px;background:var(--ink);color:var(--bg);font:800 12px/1 Archivo,sans-serif;padding:5px 7px;border-radius:8px;letter-spacing:.02em}
+.v3d{display:inline-flex;align-items:center;gap:6px;margin-top:6px;background:none;border:1.5px solid var(--line);border-radius:99px;padding:6px 12px;font-weight:700;font-size:14px;min-height:36px}
+.xmas .v3d{border-color:#ffffff66;color:#fff}
+.off{opacity:.55}.off .pr::after{content:" · Agotado hoy";font-weight:600;color:var(--mut)}
+.xmas .off .pr::after{color:#ffe7e3}
+.pill.mesa{background:var(--acc);color:#fff}
+model-viewer{display:block;width:100%;height:min(58vh,420px);background:light-dark(#f6f0e3,#221d16);border-radius:18px;--poster-color:transparent}
+.arb{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:var(--acc);color:#fff;border:0;border-radius:99px;padding:12px 18px;font-weight:800;font-size:16px;min-height:48px;box-shadow:0 4px 14px #0003;white-space:nowrap}
+.mvwrap{position:relative;margin:6px 0 10px}
+.hint{font-size:14px;color:var(--mut);margin:0 0 4px}
+.d3pr{font-weight:800;font-size:20px;margin:4px 0}
+.err{max-width:720px;margin:40px auto;padding:0 16px;text-align:center}
+[hidden]{display:none!important}
+.err button{background:var(--ink);color:var(--bg);border:0;border-radius:99px;padding:12px 18px;font-weight:700;min-height:44px}
+.volver{position:sticky;top:0;z-index:20;background:#0b1a12;color:#fff;padding:10px 16px;font:600 14px Figtree,system-ui,sans-serif}.volver div{max-width:720px;margin:0 auto;display:flex;gap:10px;align-items:center;justify-content:space-between}.volver a{text-decoration:none;font-weight:800;background:#22C55E;color:#0b1a12;padding:7px 12px;border-radius:99px}
+
+.filtros{position:sticky;top:61px;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
+.filtros>div{display:flex;gap:8px;overflow-x:auto;padding:8px 16px 10px;max-width:720px;margin:0 auto;scrollbar-width:none;align-items:center}
+.filtros .lab{flex:none;font-size:13px;font-weight:700;color:var(--mut)}
+.chip{flex:none;display:inline-flex;gap:6px;align-items:center;padding:7px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:14px;min-height:38px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.res{max-width:720px;margin:14px auto 0;padding:0 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.res p{margin:0;font-weight:700}
+.res button{background:none;border:1.5px solid var(--line);border-radius:99px;padding:7px 12px;font-weight:700;min-height:38px}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.tags span{font-size:12px;font-weight:600;color:var(--mut);background:light-dark(#f4eee2,#2a251d);border-radius:99px;padding:2px 8px}
+.xmas .tags span{background:#ffffff26;color:#fff}
+.vacio{text-align:center;padding:30px 0;color:var(--mut)}
+#demoBar{position:static}
+section{scroll-margin-top:122px}
+.resena{max-width:720px;margin:26px auto 0;padding:0 16px}
+.resena>div{background:var(--y);color:var(--hink);border-radius:18px;padding:20px;text-align:center}
+.resena h2{font-size:26px;font-weight:900}
+.resena p{margin:6px 0 0;font-weight:600}
+.resena .est{font-size:26px;letter-spacing:4px;color:var(--acc)}
+.resena .go{background:var(--hink);color:var(--y);margin-top:14px}
+.dueno{display:inline-block;margin-top:10px;color:var(--mut);font-size:13px}
+</style></head><body>
+<div class="volver" id="demoBar" hidden><div><span>Ejemplo · Menú con panel del dueño</span><a href="panel.html">Abrir el panel</a></div></div>
+<header class="top">
+ <div class="brand"><div class="logo" id="lg"></div><div><h1 id="nm"></h1><p id="sub"></p></div></div>
+ <div class="facts" id="facts"></div>
+ <div class="awn"></div>
+</header>
+<nav aria-label="Categorías"><div id="cats"></div></nav>
+<div class="filtros" id="fil" hidden><div id="chips" role="group" aria-label="Filtrar platos"></div></div>
+<div class="res" id="res" hidden><p id="rest"></p><button id="resx">Quitar filtro</button></div>
+<main id="menu"><p class="note">Cargando el menú…</p></main>
+<section class="resena" id="resena" hidden aria-labelledby="rsT"><div><span class="est" aria-hidden="true">★★★★★</span><h2 id="rsT">¿Te gustó?</h2><p>Déjanos tu reseña en Google. Nos ayuda mucho y tarda un minuto.</p><a class="go" id="rsB" href="#" target="_blank" rel="noopener">Escribir reseña en Google</a></div></section>
+<p class="note" id="np" style="max-width:720px;margin:18px auto;padding:0 16px"></p>
+<footer><p id="ft"></p><a class="dueno" href="panel.html">Soy el dueño: cambiar el menú</a></footer>
+<div class="bar" id="bar"><button id="openc"><span id="bn">Ver pedido</span><span id="bt"></span></button></div>
+<div class="sheet" id="sh" role="dialog" aria-modal="true" aria-labelledby="sht"><div class="box">
+ <button class="x" data-close aria-label="Cerrar">×</button><h2 id="sht">Tu pedido</h2>
+ <div id="lines"></div>
+ <label for="cn">Tu nombre</label><input id="cn" autocomplete="name">
+ <label>¿Cómo lo quieres?</label><div class="seg" id="mode"><button type="button" aria-pressed="true" data-m="llevar">Para llevar</button><button type="button" aria-pressed="false" data-m="domicilio">Domicilio</button></div>
+ <label for="dt" id="dtl">Hora en que pasas (opcional)</label><input id="dt">
+ <label for="nt">Nota (opcional)</label><textarea id="nt" rows="2" placeholder="Sin cebolla, salsas aparte…"></textarea>
+ <a class="go" id="send" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+ <p class="sm" id="snote"></p>
+ <p class="sm" id="rsPed" hidden>¿Ya probaste nuestra comida? <a id="rsPedA" href="#" target="_blank" rel="noopener">Déjanos tu reseña en Google</a>.</p>
+</div></div>
+<div class="sheet" id="rsDemo" role="dialog" aria-modal="true" aria-labelledby="rsDT"><div class="box">
+ <button class="x" data-close aria-label="Cerrar">×</button><h2 id="rsDT">Reseñas en Google</h2>
+ <p>En el menú de un negocio real, este botón abre la ventana de Google Maps para calificar <b>a ese negocio</b>, con sus estrellas. La reseña queda publicada directo en su perfil de Google.</p>
+ <p class="sm">Para activarlo se pone el identificador del negocio en Google (Place ID) en config.json.</p>
+ <button class="go" data-close style="width:100%;border:0">Entendido</button>
+</div></div>
+<script src="datos.js" defer></script>
+<script src="iconos.js" defer></script>
+<script src="cliente.js" defer></script>
+</body></html>
